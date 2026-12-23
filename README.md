@@ -65,6 +65,10 @@ docs/                 arquitetura, design system, biblioteca de imagens, publica
 archive/              versão anterior (destilaria fictícia), fora do Google
 ```
 
+## Melhorar com o Claude Code
+
+O agente `.claude/agents/locomotiva.md` conhece as regras do projeto. Os prompts prontos estão em [docs/PROMPT-MELHORIAS.md](docs/PROMPT-MELHORIAS.md).
+
 ## Testes
 
 ```bash
