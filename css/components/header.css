@@ -23,8 +23,10 @@
   .header__nav a:hover { background-size: 100% 2px; }
 }
 
-/* Barra de ação do celular: WhatsApp e lista sempre ao alcance do polegar. */
-.dock { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr auto; gap: 1px; background: var(--iron); padding-bottom: env(safe-area-inset-bottom); }
+/* Barra de ação do celular: WhatsApp e lista sempre ao alcance do polegar.
+   Os cantos arredondados não são só visuais: com a barra totalmente opaca e reta, o Chromium
+   descarta a área coberta do canvas da abertura e apaga a faixa errada, no topo. */
+.dock { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr auto; gap: 1px; overflow: hidden; background: var(--iron); border-radius: var(--radius) var(--radius) 0 0; padding-bottom: env(safe-area-inset-bottom); }
 .dock > * { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.6rem; padding: 0 1.4rem; background: var(--coal); color: var(--warm-white); font-weight: 600; text-decoration: none; }
 .dock > :first-child { background: var(--amber); color: var(--coal); }
 @media (min-width: 60rem) { .dock { display: none; } }

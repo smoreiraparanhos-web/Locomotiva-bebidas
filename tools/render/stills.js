@@ -19,7 +19,7 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 mkdirSync(join(images, 'branding'), { recursive: true });
 
 async function capture({ width, height, scale, css, name, target, quality }) {
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, bypassCSP: true });
   await page.addInitScript(() => localStorage.setItem('locomotiva:adult', 'true'));
   await page.goto(url);
   await page.addStyleTag({ content: `.header, .dock { display: none !important; } ${css}` });
