@@ -22,7 +22,8 @@
 @property --beam { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
 .js .hero__scene { mask: radial-gradient(circle at var(--lamp-x) var(--lamp-y), black var(--beam), transparent calc(var(--beam) + 34%)); animation: ignite 2.2s var(--ease-out) backwards; }
 .js .hero__line span { animation: rise 1.2s var(--ease-out) backwards; animation-delay: calc(.25s + var(--i) * .1s); }
-.js .hero__lead, .js .hero__actions { animation: appear .9s .7s var(--ease-out) backwards; }
+.js .hero__lead { animation: appear .9s .15s var(--ease-out) backwards; } /* espera curta: este texto define o LCP */
+.js .hero__actions { animation: appear .9s .45s var(--ease-out) backwards; }
 @keyframes ignite { from { --beam: 0%; } }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes appear { from { opacity: 0; transform: translateY(1rem); } }
