@@ -31,6 +31,29 @@ async function openPage(screen, options = {}) {
   return { context, page, problems };
 }
 
+/* Toque real nos botões da abertura: o Playwright falha se outra camada receber o clique. */
+async function checkHeroActions(page) {
+  const catalogLink = page.locator('.hero__actions a[href="#bebidas"]');
+  const whatsapp = page.locator('.hero__actions a[data-whatsapp]');
+  if (await whatsapp.isVisible()) await whatsapp.click({ trial: true, timeout: 5000 });
+  await catalogLink.click({ timeout: 5000 });
+  await page.waitForFunction(() => Math.abs(document.querySelector('#bebidas').getBoundingClientRect().top) < innerHeight / 2, null, { timeout: 5000 });
+}
+
+/* Com o texto já apagado pela rolagem, o botão invisível não pode receber o toque. */
+async function checkFadedHero(page) {
+  await page.evaluate(() => {
+    const hero = document.querySelector('.hero');
+    scrollTo({ top: (hero.offsetHeight - innerHeight) * 0.4, behavior: 'instant' });
+  });
+  await page.waitForFunction(() => {
+    const content = document.querySelector('.hero__content');
+    return getComputedStyle(content).opacity === '0' && getComputedStyle(content.querySelector('.button')).pointerEvents === 'none';
+  }, null, { timeout: 5000 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero__content .button')).pointerEvents === 'auto', null, { timeout: 5000 });
+}
+
 async function checkScreen(screen) {
   const { context, page, problems } = await openPage(screen);
 
@@ -38,6 +61,9 @@ async function checkScreen(screen) {
   for (let i = 0; i < 3; i += 1) await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
+
+  await checkFadedHero(page);
+  await checkHeroActions(page);
 
   assert.equal(await page.locator('.product').count(), PRODUCTS.length);
 
@@ -106,6 +132,8 @@ async function checkScreen(screen) {
 async function checkReducedMotion() {
   const { context, page, problems } = await openPage(SCREENS[3], { reducedMotion: 'reduce' });
   assert.ok(await page.locator('.hero').evaluate((hero) => hero.classList.contains('is-static')));
+  await page.click('[data-age="yes"]');
+  await checkHeroActions(page);
   assert.deepEqual(problems, []);
   await context.close();
   return 'Movimento reduzido';

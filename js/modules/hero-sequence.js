@@ -10,6 +10,8 @@ const SCENES = {
 };
 const FRAME_MS = 1000 / 32;
 const PARALLEL_DOWNLOADS = 4;
+// O CSS apaga o texto com `1 - progresso * 3.4`: some em 0,29.
+const CONTENT_FADED_AT = 0.29;
 
 const mix = (from, to, amount) => from + (to - from) * amount;
 const framePath = (folder, index) => `assets/images/hero/${folder}/${String(index).padStart(2, '0')}.webp`;
@@ -26,6 +28,7 @@ function loadOrder(count) {
 export function initHeroSequence() {
   const hero = qs('.hero');
   const canvas = qs('.hero__canvas', hero);
+  const content = qs('.hero__content', hero);
   const scene = matchMedia('(max-aspect-ratio: 4/5)').matches ? SCENES.mobile : SCENES.desktop;
   const renderer = prefersReducedMotion() || navigator.connection?.saveData ? null : createHeroRenderer(canvas, scene);
   if (!renderer) {
@@ -56,6 +59,7 @@ export function initHeroSequence() {
 
     current = Math.abs(target - current) < 0.0005 ? target : mix(current, target, 0.22);
     hero.style.setProperty('--progress', current.toFixed(4));
+    content.classList.toggle('is-faded', current >= CONTENT_FADED_AT);
 
     const position = clamp(current / 0.86);
     const index = nearestLoaded(Math.round(position * (scene.count - 1)));
