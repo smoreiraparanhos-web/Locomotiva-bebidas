@@ -1,0 +1,11 @@
+.place { background: var(--verdigris); color: var(--warm-white); padding-block: var(--section); overflow: hidden; }
+/* Placa de estação: o nome da cidade é o título da seção. */
+.sign { position: relative; padding: clamp(1.6rem, 4.5vw, 4rem) clamp(1rem, 4vw, 4rem); background: var(--aged-cream); color: var(--coal); text-align: center; border-radius: var(--radius); box-shadow: inset 0 0 0 .45rem var(--aged-cream), inset 0 0 0 calc(.45rem + 3px) var(--coal), var(--shadow-lift); }
+.sign h2 { font-size: clamp(2.5rem, 10.6vw, 10.5rem); font-weight: 800; line-height: .95; letter-spacing: -.035em; }
+.sign__post { display: flex; justify-content: space-between; padding-inline: 14%; }
+.sign__post i { width: clamp(.7rem, 1.4vw, 1.3rem); height: clamp(3rem, 7vw, 6rem); background: linear-gradient(90deg, #171614, #4a4640 40%, #171614); }
+.place__grid { display: grid; gap: 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.place__address { font: 700 var(--type-heading)/1.15 var(--serif); font-style: normal; letter-spacing: -.015em; }
+.place__facts { display: grid; gap: 1.2rem; }
+.place__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+@media (min-width: 60rem) { .place__grid { grid-template-columns: 1fr 1fr auto; align-items: end; gap: 4rem; } }
