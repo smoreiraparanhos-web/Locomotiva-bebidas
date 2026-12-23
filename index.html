@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gtDVyD3ORdoL0ORnTMm5mMgwCtDJ+hOnVI1k8ENTXtk='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
 <title>Locomotiva Bebidas | Bar e sinuca em Eldorado do Sul</title>
-<meta name="description" content="Bar com sinuca, narguilé e bebida gelada na Av. Emancipação, 417, em Eldorado do Sul (RS). Joga uma partida no site e chama a turma para a mesa de verdade.">
+<meta name="description" content="Bar raiz com sinuca e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS). Saiu do serviço? Joga uma tacada no site, chama a turma e vem.">
 <link rel="canonical" href="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/">
-<meta name="theme-color" content="#160b2e">
+<meta name="theme-color" content="#0e0906">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Locomotiva Bebidas">
 <meta property="og:title" content="Locomotiva Bebidas, lugar de gente feliz">
-<meta property="og:description" content="Saiu do serviço? Aqui é o lugar certo. Sinuca, narguilé e bebida gelada na Av. Emancipação, 417, em Eldorado do Sul.">
+<meta property="og:description" content="Bar raiz com sinuca e narguilé na Av. Emancipação, 417, em Eldorado do Sul.">
 <meta property="og:url" content="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/">
 <meta property="og:image" content="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/assets/images/branding/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Letreiro de neon Lugar de gente feliz sobre uma mesa de sinuca">
+<meta property="og:image:alt" content="Mesa de sinuca sob a luminária, com o texto Saiu do serviço? Aqui é o lugar certo.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/tilt-neon-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/caprasimo-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/rakkas-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-narrow-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/base/tokens.css">
 <link rel="stylesheet" href="css/base/base.css">
 <link rel="stylesheet" href="css/components/button.css">
@@ -59,102 +59,106 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
-  <symbol id="icon-front" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="25" r="15"/><path d="M12 41h24M19 10V5h10v5"/></g><circle cx="24" cy="25" r="6.4" fill="var(--ball)"/><g fill="currentColor"><circle cx="24" cy="13.8" r="1.3"/><circle cx="24" cy="36.2" r="1.3"/><circle cx="12.8" cy="25" r="1.3"/><circle cx="35.2" cy="25" r="1.3"/></g></symbol>
   <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
 </svg>
 
 <main id="conteudo">
-  <section class="bar" id="inicio">
+  <section class="hero" id="inicio">
+    <canvas class="hero__table" aria-hidden="true"></canvas>
     <header class="top">
-      <a class="wordmark" href="#inicio"><svg aria-hidden="true"><use href="#icon-front"/></svg>Locomotiva</a>
-      <nav aria-label="Principal"><a href="#a-noite">A noite</a><a href="#balcao">O balcão</a><a href="#narguile">Narguilé</a><a href="#onde">Onde fica</a></nav>
-      <a class="button button--ball top__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
+      <a class="wordmark" href="#inicio">Locomotiva Bebidas</a>
+      <nav aria-label="Principal"><a href="#o-bar">O bar</a><a href="#comanda">Chamar a turma</a><a href="#narguile">Narguilé</a><a href="#onde">Onde fica</a></nav>
+      <a class="button button--lamp top__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
     </header>
-    <p class="sign" role="img" aria-label="Lugar de gente feliz"><span class="sign__word" data-ball="1" aria-hidden="true">Lugar</span> <span class="sign__word" data-ball="2" aria-hidden="true">de</span> <span class="sign__word" data-ball="3" aria-hidden="true">gente</span> <span class="sign__word" data-ball="4" aria-hidden="true">feliz</span></p>
-    <div class="wrap play">
-      <div class="play__text">
-        <h1>Saiu do serviço? Aqui é o lugar certo.</h1>
-        <p>A próxima tacada é tua. Cada bola que cai acende uma palavra do letreiro.</p>
-        <p class="pool__status" role="status"></p>
-        <div class="pool__finish" hidden>
-          <a class="button button--ball" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" data-challenge><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Desafiar um amigo</a>
-          <button class="button button--line" type="button" data-again>Jogar de novo</button>
-        </div>
+    <div class="hero__text">
+      <h1><span>Saiu do serviço?</span> <span>Aqui é o lugar certo.</span></h1>
+      <p>Bar com sinuca e narguilé na Avenida Emancipação, em Eldorado do Sul.</p>
+    </div>
+    <div class="score">
+      <div class="score__tally" aria-hidden="true"></div>
+      <p class="score__status" role="status"></p>
+      <div class="score__finish" hidden>
+        <a class="button button--lamp" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" data-challenge><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Desafiar alguém</a>
+        <button class="button button--line" type="button" data-again>Arrumar a mesa</button>
       </div>
-      <div class="pool"><canvas aria-hidden="true"></canvas><button class="pool__cue" type="button" aria-label="Bola branca. Setas para os lados miram, para cima e para baixo mudam a força, Enter joga."></button></div>
     </div>
+    <button class="hero__cue" type="button" aria-label="Bola branca. Setas para os lados miram, para cima e para baixo mudam a força, Enter joga."></button>
   </section>
 
-  <section class="wave story" id="a-noite" aria-labelledby="noite-titulo">
-    <div class="wrap story__grid">
-      <form class="wish">
-        <h2 id="noite-titulo">Tá procurando o quê?</h2>
-        <fieldset class="wish__options"><legend class="visually-hidden">Marque o que tu quer hoje</legend>
-          <label><input type="checkbox" value="beber uma" checked><span>Beber uma</span></label>
-          <label><input type="checkbox" value="resenhar" checked><span>Resenhar</span></label>
-          <label><input type="checkbox" value="jogar sinuca" checked><span>Jogar sinuca</span></label>
-          <label><input type="checkbox" value="pedir um narguilé"><span>Narguilé</span></label>
-          <label><input type="checkbox" value="comprar e levar"><span>Comprar e levar</span></label>
-        </fieldset>
-        <p class="wish__line" aria-live="polite">Hoje eu quero <strong data-wish>beber uma, resenhar e jogar sinuca</strong>.</p>
-        <a class="button button--ink" href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-invite><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Mandar para a turma</a>
-      </form>
-      <figure class="story__photo"><img src="assets/images/photos/mesa-polar.webp" width="440" height="610" loading="lazy" alt="Latão de Polar na borda da mesa de sinuca da Locomotiva, com as bolas ao fundo."></figure>
+  <section class="real" id="o-bar" aria-labelledby="bar-titulo">
+    <div class="wrap real__text">
+      <h2 id="bar-titulo">Bar raiz.</h2>
+      <p>Sem frescura. Puxa uma cadeira, escolhe o taco e deixa o dia de trabalho do lado de fora.</p>
     </div>
-  </section>
-
-  <section class="wave counter" id="balcao" aria-labelledby="balcao-titulo">
-    <div class="wrap"><h2 id="balcao-titulo">Encosta no balcão</h2></div>
-    <ul class="counter__row" tabindex="0" aria-label="Algumas bebidas da casa">
-      <li><img src="assets/images/bar/polar-latao.webp" width="480" height="720" loading="lazy" alt="Latão de Polar"><p class="coaster">Polar<small>latão</small></p></li>
-      <li><img src="assets/images/bar/ballantines-12.webp" width="480" height="720" loading="lazy" alt="Garrafa de Ballantine’s 12 anos"><p class="coaster">Ballan&shy;tine’s<small>12 anos</small></p></li>
-      <li><img src="assets/images/bar/original-litro.webp" width="480" height="720" loading="lazy" alt="Garrafa de 1 litro de Antarctica Original"><p class="coaster">Original<small>garrafa de 1 L</small></p></li>
-      <li><img src="assets/images/bar/corona-cero.webp" width="480" height="720" loading="lazy" alt="Long neck de Corona Cero, cerveja sem álcool"><p class="coaster">Corona Cero<small>sem álcool</small></p></li>
-      <li><img src="assets/images/bar/brahma-litro.webp" width="480" height="720" loading="lazy" alt="Garrafa de 1 litro de Brahma Chopp"><p class="coaster">Brahma<small>garrafa de 1 L</small></p></li>
-      <li><img src="assets/images/bar/skol-latao.webp" width="480" height="720" loading="lazy" alt="Latão de Skol"><p class="coaster">Skol<small>latão</small></p></li>
+    <ul class="real__strip" tabindex="0" aria-label="Cervejas na mesa de sinuca">
+      <li><img src="assets/images/photos/mesa-polar.webp" width="466" height="572" loading="lazy" alt="Latão de Polar na borda da mesa de sinuca da Locomotiva."></li>
+      <li><img src="assets/images/photos/mesa-skol.webp" width="466" height="572" loading="lazy" alt="Latão de Skol na mesma mesa, com a parede pintada de bolas e tacos ao fundo."></li>
+      <li><img src="assets/images/photos/mesa-brahma.webp" width="466" height="572" loading="lazy" alt="Latão de Brahma suado de gelado, na mesa de sinuca."></li>
     </ul>
-    <p class="counter__note">E ainda tem vodka, gin, licor e mais whisky.</p>
+    <p class="wrap real__more">Também tem litrão, long neck, whisky, vodka, gin e licor.</p>
   </section>
 
-  <section class="wave campaigns" aria-labelledby="campanhas-titulo" hidden>
+  <section class="order-section" id="comanda" aria-labelledby="comanda-titulo">
+    <div class="wrap">
+      <div class="order-section__text">
+        <h2 id="comanda-titulo">Abre a comanda e chama a turma</h2>
+        <p>Preenche, marca o que vai ser hoje e manda no grupo. O endereço já vai junto.</p>
+      </div>
+      <form class="order">
+        <p class="order__head"><strong>Locomotiva Bebidas</strong>comanda da noite</p>
+        <p class="order__line"><label for="crew">Na mesa</label><input id="crew" name="crew" maxlength="48" autocomplete="off" placeholder="quem vai?"></p>
+        <p class="order__line"><label for="time">Horário</label><input id="time" name="time" type="time"></p>
+        <fieldset class="order__list"><legend class="visually-hidden">O que vai ser hoje</legend>
+          <label><input type="checkbox" value="cerveja gelada" data-label="Cerveja gelada" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 21M20 3 5 20"/></svg>Cerveja gelada</label>
+          <label><input type="checkbox" value="sinuca" data-label="Sinuca" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 21M20 3 5 20"/></svg>Sinuca</label>
+          <label><input type="checkbox" value="resenha" data-label="Resenha" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 21M20 3 5 20"/></svg>Resenha</label>
+          <label><input type="checkbox" value="narguilé" data-label="Narguilé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 21M20 3 5 20"/></svg>Narguilé</label>
+          <label><input type="checkbox" value="levar para casa" data-label="Levar para casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 21M20 3 5 20"/></svg>Levar para casa</label>
+        </fieldset>
+        <a class="button button--ink" href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-invite><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Mandar no grupo</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="campaigns" aria-labelledby="campanhas-titulo" hidden>
     <div class="wrap"><h2 id="campanhas-titulo">Na programação</h2><ul class="campaigns__list"></ul></div>
   </section>
 
-  <section class="wave smoke" id="narguile" aria-labelledby="narguile-titulo">
-    <div class="wrap smoke__grid">
-      <div class="smoke__photos"><img src="assets/images/photos/narguile-vermelho.webp" width="455" height="735" loading="lazy" alt="Narguilé vermelho na mesa do salão, com o telão aceso ao fundo."><img src="assets/images/photos/narguile-roxo.webp" width="465" height="710" loading="lazy" alt="Narguilé de vidro sob a luz roxa do salão."></div>
+  <section class="smoke" id="narguile" aria-labelledby="narguile-titulo">
+    <div class="smoke__grid">
+      <img src="assets/images/photos/narguile-vermelho.webp" width="455" height="735" loading="lazy" alt="Narguilé vermelho na mesa do salão, com o telão aceso ao fundo.">
       <div class="smoke__text">
-        <h2 id="narguile-titulo">Luz baixa, telão e narguilé</h2>
-        <p>A sessão é na mesa. Quer garantir a tua? Combina com a gente antes de vir.</p>
-        <a class="button button--ball" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Tem sessão de narguilé hoje?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Combinar a sessão</a>
+        <h2 id="narguile-titulo">Luz baixa e narguilé na mesa</h2>
+        <p>Para quem quer ficar mais. Combina a sessão antes de vir.</p>
+        <a class="button button--line" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Tem sessão de narguilé hoje?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Combinar a sessão</a>
         <small>Narguilé faz mal à saúde. Proibido para menores de 18 anos.</small>
       </div>
+      <img class="smoke__side" src="assets/images/photos/narguile-roxo.webp" width="465" height="710" loading="lazy" alt="Narguilé de vidro sob a luz roxa do salão.">
     </div>
   </section>
 
-  <section class="wave place" id="onde" aria-labelledby="onde-titulo">
+  <section class="place" id="onde" aria-labelledby="onde-titulo">
     <div class="wrap">
-      <h2 id="onde-titulo">Te vejo lá hoje?</h2>
       <div class="place__grid">
+        <p class="plates"><span class="plate plate--street">Av. Emancipação<small>Eldorado do Sul, RS</small></span> <span class="plate plate--number">417</span></p>
         <div class="place__info">
-          <p class="place__address">Av. Emancipação, 417<br>Eldorado do Sul, RS</p>
-          <div class="place__actions">
-            <a class="button button--ball" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
-            <a class="button button--ink" href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar a turma</a>
-          </div>
+          <h2 id="onde-titulo">A porta é essa.</h2>
           <p>Antes de sair, <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Vocês estão abertos hoje? Até que horas?">pergunta se a casa está aberta</a> no (51) 98044-3213.</p>
-        </div>
-        <div class="map" data-map="https://www.google.com/maps?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;z=16&amp;hl=pt-BR&amp;output=embed">
-          <button class="map__load" type="button"><span class="map__ball" aria-hidden="true">417</span><strong>Abrir o mapa</strong></button>
+          <div class="place__actions">
+            <a class="button button--lamp" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
+            <a class="button button--line" href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar a turma</a>
+          </div>
         </div>
       </div>
+      <div class="map" data-map="https://www.google.com/maps?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;z=16&amp;hl=pt-BR&amp;output=embed"><button class="map__load" type="button">Abrir o mapa <span>Carrega o Google Maps aqui</span></button></div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <a class="wordmark" href="#inicio"><svg aria-hidden="true"><use href="#icon-front"/></svg>Locomotiva Bebidas</a>
+    <a class="wordmark" href="#inicio">Locomotiva Bebidas</a>
+    <span>Lugar de gente feliz</span>
     <a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Instagram @locomotivabebidas</a>
     <a href="privacidade.html">Privacidade</a>
     <p>Venda proibida para menores de 18 anos. Beba com moderação. Se beber, não dirija. As marcas mostradas pertencem aos seus fabricantes.</p>
@@ -162,8 +166,8 @@
 </footer>
 
 <nav class="dock" aria-label="Atalhos">
-  <a class="button button--ball" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
-  <a class="button button--ink" href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar a turma</a>
+  <a class="button button--lamp" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
+  <a class="button button--line" href="#comanda">Chamar a turma</a>
 </nav>
 
 <dialog class="age-gate" id="age-gate" aria-labelledby="idade-titulo">
@@ -172,7 +176,7 @@
     <p>Aqui tem bebida alcoólica e narguilé.</p>
     <div class="age-gate__actions"><button class="button button--ink" type="button" data-age="yes">Tenho 18 ou mais</button><button class="button button--line" type="button" data-age="no">Ainda não</button></div>
   </div>
-  <p data-age-denied hidden>Este site é só para maiores de 18 anos. Obrigado pela visita.</p>
+  <p data-age-denied hidden>Aqui é só para maiores de 18 anos. Obrigado pela visita.</p>
 </dialog>
 </body>
 </html>

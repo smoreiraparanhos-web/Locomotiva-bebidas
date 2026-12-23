@@ -30,7 +30,7 @@ test('os 35 originais estão preservados', () => {
 });
 
 test('toda foto publicada é usada', () => {
-  ['photos', 'bar'].flatMap((folder) => walk(`assets/images/${folder}`)).forEach((file) => {
+  walk('assets/images/photos').forEach((file) => {
     const name = file.split('/').pop();
     assert.ok(html.includes(name), `${name} não aparece no HTML`);
   });

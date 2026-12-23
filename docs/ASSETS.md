@@ -6,9 +6,8 @@ As 35 fotos recebidas em `img-bebidas-locomotiva.zip` estão em `assets/original
 
 | Pasta | Arquivos | No site |
 |---|---|---|
-| `cervejas/` | 13 | 5 no balcão, e a Polar também na foto da mesa |
-| `whiskies/` | 5 | 1 |
-| `vodkas/`, `gins/`, `licores/` | 14 | 0 |
+| `cervejas/` | 13 | 3 (Polar, Skol e Brahma) |
+| `whiskies/`, `vodkas/`, `gins/`, `licores/` | 19 | 0 |
 | `narguiles/` | 3 | 2 |
 
 O site mostra só fotos em que a garrafa aparece inteira. Muitas das outras já vieram cortadas na captura do Instagram.
@@ -23,26 +22,22 @@ Não havia arte de campanha separada no ZIP. Por isso não existe pasta de campa
 
 | Pasta | Conteúdo | Formato |
 |---|---|---|
-| `bar/` | Seis recortes de 480 × 720, base embaixo | WebP com transparência |
 | `photos/` | Mesa de sinuca e narguilés: cortes das originais, sem filtro nem ampliação | WebP |
+| `wood/` | Fundos de madeira gerados por fórmula | WebP |
 | `branding/` | Imagem de compartilhamento | JPG 1200 × 630 |
 
 ## Refazer
 
-Recortes (precisa de Python com `onnxruntime`, `numpy` e `pillow`, e do modelo [BiRefNet](https://github.com/danielgatis/rembg/releases/tag/v0.0.0), de 930 MB):
-
-```bash
-python tools/assets/cutout.py BiRefNet-general-epoch_244.onnx /tmp/recortes
-```
-
-```bash
-python tools/assets/export.py /tmp/recortes
-```
-
-Fotos da mesa e do narguilé (precisa do ImageMagick):
+Fotos (precisa do ImageMagick):
 
 ```bash
 bash tools/assets/crops.sh
+```
+
+Madeiras (precisa também do Playwright):
+
+```bash
+node tools/assets/wood.mjs
 ```
 
 ## O que melhoraria mais o site

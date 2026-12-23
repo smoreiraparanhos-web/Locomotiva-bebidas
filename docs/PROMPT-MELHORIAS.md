@@ -16,7 +16,7 @@ serviço e decidindo com a turma aonde ir.
 Pontos de partida. Confira se ainda valem:
 - O horário não aparece no site.
 - Não há foto do salão, da fachada nem da turma.
-- Não há medição de cliques em "Como chegar" e "Mandar para a turma".
+- Não há medição de cliques em "Como chegar" e "Mandar no grupo".
 
 Entregue até cinco melhorias em ordem de efeito. Separe o que dá para fazer já
 do que depende de dado da loja. Não altere arquivos.

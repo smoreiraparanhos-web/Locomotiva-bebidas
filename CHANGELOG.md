@@ -1,5 +1,14 @@
 # Mudanças
 
+## 5.0.0 (dezembro de 2026)
+
+Bar raiz: o site ganha a matéria do lugar, para público adulto.
+
+- Mesa de sinuca em 3D na abertura, com versão simples para aparelho sem placa de vídeo.
+- Comanda da noite, que vira imagem para mandar no grupo.
+- Fotos reais das cervejas em faixa contínua, placa de rua com o número 417.
+- Saem o visual colorido, o letreiro de neon e o balcão recortado.
+
 ## 2.0.0 (dezembro de 2026)
 
 O site passa a representar a loja real de Eldorado do Sul.

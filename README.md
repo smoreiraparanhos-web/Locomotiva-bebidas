@@ -18,13 +18,13 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ## Tarefas comuns
 
-### Trocar uma bebida do balcão
+### Mudar as opções da comanda
 
-O balcão mostra seis destaques, sem preço. No `index.html`, ache `counter__row` e troque a imagem e o nome. A foto vai em `assets/images/bar/`: 480 × 720 px, fundo transparente, base da garrafa encostada embaixo. Rode `npm test`: ele acusa foto faltando ou sem uso.
+Cada opção é um `<label>` em `index.html`. `data-label` é o que aparece no papel; `value` é o que entra no convite: `value="sinuca"` vira "Hoje é dia de sinuca".
 
-### Mudar as opções de "Tá procurando o quê?"
+### Trocar as fotos
 
-Cada opção é um `<label>` em `index.html`. O `value` é o texto que entra na frase e no convite: `value="jogar sinuca"` vira "Hoje eu quero jogar sinuca".
+Coloque o arquivo em `assets/images/photos/` e troque o nome no `index.html`. `npm test` acusa foto faltando ou sem uso.
 
 ### Divulgar uma campanha ou evento
 
@@ -45,7 +45,7 @@ css/base/             tokens de design, fontes e regras gerais
 css/components/       botões e janela de idade
 css/sections/         abertura, seções da noite, localização e páginas avulsas
 js/main.js            liga os módulos
-js/modules/           um comportamento por arquivo (a sinuca são três: física, desenho e jogo)
+js/modules/           um comportamento por arquivo (sinuca: `pool-*`; comanda: `order*` e `invite`)
 js/services/          links de WhatsApp
 js/utils/             funções de apoio
 assets/images/        imagens usadas no site

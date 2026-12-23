@@ -1,28 +1,23 @@
 /* Design tokens: a única fonte de cor, tipo, espaço e movimento. Ver docs/DESIGN-SYSTEM.md */
 :root {
-  /* As luzes e os objetos do salão */
-  --night: #160b2e;
-  --violet: #8f5bff;
-  --felt: #0f7a5a;
-  --felt-deep: #06392b;
-  --ball: #f6c51b;
-  --cue: #d3222f;
-  --cue-deep: #8d1420;
-  --orange: #ff7a1a;
-  --wood: #5b2c17;
-  --wood-light: #8a4a26;
-  --foam: #fffaf0;        /* espuma do chope */
+  --dark: #0e0906;          /* bar com a luz baixa */
+  --smoke: #b9a88a;         /* texto secundário */
+  --cream: #ecdfc3;         /* tinta de placa */
+  --lamp: #e9a23b;          /* luz da luminária */
+  --wine: #7d2016;          /* cabo do taco */
+  --paper: #e9dcbf;
+  --ink: #2b1d14;
+  --pen: #173a8a;           /* caneta da comanda */
+  --enamel: #123a7c;        /* placa de rua */
+  --night: #0b0716;         /* salão com a luz roxa */
 
-  /* Tipografia */
-  --display: 'Caprasimo', 'Cooper Black', Georgia, serif;
-  --neon: 'Tilt Neon', 'Trebuchet MS', sans-serif;
-  --sans: 'Figtree', 'Segoe UI', sans-serif;
+  --sign: 'Rakkas', 'Rockwell Condensed', 'Rockwell', serif;
+  --type: 'Special Elite', 'Courier New', monospace;
+  --hand: 'Covered By Your Grace', 'Segoe Print', cursive;
+  --sans: 'Archivo Narrow', 'Arial Narrow', sans-serif;
 
-  /* Espaço */
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section: clamp(5rem, 10vw, 9rem);
-  --curve: clamp(2.5rem, 7vw, 7rem);  /* altura da onda entre seções */
-
-  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --section: clamp(5rem, 9vw, 8.5rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
-/* Ponto de quebra: 45rem, o mesmo de pool-game.js. */
+/* Ponto de quebra: 50rem. */

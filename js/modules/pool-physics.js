@@ -8,7 +8,7 @@ const STOP = 1.2;
 
 export const MAX_SPEED = 250;
 
-export function createPool({ width, height, radius, colors = 4 }) {
+export function createPool({ width, height, radius, colors = 6 }) {
   const upright = height > width;
   const long = upright ? height : width;
   const at = (along, across) => (upright ? { x: across, y: long - along } : { x: along, y: across });
@@ -21,8 +21,8 @@ export function createPool({ width, height, radius, colors = 4 }) {
 
   const rack = () => {
     const gap = radius * 1.03;
-    // Losango de quatro bolas: uma na frente, duas no meio, uma atrás.
-    const spots = [[0, 0], [1.74, -1], [1.74, 1], [3.48, 0]];
+    // Triângulo de seis: uma na frente, duas no meio, três atrás.
+    const spots = [[0, 0], [1.74, -1], [1.74, 1], [3.48, -2], [3.48, 2], [3.48, 0]];
     balls.length = 0;
     balls.push({ id: 0, ...head, vx: 0, vy: 0, potted: false });
     for (let i = 0; i < colors; i += 1) {
@@ -106,9 +106,26 @@ export function createPool({ width, height, radius, colors = 4 }) {
     return true;
   };
 
+  /* Até onde a branca vai, nessa direção, antes de bater em bola ou tabela. */
+  const reach = (angle) => {
+    const [cue, ...others] = balls;
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    const walls = [
+      dx > 0 ? (width - radius - cue.x) / dx : (radius - cue.x) / dx,
+      dy > 0 ? (height - radius - cue.y) / dy : (radius - cue.y) / dy,
+    ].filter((distance) => distance > 0);
+    const hits = others.filter((ball) => !ball.potted).map((ball) => {
+      const along = (ball.x - cue.x) * dx + (ball.y - cue.y) * dy;
+      const side = Math.abs((ball.x - cue.x) * dy - (ball.y - cue.y) * dx);
+      return along > 0 && side < radius * 2 ? along - Math.sqrt((radius * 2) ** 2 - side ** 2) : Infinity;
+    });
+    return Math.max(0, Math.min(...walls, ...hits));
+  };
+
   rack();
   return {
-    width, height, radius, pockets, pocketRadius, balls, rack, moving, advance, shoot,
+    width, height, radius, pockets, pocketRadius, balls, rack, moving, advance, shoot, reach,
     get strokes() { return strokes; },
     get left() { return balls.filter((ball) => ball.id && !ball.potted).length; },
   };

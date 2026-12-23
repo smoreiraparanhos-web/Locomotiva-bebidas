@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { STORE } from '../data/store.js';
 import { activeCampaigns } from '../js/modules/campaign-schedule.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
-import { inviteText, wishText } from '../js/modules/wish.js';
+import { inviteText } from '../js/modules/invite.js';
 
 test('link aponta para o número da loja e preserva o texto', () => {
   const link = new URL(whatsappLink('Olá & até\nlogo'));
@@ -27,8 +27,9 @@ test('convite para amigos não leva número: quem envia escolhe o destino', () =
   assert.equal(link.searchParams.get('text'), 'Bora na Locomotiva hoje?');
 });
 
-test('o convite junta as escolhas em uma frase', () => {
-  assert.equal(wishText(['resenhar']), 'resenhar');
-  assert.equal(wishText(['beber uma', 'resenhar', 'jogar sinuca']), 'beber uma, resenhar e jogar sinuca');
-  assert.match(inviteText([], 'https://x.y/'), /Hoje eu quero sair de casa\. Av\. Emancipação, 417, Eldorado do Sul\. https:\/\/x\.y\/$/);
+test('o convite leva o que foi preenchido e pula o que ficou vazio', () => {
+  const url = 'https://x.y/';
+  assert.equal(inviteText({ plans: ['sinuca', 'resenha'], crew: 'Duda e Rafa', time: '19h30' }, url),
+    'Bora na Locomotiva, 19h30?\nNa mesa: Duda e Rafa.\nHoje é dia de sinuca e resenha.\nAv. Emancipação, 417, Eldorado do Sul.\nhttps://x.y/');
+  assert.equal(inviteText({ plans: [], crew: '', time: '' }, url), 'Bora na Locomotiva depois do serviço?\nAv. Emancipação, 417, Eldorado do Sul.\nhttps://x.y/');
 });

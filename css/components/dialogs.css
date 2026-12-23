@@ -1,4 +1,5 @@
-.age-gate { margin: auto; width: min(100% - 2rem, 29rem); padding: 2.6rem 2rem 2.2rem; border: 0; border-radius: 2.6rem; background: var(--foam); color: var(--night); text-align: center; }
-.age-gate::backdrop { background: rgb(22 11 46 / .93); }
-.age-gate h2 { font-size: 2.6rem; margin-bottom: .8rem; }
+.age-gate { margin: auto; width: min(100% - 2rem, 27rem); padding: 2.4rem 2rem 2rem; border: 0; border-radius: 3px; background: var(--paper); color: var(--ink); text-align: center; }
+.age-gate::backdrop { background: rgb(8 5 3 / .9); }
+.age-gate h2 { font-size: 3.2rem; margin-bottom: .6rem; }
+.age-gate p { font-family: var(--type); font-size: 1.1rem; }
 .age-gate__actions { display: grid; gap: .6rem; margin-top: 1.6rem; }

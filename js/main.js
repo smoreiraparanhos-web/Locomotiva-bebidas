@@ -4,10 +4,10 @@ import { initDock } from './modules/dock.js';
 import { initMap } from './modules/map.js';
 import { initPoolGame } from './modules/pool-game.js';
 import { initWhatsappLinks } from './modules/whatsapp-links.js';
-import { initWish } from './modules/wish.js';
+import { initOrder } from './modules/order.js';
 
 /* Um módulo com defeito não pode levar os outros junto. */
-[initWhatsappLinks, initAgeGate, initWish, initPoolGame, initDock, initCampaigns, initMap].forEach((init) => {
+[initWhatsappLinks, initAgeGate, initOrder, initPoolGame, initDock, initCampaigns, initMap].forEach((init) => {
   try { init(); } catch (error) { console.error(error); }
 });
 
