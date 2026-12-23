@@ -24,6 +24,7 @@ const emptyMarkup = (query) => `<div class="catalog__empty">
 export function initCatalog({ onRender }) {
   const root = qs('.catalog');
   const results = qs('.catalog__results', root);
+  const bar = qs('.catalog__bar', root);
   const tabs = qs('.catalog__tabs', root);
   const search = qs('.catalog__search input', root);
   const status = qs('.catalog__status', root);
@@ -44,6 +45,12 @@ export function initCatalog({ onRender }) {
     onRender();
   };
 
+  /* Com o catálogo rolado, a troca de produtos deixaria o começo escondido atrás do filtro. */
+  const showStart = () => {
+    const hidden = results.getBoundingClientRect().top - bar.offsetHeight;
+    if (hidden < 0) scrollBy({ top: hidden, behavior: 'instant' });
+  };
+
   const select = (category) => {
     Object.assign(state, { category, query: '' });
     search.value = '';
@@ -52,11 +59,14 @@ export function initCatalog({ onRender }) {
 
   tabs.addEventListener('click', (event) => {
     const tab = event.target.closest('.tab');
-    if (tab) select(tab.dataset.category);
+    if (!tab) return;
+    select(tab.dataset.category);
+    showStart();
   });
   search.addEventListener('input', () => {
     Object.assign(state, { category: 'todas', query: search.value });
     render();
+    showStart();
   });
 
   /* Vagões e menu apontam para #cervejas, #gins...: o endereço pode ser compartilhado. */

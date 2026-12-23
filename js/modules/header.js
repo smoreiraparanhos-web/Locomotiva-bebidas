@@ -1,10 +1,11 @@
 import { onScrollFrame, qs, qsa } from '../utils/dom.js';
 
-/* Cabeçalho: troca de cor conforme o fundo, some ao descer e volta ao subir; menu do celular. */
+/* Cabeçalho: troca de cor conforme o fundo, some ao descer e volta ao subir, menos sobre o filtro do catálogo; menu do celular. */
 export function initHeader() {
   const header = qs('.header');
   const toggle = qs('.header__toggle', header);
   const nav = qs('.header__nav', header);
+  const filterBar = qs('.catalog__bar');
   const themed = qsa('[data-header]:not([hidden])');
   let lastY = scrollY;
 
@@ -31,6 +32,9 @@ export function initHeader() {
       header.classList.toggle('is-hidden', moved > 0 && scrollY > innerHeight * 0.6);
       lastY = scrollY;
     }
+    // O filtro do catálogo prende no mesmo lugar: os dois juntos ficariam um por cima do outro.
+    const { top, bottom } = filterBar.getBoundingClientRect();
+    if (top < header.offsetHeight && bottom > 0) header.classList.add('is-hidden');
   });
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 }

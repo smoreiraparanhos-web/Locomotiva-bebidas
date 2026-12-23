@@ -19,10 +19,11 @@
   .product__add:hover { background: var(--warm-white); color: var(--coal); }
   .product__ask:hover { background-size: 0 1.5px; background-position: right calc(100% - .55rem); }
 }
-/* Quantidade ímpar no celular: o primeiro card ocupa a linha toda e a grade fecha sem buraco. */
+/* Quantidade ímpar no celular: o último card ocupa a linha toda e a grade fecha sem buraco.
+   Não é o primeiro porque, sozinho, ele tomaria a tela de quem acaba de chegar ao catálogo. */
 @media (max-width: 44.99rem) {
-  .product--featured:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-  .product--featured:first-child:nth-last-child(odd) .product__stage { aspect-ratio: 1; }
+  .product:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+  .product:last-child:nth-child(odd):not(:first-child) .product__stage { aspect-ratio: 8 / 5; }
 }
 @media (min-width: 60rem) {
   .product--featured { grid-column: span 2; grid-row: span 2; }

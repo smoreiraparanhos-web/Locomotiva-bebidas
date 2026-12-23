@@ -24,8 +24,20 @@ export function initOrderList(store) {
   const note = qs('textarea', dialog);
   const send = qs('.ticket__send', dialog);
   const live = qs('#list-status');
+  const dock = qs('.dock__whatsapp');
+  const dockLabel = qs('span', dock);
+  const dockDefault = { label: dockLabel.textContent, message: dock.dataset.whatsapp };
 
-  const updateLink = () => { send.href = whatsappLink(listMessage(store.items(), note.value)); };
+  /* Com itens, a barra fixa do celular envia a lista; vazia, volta à mensagem geral. */
+  const updateLinks = () => {
+    const total = store.total();
+    const message = listMessage(store.items(), note.value);
+    send.href = whatsappLink(message);
+    dockLabel.textContent = total ? `Enviar lista (${total})` : dockDefault.label;
+    // O atributo também muda: é dele que o whatsapp-links.js monta o endereço.
+    dock.dataset.whatsapp = total ? message : dockDefault.message;
+    dock.href = whatsappLink(dock.dataset.whatsapp);
+  };
 
   const paint = () => {
     const total = store.total();
@@ -38,7 +50,7 @@ export function initOrderList(store) {
       badge.textContent = quantity;
       badge.hidden = quantity === 0;
     });
-    updateLink();
+    updateLinks();
   };
 
   document.addEventListener('click', (event) => {
@@ -62,7 +74,7 @@ export function initOrderList(store) {
     if (event.target.closest('[data-clear]')) store.clear();
     if (event.target === dialog || event.target.closest('[data-close], [data-close-link]')) dialog.close();
   });
-  note.addEventListener('input', updateLink);
+  note.addEventListener('input', updateLinks);
 
   store.subscribe(paint);
   paint();

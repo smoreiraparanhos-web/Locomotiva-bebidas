@@ -54,6 +54,38 @@ async function checkFadedHero(page) {
   await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero__content .button')).pointerEvents === 'auto', null, { timeout: 5000 });
 }
 
+/* Ao chegar pelo botão da abertura, já dá para ver uma bebida inteira acima da barra fixa. */
+async function checkFirstProduct(page, screen) {
+  if (!screen.touch || screen.height < 800) return; // em tela baixa não cabe
+  await page.evaluate(() => document.querySelector('#bebidas').scrollIntoView({ behavior: 'instant' }));
+  const { card, dock } = await page.evaluate(() => ({
+    card: document.querySelector('.product').getBoundingClientRect().bottom,
+    dock: document.querySelector('.dock').getBoundingClientRect().top,
+  }));
+  assert.ok(card <= dock, `primeira bebida termina em ${Math.round(card)}px e a barra começa em ${Math.round(dock)}px`);
+}
+
+/* Trocar de categoria com o catálogo rolado mostra o começo dela, logo abaixo do filtro. */
+async function checkCategoryStart(page) {
+  await page.locator('.tab[data-category="todas"]').click();
+  await page.locator('.product').nth(20).evaluate((card) => card.scrollIntoView({ behavior: 'instant' }));
+  await page.locator('.tab[data-category="gins"]').click();
+  await page.waitForTimeout(300);
+  const { bar, title } = await page.evaluate(() => ({
+    bar: document.querySelector('.catalog__bar').getBoundingClientRect().bottom,
+    title: document.querySelector('.shelf__title').getBoundingClientRect().top,
+  }));
+  assert.ok(title >= bar && title < bar + 120, `título em ${Math.round(title)}px, filtro até ${Math.round(bar)}px`);
+
+  // Subir a página dentro do catálogo não traz o cabeçalho para cima do filtro.
+  await page.locator('.tab[data-category="todas"]').click();
+  await page.locator('.product').nth(20).evaluate((card) => card.scrollIntoView({ behavior: 'instant' }));
+  await page.waitForTimeout(100);
+  await page.evaluate(() => scrollBy({ top: -300, behavior: 'instant' }));
+  await page.waitForTimeout(100);
+  assert.ok(await page.locator('.header').evaluate((header) => header.classList.contains('is-hidden')), 'cabeçalho sobre o filtro');
+}
+
 async function checkScreen(screen) {
   const { context, page, problems } = await openPage(screen);
 
@@ -66,6 +98,9 @@ async function checkScreen(screen) {
   await checkHeroActions(page);
 
   assert.equal(await page.locator('.product').count(), PRODUCTS.length);
+  await checkFirstProduct(page, screen);
+  await checkCategoryStart(page);
+  await page.locator('.tab[data-category="todas"]').click();
 
   // Todas as imagens carregam de verdade.
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
@@ -104,9 +139,19 @@ async function checkScreen(screen) {
   const message = messageOf(await page.locator('.ticket__send').getAttribute('href'));
   assert.match(message, /2x Beefeater London Dry, 750 ml\n1x Rock’s, Gin seco, 1 L\n\nObservação: com gelo/);
   await page.locator('#ticket [data-close]').click();
+
+  // A barra fixa leva a mesma mensagem da lista e volta ao normal quando ela esvazia.
+  const dock = page.locator('.dock a');
+  assert.equal(await dock.textContent(), 'Enviar lista (3)');
+  assert.equal(messageOf(await dock.getAttribute('href')), message);
   await page.reload();
+  assert.equal(await dock.textContent(), 'Enviar lista (3)', 'lista guardada volta para a barra');
   assert.equal(await page.locator('[data-list-count]').first().textContent(), '3');
   assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
+
+  await page.evaluate(() => document.querySelector('#ticket [data-clear]').click());
+  assert.equal(await dock.textContent(), 'WhatsApp');
+  assert.match(messageOf(await dock.getAttribute('href')), /quero fazer uma consulta/);
 
   // Galeria.
   await page.locator('[data-photo]').first().click();

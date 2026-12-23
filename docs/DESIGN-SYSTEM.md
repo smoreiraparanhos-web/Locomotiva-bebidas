@@ -45,7 +45,7 @@ Movimento grande só ligado à rolagem ou ao dedo. O vapor é o único que se mo
 ## Componentes
 
 - **Botão** `.button` + `--light`, `--dark` ou `--outline`. Preenche da esquerda para a direita, no sentido da viagem.
-- **Card** `.product`: palco 4:5, produto apoiado atrás da borda do vagão, nome, detalhe, preço, consulta e `+`. `--featured` ocupa 2 × 2.
+- **Card** `.product`: palco 4:5, produto apoiado atrás da borda do vagão, nome, detalhe, preço, consulta e `+`. No computador, `--featured` ocupa 2 × 2. No celular, se a quantidade for ímpar, o último card ocupa a linha toda.
 - **Anoitecer** `.nightfall`: o farol troca o dia pela noite. Uma vez por página, no máximo.
 - **Painel** `.board`: palhetas de 34 colunas no computador e 18 no celular.
 - **Vagão** `.wagon`, **placa** `.sign`, **bilhete** `.ticket`.
