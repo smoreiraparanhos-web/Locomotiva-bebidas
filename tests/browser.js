@@ -35,8 +35,8 @@ async function checkScreen(screen) {
   const { context, page, problems } = await openPage(screen);
 
   // Idade: Esc não pula a pergunta; o "sim" fecha.
-  await page.keyboard.press('Escape');
-  assert.ok(await page.locator('#age-gate').evaluate((dialog) => dialog.open), 'idade continua aberta');
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
 
   assert.equal(await page.locator('.product').count(), PRODUCTS.length);

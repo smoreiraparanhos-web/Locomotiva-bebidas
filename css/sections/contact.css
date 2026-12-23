@@ -15,6 +15,8 @@
 .flap.is-turning { animation: flap 90ms linear infinite; }
 .flap .icon { font-size: calc(var(--cell) * .72); }
 @keyframes flap { from { transform: perspective(12em) rotateX(-70deg); } to { transform: none; } }
+/* No celular a palheta é mais alta: cada fileira é um alvo de toque de 44 px. */
+@media (max-width: 59.99rem) { .flap { height: max(2.75rem, calc(var(--cell) * 1.55)); font-size: calc(var(--cell) * 1.35); } }
 @media (hover: hover) { .board.is-flaps a:hover .flap { color: var(--amber); } }
 .board.is-flaps a:active .flap { color: var(--amber); }
 @media (min-width: 60rem) {

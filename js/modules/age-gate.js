@@ -8,10 +8,13 @@ export function initAgeGate() {
   const dialog = qs('#age-gate');
   if (!dialog?.showModal || readStorage(KEY, false)) return;
 
-  dialog.addEventListener('cancel', (event) => event.preventDefault());
+  // O Chrome fecha <dialog> com Esc ou com o "voltar" do Android mesmo cancelando o evento.
+  let confirmed = false;
+  dialog.addEventListener('close', () => { if (!confirmed) dialog.showModal(); });
   dialog.addEventListener('click', (event) => {
     const answer = event.target.closest('[data-age]')?.dataset.age;
     if (answer === 'yes') {
+      confirmed = true;
       writeStorage(KEY, true);
       dialog.close();
     } else if (answer === 'no') {
