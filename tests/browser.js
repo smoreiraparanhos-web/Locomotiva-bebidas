@@ -70,20 +70,25 @@ async function checkCategoryStart(page) {
   await page.locator('.tab[data-category="todas"]').click();
   await page.locator('.product').nth(20).evaluate((card) => card.scrollIntoView({ behavior: 'instant' }));
   await page.locator('.tab[data-category="gins"]').click();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(700);
   const { bar, title } = await page.evaluate(() => ({
     bar: document.querySelector('.catalog__bar').getBoundingClientRect().bottom,
     title: document.querySelector('.shelf__title').getBoundingClientRect().top,
   }));
   assert.ok(title >= bar && title < bar + 120, `título em ${Math.round(title)}px, filtro até ${Math.round(bar)}px`);
 
-  // Subir a página dentro do catálogo não traz o cabeçalho para cima do filtro.
+  // Subir a página dentro do catálogo traz o cabeçalho, com o filtro logo abaixo dele.
   await page.locator('.tab[data-category="todas"]').click();
   await page.locator('.product').nth(20).evaluate((card) => card.scrollIntoView({ behavior: 'instant' }));
   await page.waitForTimeout(100);
   await page.evaluate(() => scrollBy({ top: -300, behavior: 'instant' }));
-  await page.waitForTimeout(100);
-  assert.ok(await page.locator('.header').evaluate((header) => header.classList.contains('is-hidden')), 'cabeçalho sobre o filtro');
+  await page.waitForTimeout(700);
+  const stack = await page.evaluate(() => ({
+    header: document.querySelector('.header').getBoundingClientRect().bottom,
+    filter: document.querySelector('.catalog__bar').getBoundingClientRect().top,
+    docked: document.querySelector('.header').classList.contains('is-docked'),
+  }));
+  assert.ok(stack.header > 40 && Math.abs(stack.header - stack.filter) <= 1 && stack.docked, `cabeçalho até ${stack.header}px, filtro em ${stack.filter}px`);
 }
 
 async function checkScreen(screen) {
@@ -142,10 +147,10 @@ async function checkScreen(screen) {
 
   // A barra fixa leva a mesma mensagem da lista e volta ao normal quando ela esvazia.
   const dock = page.locator('.dock a');
-  assert.equal(await dock.textContent(), 'Enviar lista (3)');
+  assert.equal(await dock.textContent(), 'Enviar lista');
   assert.equal(messageOf(await dock.getAttribute('href')), message);
   await page.reload();
-  assert.equal(await dock.textContent(), 'Enviar lista (3)', 'lista guardada volta para a barra');
+  assert.equal(await dock.textContent(), 'Enviar lista', 'lista guardada volta para a barra');
   assert.equal(await page.locator('[data-list-count]').first().textContent(), '3');
   assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
 

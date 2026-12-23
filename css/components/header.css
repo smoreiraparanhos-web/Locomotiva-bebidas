@@ -1,6 +1,7 @@
 .header { --ink: var(--warm-white); --paper: var(--coal); position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ink); transition: transform var(--medium) var(--ease-out), color var(--medium); }
 .header[data-theme='light'] { --ink: var(--coal); --paper: var(--warm-white); }
 .header.is-hidden:not(.is-open) { transform: translateY(-100%); }
+.header.is-docked:not(.is-open) { background: var(--paper); }
 .header__bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.1rem var(--gutter); }
 .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .7rem; font: 800 1.5rem/1 var(--serif); letter-spacing: -.02em; text-decoration: none; }
 .wordmark svg { width: 2.1rem; height: 2.1rem; }

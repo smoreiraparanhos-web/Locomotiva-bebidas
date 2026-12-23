@@ -45,9 +45,10 @@ export function initCatalog({ onRender }) {
     onRender();
   };
 
-  /* Com o catálogo rolado, a troca de produtos deixaria o começo escondido atrás do filtro. */
+  /* Com o catálogo rolado, a troca de produtos deixaria o começo escondido atrás do filtro.
+     Subir a página traz o cabeçalho de volta, então a conta inclui a altura dele. */
   const showStart = () => {
-    const hidden = results.getBoundingClientRect().top - bar.offsetHeight;
+    const hidden = results.getBoundingClientRect().top - bar.offsetHeight - qs('.header').offsetHeight;
     if (hidden < 0) scrollBy({ top: hidden, behavior: 'instant' });
   };
 

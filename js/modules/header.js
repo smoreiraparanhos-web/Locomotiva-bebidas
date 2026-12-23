@@ -1,13 +1,19 @@
 import { onScrollFrame, qs, qsa } from '../utils/dom.js';
 
-/* Cabeçalho: troca de cor conforme o fundo, some ao descer e volta ao subir, menos sobre o filtro do catálogo; menu do celular. */
+/* Cabeçalho: troca de cor conforme o fundo, some ao descer e volta ao subir, com o filtro do catálogo logo abaixo; menu do celular. */
 export function initHeader() {
   const header = qs('.header');
   const toggle = qs('.header__toggle', header);
   const nav = qs('.header__nav', header);
-  const filterBar = qs('.catalog__bar');
+  const catalog = qs('.catalog');
   const themed = qsa('[data-header]:not([hidden])');
   let lastY = scrollY;
+
+  /* `--header-offset` diz ao filtro do catálogo quanto descer para não ficar atrás do cabeçalho. */
+  const setHidden = (hidden) => {
+    header.classList.toggle('is-hidden', hidden);
+    document.documentElement.style.setProperty('--header-offset', hidden ? '0px' : `${header.offsetHeight}px`);
+  };
 
   const setMenu = (open) => {
     header.classList.toggle('is-open', open);
@@ -29,12 +35,11 @@ export function initHeader() {
     if (current) header.dataset.theme = current.dataset.header;
     const moved = scrollY - lastY;
     if (Math.abs(moved) > 6) {
-      header.classList.toggle('is-hidden', moved > 0 && scrollY > innerHeight * 0.6);
+      setHidden(moved > 0 && scrollY > innerHeight * 0.6);
       lastY = scrollY;
     }
-    // O filtro do catálogo prende no mesmo lugar: os dois juntos ficariam um por cima do outro.
-    const { top, bottom } = filterBar.getBoundingClientRect();
-    if (top < header.offsetHeight && bottom > 0) header.classList.add('is-hidden');
+    // No catálogo o cabeçalho ganha fundo: não se mistura ao título e forma um bloco com o filtro.
+    header.classList.toggle('is-docked', current === catalog);
   });
-  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  header.addEventListener('focusin', () => setHidden(false));
 }
