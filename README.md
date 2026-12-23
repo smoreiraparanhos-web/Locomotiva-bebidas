@@ -1,8 +1,8 @@
 # Locomotiva Bebidas
 
-Site da Locomotiva Bebidas, comércio de bebidas e conveniência na Av. Emancipação, 417, em Eldorado do Sul (RS).
+Site da Locomotiva Bebidas, bar com sinuca e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS).
 
-O objetivo é um só: a pessoa encontra o rótulo, junta o que quer em uma lista e consulta valor e disponibilidade pelo WhatsApp.
+A proposta é uma só: **"Saiu do serviço? Aqui é o lugar certo."** Quem abre o site precisa sentir vontade de ir hoje à noite, chamar a turma e achar o caminho.
 
 **Tecnologia:** HTML, CSS e JavaScript em módulos nativos. Sem framework, sem dependências e sem etapa de build. O arquivo que você edita é o que o visitante recebe.
 
@@ -18,23 +18,13 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ## Tarefas comuns
 
-### Mudar ou incluir um preço
+### Trocar uma bebida do balcão
 
-Em `data/products.js`, ache o produto e troque `price: null` pelo valor, com ponto:
+O balcão mostra seis destaques, sem preço. No `index.html`, ache `counter__row` e troque a imagem e o nome. A foto vai em `assets/images/bar/`: 480 × 720 px, fundo transparente, base da garrafa encostada embaixo. Rode `npm test`: ele acusa foto faltando ou sem uso.
 
-```js
-product({ id: 'polar-latao', name: 'Polar', detail: 'Latão', price: 7.5, ... })
-```
+### Mudar as opções de "Tá procurando o quê?"
 
-Produto sem `price` aparece como "Valor sob consulta". Para uma promoção, some `promo: 'Leve 3, pague 2'`.
-
-Os preços escritos nas artes do Instagram **não** foram usados: os stories têm de 1 a 2 anos.
-
-### Incluir um produto
-
-1. Salve a foto em `assets/images/products/<categoria>/<id>.webp`: 480 × 720 px, fundo transparente, base do produto encostada embaixo.
-2. Copie uma linha de `data/products.js` e troque os dados. `volume` só quando estiver no rótulo.
-3. Rode `npm test`. Ele acusa foto faltando, id repetido ou categoria errada.
+Cada opção é um `<label>` em `index.html`. O `value` é o texto que entra na frase e no convite: `value="jogar sinuca"` vira "Hoje eu quero jogar sinuca".
 
 ### Divulgar uma campanha ou evento
 
@@ -49,19 +39,20 @@ Em `data/store.js` e no `index.html`. Se um dos dois ficar para trás, `npm test
 ```
 index.html            conteúdo e SEO
 404.html              página de erro do GitHub Pages
-data/                 o que muda no dia a dia: loja, produtos, categorias, campanhas
+privacidade.html      o que o site guarda
+data/                 loja e campanhas
 css/base/             tokens de design, fontes e regras gerais
-css/components/       botão, cabeçalho, card de produto, janelas
-css/sections/         uma folha por seção da página
+css/components/       botões e janela de idade
+css/sections/         abertura, seções da noite, localização e páginas avulsas
 js/main.js            liga os módulos
-js/modules/           um comportamento por arquivo
-js/services/          mensagens e links de WhatsApp
+js/modules/           um comportamento por arquivo (a sinuca são três: física, desenho e jogo)
+js/services/          links de WhatsApp
 js/utils/             funções de apoio
 assets/images/        imagens usadas no site
 assets/originals/     as 35 fotos originais, intocadas
 tools/                servidor local, recorte das fotos
 tests/                testes automáticos
-docs/                 arquitetura, design system, biblioteca de imagens, publicação, auditoria e testes
+docs/                 arquitetura, design system, imagens, publicação, auditoria e testes
 archive/              versão anterior (destilaria fictícia), fora do Google
 ```
 
@@ -75,7 +66,7 @@ O agente `.claude/agents/locomotiva.md` conhece as regras do projeto. Os prompts
 npm test
 ```
 
-Confere dados, caminhos, SEO e regras da lista em menos de um segundo.
+Confere a física da sinuca, caminhos, links e SEO em menos de um segundo.
 
 ```bash
 npm run test:browser

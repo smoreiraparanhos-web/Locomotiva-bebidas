@@ -4,8 +4,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { CATEGORIES } from '../data/categories.js';
-import { PRODUCTS } from '../data/products.js';
 import { STORE } from '../data/store.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -16,7 +14,7 @@ const html = read('index.html');
 
 test('todo arquivo citado no HTML existe', () => {
   const paths = [...html.matchAll(/(?:src|srcset|href)="((?:assets|css|js)\/[^"#]+)"/g)].map((match) => match[1]);
-  assert.ok(paths.length > 25);
+  assert.ok(paths.length > 15);
   paths.forEach((path) => assert.ok(existsSync(join(ROOT, path)), path));
 });
 
@@ -27,36 +25,19 @@ test('todo url() do CSS e todo import do JS existe', () => {
     .forEach(([, path]) => assert.ok(existsSync(resolve(dirname(file), path)), `${file}: ${path}`)));
 });
 
-test('todo produto tem foto, e toda foto tem produto', () => {
-  const expected = PRODUCTS.map(({ id, category }) => join(ROOT, `assets/images/products/${category}/${id}.webp`)).sort();
-  assert.deepEqual(walk('assets/images/products').sort(), expected);
-});
-
 test('os 35 originais estão preservados', () => {
   assert.equal(walk('assets/originals').filter((file) => file.endsWith('.png')).length, 35);
 });
 
-test('toda foto recortada é usada no site, e vem de um original', () => {
-  const script = read('tools/assets/crops.sh');
-  walk('assets/images/photos').forEach((file) => {
+test('toda foto publicada é usada', () => {
+  ['photos', 'bar'].flatMap((folder) => walk(`assets/images/${folder}`)).forEach((file) => {
     const name = file.split('/').pop();
-    assert.ok(html.includes(`assets/images/photos/${name}`), `${name} não aparece no HTML`);
-    assert.ok(script.includes(name.replace('.webp', '')), `${name} não está em crops.sh`);
-  });
-});
-
-test('o índice do HTML mostra a quantidade real de cada categoria', () => {
-  CATEGORIES.forEach(({ id }) => {
-    const [, shown] = html.match(new RegExp(`href="#${id}"><b>(\\d+)</b>`));
-    assert.equal(Number(shown), PRODUCTS.filter(({ category }) => category === id).length, id);
+    assert.ok(html.includes(name), `${name} não aparece no HTML`);
   });
 });
 
 test('todo link interno aponta para um id que existe', () => {
-  const generated = new Set(PRODUCTS.map(({ category }) => category)); // abertos pelo catálogo
-  [...html.matchAll(/href="#([^"]+)"/g)].forEach(([, id]) => {
-    assert.ok(html.includes(`id="${id}"`) || generated.has(id), `#${id}`);
-  });
+  [...html.matchAll(/href="#([^"]+)"/g)].forEach(([, id]) => assert.ok(html.includes(`id="${id}"`), `#${id}`));
 });
 
 test('telefone e endereço são iguais no HTML, no JSON-LD e em store.js', () => {

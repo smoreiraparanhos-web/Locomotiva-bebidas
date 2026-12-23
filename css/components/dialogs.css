@@ -1,34 +1,4 @@
-dialog { border: 0; padding: 0; color: var(--ink); max-width: none; max-height: none; }
-dialog::backdrop { background: rgb(6 20 16 / .8); }
-dialog[open] { animation: dialog-in .5s var(--ease-out); }
-@keyframes dialog-in { from { opacity: 0; transform: translateY(1.5rem); } }
-.dialog__close { min-height: 2.75rem; padding: 0 .5rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
-
-/* Bilhete: o picote é recortado de verdade na borda do papel. */
-.ticket { margin: 0 0 0 auto; width: min(100%, 29rem); height: 100dvh; background: var(--chalk); --hole: 9px; mask: radial-gradient(circle at 0 50%, transparent var(--hole), black calc(var(--hole) + .5px)) left / 100% 30px; }
-.ticket[open] { display: flex; flex-direction: column; animation-name: ticket-in; }
-@keyframes ticket-in { from { transform: translateX(100%); } }
-.ticket__head { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 1.6rem 1.2rem 2rem; border-bottom: 2px dashed var(--line); }
-.ticket__head h2 { font-size: 2.6rem; text-transform: uppercase; }
-.ticket__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .5rem 1.6rem 1.5rem 2rem; }
-.ticket__item { display: grid; grid-template-columns: 3.4rem 1fr auto; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-.ticket__photo img { height: 4.6rem; width: auto; margin-inline: auto; }
-.ticket__name { font-weight: 600; line-height: 1.25; }
-.ticket__stepper { display: flex; align-items: center; }
-.ticket__stepper button { width: 2.75rem; height: 2.75rem; font-size: 1.4rem; line-height: 1; border-radius: 50%; }
-.ticket__stepper button:hover { background: rgb(6 20 16 / .1); }
-.ticket__stepper output { min-width: 1.4em; text-align: center; font-weight: 600; }
-.ticket__empty { display: grid; gap: 1.2rem; justify-items: start; padding-block: 3rem; }
-.ticket__form { padding: 1.2rem 1.6rem calc(1.4rem + env(safe-area-inset-bottom)) 2rem; border-top: 2px dashed var(--line); display: grid; gap: .8rem; }
-.ticket__form textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem .9rem; border: 1px solid rgb(6 20 16 / .5); border-radius: var(--radius); background: #fff; resize: vertical; }
-.ticket__form p { font-size: var(--type-small); color: var(--text-soft); }
-
-.age-gate { --focus: var(--felt); margin: auto; width: min(100% - 2rem, 30rem); padding: 2.6rem 2.2rem; border-top: .9rem solid var(--ball); background: var(--chalk); border-radius: var(--radius); }
-.age-gate::backdrop { background: rgb(6 20 16 / .93); }
-.age-gate h2 { font-size: 3.2rem; text-transform: uppercase; margin-bottom: 1rem; }
-.age-gate__actions { display: grid; grid-template-columns: 1fr auto; gap: .8rem; margin-top: 1.8rem; }
-
-.lightbox { margin: auto; background: none; color: #fff; }
-.lightbox img { max-height: 78dvh; width: auto; max-width: calc(100vw - 2rem); margin-inline: auto; border-radius: var(--radius); }
-.lightbox__bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: .6rem; }
-.lightbox__bar button { min-height: 2.75rem; padding: 0 .6rem; font-weight: 600; }
+.age-gate { margin: auto; width: min(100% - 2rem, 29rem); padding: 2.6rem 2rem 2.2rem; border: 0; border-radius: 2.6rem; background: var(--foam); color: var(--night); text-align: center; }
+.age-gate::backdrop { background: rgb(22 11 46 / .93); }
+.age-gate h2 { font-size: 2.6rem; margin-bottom: .8rem; }
+.age-gate__actions { display: grid; gap: .6rem; margin-top: 1.6rem; }

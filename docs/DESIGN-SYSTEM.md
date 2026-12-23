@@ -2,52 +2,42 @@
 
 ## Ideia central
 
-**A mesa e o neon.** As fotos da loja têm dois cenários: a mesa de sinuca de dia e o salão com neon à noite. O site usa essas duas luzes como identidade. O teste para um elemento novo: ele existe na loja? Se não, provavelmente é enfeite.
+**Saiu do serviço? Aqui é o lugar certo.** O site é o começo da noite, não um catálogo. O teste para um elemento novo: ele dá vontade de ir à Locomotiva ou ajuda a chegar? Se não, fica fora.
+
+A peça que só esta casa tem é a **mesa de sinuca que funciona**. Cada bola que cai acende uma palavra do letreiro "Lugar de gente feliz", a frase da loja.
 
 ## Cores
 
 | Token | Valor | De onde vem | Uso |
 |---|---|---|---|
-| `--felt` / `--felt-deep` | `#0b4a3b` / `#062e25` | Feltro da mesa | Abertura, contato, rodapé |
-| `--ball` | `#f6c51b` | Bola amarela | Ação principal, faixa "Procura outra coisa?" |
-| `--cue` | `#b3202c` | Bola vermelha | Contadores e aba ativa |
-| `--night` / `--neon` | `#150d33` / `#7c5cff` | Salão à noite | Destilados e galeria |
-| `--chalk` | `#f1f2ec` | Giz do taco | Fundo de leitura |
-| `--ink` | `#0c1512` | | Texto |
+| `--night` | `#160b2e` | Salão à noite | Abertura, narguilé, rodapé, texto sobre claro |
+| `--ball` | `#f6c51b` | Bola 1 | Ação principal e "Tá procurando o quê?" |
+| `--cue` / `--cue-deep` | `#d3222f` / `#8d1420` | Bola 2 | Balcão e destaques |
+| `--felt` / `--felt-deep` | `#0f7a5a` / `#06392b` | Feltro | Mesa e localização |
+| `--violet`, `--orange` | `#8f5bff`, `#ff7a1a` | Neon e bola 4 | Letreiro e bolas |
+| `--wood`, `--wood-light` | `#5b2c17`, `#8a4a26` | Mesa e balcão | Madeira |
+| `--foam` | `#fffaf0` | Espuma do chope | Texto claro e bolachas |
 
-Uma seção escolhe o fundo com `data-surface` (`felt`, `night`, `ball`, `chalk`), e texto, linhas e foco trocam sozinhos.
+Uma cor chapada por seção. Brilho só no letreiro, porque ali é luz.
 
 ## Tipografia
 
-- **Big Shoulders Display** (títulos): desenhada para Chicago, cidade de ferrovia e indústria. Estreita e pesada, permite título grande no celular.
-- **Barlow** (texto): inspirada em placas de estrada e de trem.
+- **Caprasimo** (títulos): gorda e redonda, próxima da letra que a loja usa nos stories.
+- **Tilt Neon** (letreiro): desenhada como tubo de neon. Só no letreiro.
+- **Figtree** (texto).
 
-Títulos com acento usam entrelinha perto de 1, para o acento não encostar na linha de cima.
+## Formas
 
-## Uma personalidade por seção
+Seções começam em onda e passam por cima da anterior. Fotos ficam em arco, sem cortar o objeto. Botões são pílulas. Nada de grade de cartões.
 
-| Seção | Ideia |
-|---|---|
-| Abertura | Cartaz em cima, a mesa embaixo. As fotos chegam engatadas, como um trem |
-| A Locomotiva | A frase da loja passa por cima da foto |
-| Índice | A variedade em números; cada um abre a sua categoria |
-| Catálogo | Garrafas em pé na mesma prateleira, sem caixa em volta |
-| Procura outra coisa? | Faixa amarela, só palavras |
-| Galeria | Mosaico assimétrico |
-| Onde fica | O endereço é o título |
-| Contato | Perguntas prontas |
+## Voz
+
+"Tu", como se fala em Eldorado. Frase curta, de quem chama um amigo.
 
 ## Movimento
 
-`--fast` 180 ms para cor e toque, `--medium` 420 ms para botões e menu, `--slow` 900 ms para a entrada de títulos e fotos. `prefers-reduced-motion` desliga tudo.
-
-## Componentes
-
-- **Botão** `.button` + `--ball`, `--dark` ou `--outline`.
-- **Produto** `.product`. O `+` é uma bola; na lista, vira uma bola vermelha com o número.
-- **Prateleira** `.shelf`: `catalog.js` calcula quantas colunas o título ocupa para a grade fechar sem buraco.
-- **Bilhete** `.ticket`: a lista.
+O movimento responde à pessoa: a tacada, o neon que acende, a garrafa que inclina. Nada anima sozinho, fora o anel que mostra onde puxar a bola branca. `prefers-reduced-motion` desliga os efeitos; as bolas continuam rolando, porque são o próprio jogo.
 
 ## Acessibilidade
 
-Alvos de toque de 44 px, foco visível em todos os fundos, janelas com `<dialog>` nativo, link para pular ao conteúdo.
+A sinuca funciona por teclado (setas miram e dão força, Enter joga) e avisa o resultado em uma região viva. O letreiro é lido inteiro, mesmo apagado. Alvos de toque de 44 px e foco visível em todos os fundos.

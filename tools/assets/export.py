@@ -1,4 +1,4 @@
-"""Gera as imagens do site a partir dos recortes e das fotos originais.
+"""Gera as garrafas do balcão a partir dos recortes. As fotos do salão saem de crops.sh.
 
 Uso: python tools/assets/export.py <pasta_dos_recortes>
 """
@@ -7,8 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from catalog_sources import GALLERY, HEIGHTS, SOURCES
-from cutout import open_area
+from catalog_sources import COUNTER, HEIGHTS, SOURCES
 
 IMAGES = Path(__file__).parents[2] / 'assets/images'
 CANVAS = (480, 720)
@@ -45,26 +44,18 @@ def refine(product_id, image):
 
 
 def export_products(cutouts):
-    for product_id, (source, _, shape) in SOURCES.items():
+    for product_id in COUNTER:
+        shape = SOURCES[product_id][2]
         image = refine(product_id, Image.open(cutouts / f'{product_id}.png').convert('RGBA'))
         height = HEIGHTS[shape]
         width = round(image.width * height / image.height)
         image = image.resize((width, height), Image.Resampling.LANCZOS)
         canvas = Image.new('RGBA', CANVAS)
         canvas.paste(image, ((CANVAS[0] - width) // 2, CANVAS[1] - height))
-        target = IMAGES / 'products' / source.split('/')[0] / f'{product_id}.webp'
+        target = IMAGES / 'bar' / f'{product_id}.webp'
         target.parent.mkdir(parents=True, exist_ok=True)
         canvas.save(target, quality=84, method=6, alpha_quality=90)
 
 
-def export_gallery():
-    (IMAGES / 'gallery').mkdir(parents=True, exist_ok=True)
-    for name, (source, area) in GALLERY.items():
-        image = open_area(source, area)
-        image.save(IMAGES / 'gallery' / f'{name}.webp', quality=84, method=6)
-        print(name, image.size)
-
-
 if __name__ == '__main__':
     export_products(Path(sys.argv[1]))
-    export_gallery()

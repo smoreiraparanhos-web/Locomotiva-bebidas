@@ -1,0 +1,59 @@
+/* Cada seção começa em onda, por cima da anterior. */
+.wave { position: relative; margin-top: calc(var(--curve) * -1); padding-block: calc(var(--section) * .9) calc(var(--section) * .8 + var(--curve)); border-radius: 50% 50% 0 0 / var(--curve) var(--curve) 0 0; }
+
+/* "Tá procurando o quê?": cada escolha muda a frase e o convite. */
+.story { background: var(--ball); color: var(--night); }
+.story__grid { display: grid; gap: 2.4rem; }
+.wish { display: grid; gap: 1.6rem; justify-items: start; align-content: center; }
+.wish h2 { font-size: clamp(3.2rem, 1.6rem + 6vw, 7.6rem); }
+.wish__options { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.wish__options label { position: relative; cursor: pointer; }
+.wish__options input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wish__options span { display: flex; align-items: center; min-height: 3.2rem; padding: .4rem 1.4rem; border-radius: 2rem; box-shadow: inset 0 0 0 2.5px var(--night); font-size: 1.2rem; font-weight: 700; transition: background .2s, color .2s, transform .35s var(--ease-out); }
+.wish__options input:checked + span { background: var(--night); color: var(--ball); }
+.wish__options input:active + span { transform: scale(.94); }
+.wish__options input:focus-visible + span { outline: 3px solid var(--night); outline-offset: 4px; }
+.wish__line { min-height: 2.3em; max-width: 20em; font: 400 clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem)/1.15 var(--display); }
+.wish__line strong { font-weight: 400; color: var(--cue-deep); }
+.story__photo img { width: min(100%, 27rem); margin-inline: auto; border-radius: 50% 50% 3rem 3rem / 36% 36% 3rem 3rem; }
+@media (min-width: 45.01rem) { .story__grid { grid-template-columns: 7fr 4fr; gap: 5vw; align-items: center; } }
+
+/* O balcão: madeira, garrafas em pé e uma bolacha de chope com o nome de cada uma. */
+.counter { background: var(--cue-deep); padding-bottom: 0; overflow: clip; }
+.counter h2 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem); }
+.counter__row { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-inline: max(var(--gutter), (100vw - 84rem) / 2); position: relative; isolation: isolate; }
+.counter__row::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 14.4rem; background: linear-gradient(var(--wood-light) 0 .9rem, var(--wood) .9rem); }
+.counter li { flex: 1 0 9.4rem; display: grid; justify-items: center; }
+.counter li img { height: clamp(19rem, 27vw, 26rem); width: 9.4rem; object-fit: cover; object-position: 50% 100%; margin-bottom: -.1rem; transform-origin: 50% 100%; transition: transform .6s var(--ease-out); }
+.counter li:hover img { transform: rotate(3deg); }
+.coaster { display: grid; place-content: center; width: 9.2rem; height: 9.2rem; margin: 1.9rem 0 2.6rem; padding: 1rem; border-radius: 50%; background: var(--foam); color: var(--night); box-shadow: inset 0 0 0 .32rem var(--foam), inset 0 0 0 .5rem var(--cue), 0 .35rem 0 rgb(0 0 0 / .3); text-align: center; font: 400 1.25rem/1.02 var(--display); rotate: var(--turn, -5deg); }
+.coaster small { display: block; margin-top: .25rem; font: 600 .82rem/1.15 var(--sans); }
+.counter li:nth-child(2n) { --turn: 6deg; }
+.counter li:nth-child(3n) { --turn: -9deg; }
+.counter__note { background: var(--wood); padding: 0 var(--gutter) calc(var(--curve) + 2.6rem); text-align: center; font-size: 1.2rem; }
+@media (max-width: 70rem) {
+  .counter__row { overflow-x: auto; justify-content: start; scroll-snap-type: x proximity; scrollbar-width: none; background: linear-gradient(transparent calc(100% - 14.4rem), var(--wood-light) 0 calc(100% - 13.5rem), var(--wood) 0); }
+  .counter__row::before { display: none; }
+  .counter li { scroll-snap-align: center; }
+}
+
+/* Narguilé: a luz do salão. */
+.smoke { background: var(--night); }
+.smoke__grid { display: grid; gap: 2.4rem; }
+.smoke h2 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem); }
+.smoke__text { display: grid; gap: 1.3rem; justify-items: start; align-content: center; }
+.smoke__text p { max-width: 26em; font-size: 1.25rem; }
+.smoke__text small { font-size: .95rem; color: #c9bdf0; }
+.smoke__photos { display: flex; align-items: end; gap: 1rem; }
+.smoke__photos img { min-width: 0; object-fit: cover; }
+.smoke__photos img:first-child { width: 58%; border-radius: 20rem 20rem 3rem 3rem; }
+.smoke__photos img:last-child { width: 38%; border-radius: 3rem 3rem 20rem 20rem; margin-bottom: 3rem; }
+@media (min-width: 45.01rem) { .smoke__grid { grid-template-columns: 6fr 6fr; gap: 5vw; } }
+
+.campaigns { background: var(--foam); color: var(--night); }
+.campaigns h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem); }
+.campaigns__list { display: grid; gap: 2.5rem; margin-top: 2rem; }
+.campaign { display: grid; gap: 1.5rem; align-items: center; }
+.campaign img { border-radius: 2.4rem; }
+.campaign > div { display: grid; gap: 1rem; justify-items: start; }
+@media (min-width: 45.01rem) { .campaign { grid-template-columns: 22rem 1fr; } }

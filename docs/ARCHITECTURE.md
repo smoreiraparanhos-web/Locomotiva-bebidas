@@ -2,41 +2,37 @@
 
 ## Por que sem framework
 
-É uma página, com um catálogo pequeno e nenhum dado de servidor. HTML, CSS e módulos nativos resolvem, carregam mais rápido e podem ser editados direto pelo GitHub. React ou Next.js somariam uma etapa de build e dependências para manter, sem ganho para o visitante.
-
-Quando isso mudaria: pagamento online, estoque em tempo real ou painel para a loja editar sozinha.
+É uma página, sem dado de servidor. HTML, CSS e módulos nativos resolvem, carregam mais rápido e podem ser editados direto pelo GitHub. Isso mudaria com reserva de mesa em tempo real, pagamento ou painel para a loja.
 
 ## Camadas
 
 ```
-data/  ->  js/services, js/modules/*-store, *-filter, *-schedule  ->  js/modules  ->  index.html
-dados      regras puras, sem DOM (testadas com node --test)           tela
+data/  ->  js/services, pool-physics, campaign-schedule  ->  js/modules  ->  index.html
+dados      regras puras, sem DOM (testadas com node)         tela
 ```
 
-- **Dados** não sabem de tela. Preço muda em um lugar só.
-- **Regras** (busca, lista, campanha, mensagem) não tocam no DOM, por isso têm teste rápido.
-- **Módulos de tela** exportam uma função `init…`. O `main.js` chama cada um isolado: se um falhar, os outros continuam.
+Os módulos de tela exportam uma função `init…`. O `main.js` chama cada um isolado: se um falhar, os outros continuam.
 
-## Decisões
+## A sinuca, em três arquivos
 
-**O catálogo é montado no navegador.** Assim, editar `products.js` no GitHub já atualiza o site. O custo é depender de JavaScript para listar os produtos; o Google executa JavaScript, e nome, endereço, categorias e contato estão no HTML puro.
+- `pool-physics.js`: posição, velocidade, atrito, batida e caçapa. Não conhece tela, por isso o teste joga partidas inteiras em milissegundos.
+- `pool-view.js`: desenha o estado no `<canvas>`. Não decide nada.
+- `pool-game.js`: liga dedo, mouse e teclado à física, e o resultado ao letreiro.
 
-**A abertura é HTML e fotos.** A versão anterior baixava uma sequência 3D de cerca de 2 MB. Agora são cinco recortes de fotos da loja e animação em CSS.
+**Passo fixo.** A física avança em fatias de 1/240 s, não importa a velocidade da tela. Assim o jogo é igual em celular lento e monitor rápido, e a bola não atravessa a tabela.
 
-**A saída da abertura usa `animation-timeline: scroll()`.** O navegador liga a animação à rolagem sem JavaScript. Onde não há suporte, a faixa fica parada.
+**Só a bola branca prende o dedo.** Um botão invisível acompanha a bola com `touch-action: none`. O resto da mesa não captura o toque, então a página rola normalmente.
 
-**O mapa só carrega depois do toque.** O `iframe` do Google é pesado e recebe dados do visitante. `map.js` só o cria a pedido, e a CSP libera `frame-src` apenas para o Google Maps.
+**O desenho para quando a mesa para.** Sem tacada, não há `requestAnimationFrame` gastando bateria.
 
-**Várias folhas de CSS em vez de uma com `@import`.** O `@import` baixa em cascata; os `<link>` baixam em paralelo.
+## Outras decisões
 
-**O link do WhatsApp é `api.whatsapp.com/send`.** O `wa.me` redireciona para lá e, em alguns aparelhos, estraga acentos. No HTML puro fica o `wa.me`, que funciona sem mensagem.
+**O convite não leva número.** `api.whatsapp.com/send?text=` abre a lista de contatos, e a pessoa escolhe o amigo ou o grupo. Os links para a loja levam o número de `data/store.js`.
 
-**A lista fica no navegador** (`localStorage`). Não há servidor, conta nem dado pessoal guardado.
+**O mapa só carrega depois do toque.** O `iframe` do Google é pesado e recebe dados do visitante. A CSP libera `frame-src` apenas para o Google Maps.
+
+**Sem JavaScript**, a mesa some, o letreiro aparece aceso, e endereço, rota e telefone continuam funcionando.
 
 ## Segurança
 
-Texto vindo de dados ou da busca passa por `escapeHtml` antes de entrar na página. Links externos usam `rel="noopener noreferrer"`. A CSP do `index.html` só aceita scripts do próprio site; o pequeno script do `<head>` é liberado por hash, e `npm test` acusa se um mudar sem o outro. Esse script também revela o conteúdo em 4 segundos se o `main.js` não carregar. Não há chave, senha ou formulário que envie dados.
-
-## Endereços
-
-`#cervejas`, `#whiskies`, `#vodkas`, `#gins` e `#licores` abrem o catálogo já filtrado e podem ser compartilhados.
+Texto vindo de `data/campaigns.js` passa por `escapeHtml`. A CSP só aceita scripts do próprio site; o pequeno script do `<head>` é liberado por hash, e `npm test` acusa se um mudar sem o outro. Não há chave, senha ou formulário que envie dados. O navegador guarda só a confirmação de idade.

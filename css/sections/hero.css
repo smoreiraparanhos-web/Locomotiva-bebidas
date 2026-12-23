@@ -1,50 +1,55 @@
-/* Abertura: o cartaz em cima, a mesa de sinuca embaixo. As fotos foram feitas do mesmo ponto,
-   então lado a lado formam uma mesa só. */
-.hero { display: grid; grid-template-rows: auto minmax(18rem, 1fr); min-height: 100svh; overflow: clip; }
-/* Alinha com o cabeçalho, que vai de margem a margem mesmo em monitor largo. */
-.hero__text { width: calc(100% - 2 * var(--gutter)); padding-top: 6.6rem; padding-bottom: clamp(1.6rem, 3.4vh, 2.6rem); }
-.hero__title { font-size: min(var(--type-poster), 19svh); line-height: .84; text-transform: uppercase; letter-spacing: -.005em; }
-.hero__line { display: block; overflow: clip; padding-top: .06em; margin-top: -.06em; }
-.hero__line span { display: block; }
-.hero__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 3rem; margin-top: clamp(1.1rem, 2.6vh, 1.9rem); }
-.hero__lead { max-width: 25em; font-size: var(--type-lead); line-height: 1.4; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+/* Abertura: a parede com o letreiro e a mesa de sinuca, que funciona. */
+.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 1.8rem; padding: 1.1rem var(--gutter) .4rem; font-weight: 600; }
+.top a { text-decoration: none; }
+.top nav { display: flex; gap: 1.8rem; margin-left: auto; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.top nav a:hover { text-decoration: underline; }
+.top__go, .top nav a { white-space: nowrap; }
+.top__go { min-height: 2.75rem; padding: .4rem 1.2rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; font: 400 1.6rem/1 var(--display); }
+.wordmark svg { width: 2.1rem; height: 2.1rem; }
 
-.hero__table { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr 1fr; width: 106%; }
-.hero__table img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 62%; }
-.hero__table li { position: relative; min-height: 0; overflow: hidden; }
-..hero__table img { position: absolute; inset: 0; }
+.bar { padding-bottom: calc(var(--curve) + 1.5rem); overflow: clip; }
+.sign { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .26em; padding: .16em 0 .2em; font: 400 min(10.4vw, 16.5svh)/1 var(--neon); letter-spacing: -.01em; white-space: nowrap; }
+/* Aceso: miolo claro, contorno e halo na cor da bola. */
+.sign__word { --tube: var(--ball); color: #fff; text-shadow: 0 0 .03em #fff, 0 0 .09em var(--tube), 0 0 .22em var(--tube), 0 0 .5em var(--tube); }
+.sign__word:nth-child(2) { --tube: var(--cue); }
+.sign__word:nth-child(3) { --tube: var(--violet); }
+.sign__word:nth-child(4) { --tube: var(--orange); }
+/* Apagado: só o vidro do tubo, mas ainda legível. */
+.js .sign__word:not(.is-lit) { color: #6f60a0; text-shadow: 0 .02em 0 #0c0520; }
+.js .sign__word.is-lit { animation: strike 1s steps(1) both; }
+@keyframes strike { 0% { opacity: .35; } 12% { opacity: 1; } 20% { opacity: .3; } 34% { opacity: 1; } 42% { opacity: .5; } 52% { opacity: 1; } }
 
-/* As fotos chegam engatadas, como um trem parando na plataforma. */
-.js .hero__line span { animation: rise 1s var(--ease-out) backwards; animation-delay: calc(var(--i) * .08s); }
-.js .hero__table li { animation: arrive 1.3s var(--ease-out) backwards; animation-delay: calc(.1s + var(--i) * .07s); }
-@keyframes rise { from { transform: translateY(102%); } }
-@keyframes arrive { from { transform: translateX(60vw); } }
-/* E partem devagar com a rolagem, onde o navegador sabe ligar animação à rolagem. */
-@supports (animation-timeline: scroll()) {
-  .hero__table { animation: depart linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
-  @keyframes depart { to { transform: translateX(-5.6%); } }
-}
+.play { display: grid; gap: 1.4rem; }
+.play__text { display: grid; gap: 1rem; align-content: center; justify-items: start; }
+.play__text h1 { font-size: clamp(2.5rem, 1.7rem + 2.6vw, 4.2rem); }
+.pool__status { min-height: 1.6em; font-weight: 600; color: var(--ball); }
+.pool__finish { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pool { position: relative; aspect-ratio: 218 / 118; filter: drop-shadow(0 1.6rem 1.8rem rgb(0 0 0 / .5)); }
+.pool canvas { width: 100%; height: 100%; }
+/* Área de toque sobre a bola branca, maior do que ela. */
+.pool__cue { position: absolute; width: 4.2rem; height: 4.2rem; margin: -2.1rem 0 0 -2.1rem; border-radius: 50%; touch-action: none; cursor: grab; }
+.pool__cue:active { cursor: grabbing; }
+.pool__cue.is-waiting::after { content: ''; position: absolute; inset: .5rem; border: 3px solid var(--foam); border-radius: 50%; animation: call 1.8s var(--ease-out) infinite; }
+@keyframes call { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+html:not(.js) :is(.pool, .pool__status) { display: none; }
 
-/* No computador, o texto e os botões ocupam o vão à direita do título: sobra tela para as fotos. */
-@media (min-width: 75rem) {
-  .hero__text { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 2.5rem; padding-top: 6.2rem; }
-  .hero__title { font-size: min(var(--type-poster), 17svh, 9vw); }
-  .hero__row { display: grid; gap: 1.2rem; margin: 0 0 .5rem; justify-self: end; width: min(100%, 21rem); }
-  .hero__actions { display: grid; }
+@media (min-width: 45.01rem) {
+  .play { grid-template-columns: minmax(15rem, 4fr) 9fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .pool { width: 100%; max-width: calc((100svh - 17rem) * 1.85); min-width: min(100%, 30rem); justify-self: end; }
 }
-@media (max-width: 59.99rem) {
-  .hero__table { grid-template-columns: repeat(4, 1fr); }
-  .hero__table li:nth-child(n + 5) { display: none; }
+@media (max-width: 62rem) {
+  .top nav { display: none; }
+  .top__go { margin-left: auto; }
 }
-@media (max-width: 40rem) {
-  .hero { min-height: calc(100svh - 3.6rem); }
-  .hero__text { padding-top: 5.4rem; padding-bottom: 1.4rem; }
-  .hero__title { font-size: min(13vw, 10svh); }
-  .hero__lead { font-size: 1.1rem; }
-  .hero__actions { width: 100%; }
-  .hero__actions .button { flex: 1; }
-  .hero__actions .button--outline { display: none; } /* a barra fixa já traz o WhatsApp */
-  .hero__table { grid-template-columns: repeat(3, 1fr); width: 124%; }
-  .hero__table li:nth-child(n + 4) { display: none; }
+@media (max-width: 45rem) {
+  .top { padding-top: .8rem; gap: .75rem; }
+  .top .wordmark { font-size: 1.35rem; }
+  .top__go { padding-inline: 1rem; font-size: 1rem; }
+  .sign { font-size: min(20vw, 10.5svh); line-height: .92; padding: .06em 0 .16em; }
+  .play { gap: .7rem; }
+  .play__text { gap: .3rem; }
+  .play__text h1 { font-size: 1.95rem; }
+  .pool { width: calc(100% + 1.2rem); margin-inline: -.6rem; }
 }

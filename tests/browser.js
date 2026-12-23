@@ -1,9 +1,8 @@
 /* Percurso real em navegador: npm run test:browser
-   Sobe o servidor local e confere, em cinco telas, erros, imagens, layout, lista e WhatsApp. */
+   Sobe o servidor local e confere, em cinco telas, erros, layout, sinuca, convite e links. */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { STORE } from '../data/store.js';
-import { PRODUCTS } from '../data/products.js';
 import { BASE, serve } from '../tools/serve.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -20,9 +19,10 @@ const url = `http://localhost:${server.address().port}${BASE}`;
 const browser = await chromium.launch();
 const messageOf = (href) => new URL(href).searchParams.get('text');
 
-async function openPage(screen, options = {}) {
+async function openPage(screen, { fakeClock = false, ...options } = {}) {
   const context = await browser.newContext({ viewport: screen, hasTouch: Boolean(screen.touch), isMobile: Boolean(screen.touch), ...options });
   const page = await context.newPage();
+  if (fakeClock) await page.clock.install();
   const problems = [];
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });
@@ -31,72 +31,37 @@ async function openPage(screen, options = {}) {
   return { context, page, problems };
 }
 
-/* Toque real nos botões da abertura: o Playwright falha se outra camada receber o clique. */
-async function checkHeroActions(page) {
-  const catalogLink = page.locator('.hero__actions a[href="#bebidas"]');
-  const whatsapp = page.locator('.hero__actions a[data-whatsapp]');
-  if (await whatsapp.isVisible()) await whatsapp.click({ trial: true, timeout: 5000 });
-  await catalogLink.click({ timeout: 5000 });
-  await page.waitForFunction(() => Math.abs(document.querySelector('#bebidas').getBoundingClientRect().top) < innerHeight / 2, null, { timeout: 5000 });
+const cuePlace = (page) => page.locator('.pool__cue').evaluate((cue) => [cue.style.left, cue.style.top].join());
+
+/* Puxa a branca para trás e solta: ela precisa sair do lugar. */
+async function checkShot(page) {
+  const cue = page.locator('.pool__cue');
+  await cue.scrollIntoViewIfNeeded();
+  const before = await cuePlace(page);
+  const box = await cue.boundingBox();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 30, y + 45, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  assert.notEqual(await cuePlace(page), before, 'a tacada não moveu a bola branca');
+
+  // Só a bola branca prende o dedo; o resto da mesa rola a página.
+  assert.equal(await cue.evaluate((element) => getComputedStyle(element).touchAction), 'none');
+  assert.equal(await page.locator('.pool canvas').evaluate((element) => getComputedStyle(element).touchAction), 'auto');
 }
 
-/* Ao chegar pelo botão da abertura, já dá para ver uma bebida inteira acima da barra fixa. */
-async function checkFirstProduct(page, screen) {
-  if (!screen.touch || screen.height < 800) return; // em tela baixa não cabe
-  await page.evaluate(() => document.querySelector('#bebidas').scrollIntoView({ behavior: 'instant' }));
-  const { card, dock } = await page.evaluate(() => ({
-    card: document.querySelector('.product').getBoundingClientRect().bottom,
-    dock: document.querySelector('.dock').getBoundingClientRect().top,
-  }));
-  assert.ok(card <= dock, `primeira bebida termina em ${Math.round(card)}px e a barra começa em ${Math.round(dock)}px`);
-}
-
-/* Trocar de categoria com o catálogo rolado mostra o começo dela, logo abaixo do filtro. */
-async function checkCategoryStart(page) {
-  await page.locator('.tab[data-category="todas"]').click();
-  await page.locator('.product').nth(20).evaluate((card) => card.scrollIntoView({ behavior: 'instant' }));
-  await page.locator('.tab[data-category="gins"]').click();
-  await page.waitForTimeout(700);
-  const { bar, title } = await page.evaluate(() => ({
-    bar: document.querySelector('.catalog__bar').getBoundingClientRect().bottom,
-    title: document.querySelector('.shelf__title').getBoundingClientRect().top,
-  }));
-  assert.ok(title >= bar && title < bar + 120, `título em ${Math.round(title)}px, filtro até ${Math.round(bar)}px`);
-
-  // Subir a página dentro do catálogo traz o cabeçalho, com o filtro logo abaixo dele.
-  await page.locator('.tab[data-category="todas"]').click();
-  await page.locator('.product').nth(20).evaluate((card) => card.scrollIntoView({ behavior: 'instant' }));
-  await page.waitForTimeout(100);
-  await page.evaluate(() => scrollBy({ top: -300, behavior: 'instant' }));
-  await page.waitForTimeout(700);
-  const stack = await page.evaluate(() => ({
-    header: document.querySelector('.header').getBoundingClientRect().bottom,
-    filter: document.querySelector('.catalog__bar').getBoundingClientRect().top,
-    docked: document.querySelector('.header').classList.contains('is-docked'),
-  }));
-  assert.ok(stack.header > 40 && Math.abs(stack.header - stack.filter) <= 1 && stack.docked, `cabeçalho até ${stack.header}px, filtro em ${stack.filter}px`);
-}
-
-/* Quem navega pelo teclado não pode ter o foco escondido atrás do filtro ou da barra fixa. */
-async function checkFocusVisible(page) {
-  for (const edge of ['filtro', 'barra']) {
-    if (edge === 'barra' && !(await page.locator('.dock').isVisible())) continue;
-    const link = page.locator('.product__ask').nth(12);
-    // Põe o link na tela, mas embaixo de uma das barras, e só então dá o foco.
-    await link.evaluate((element, place) => {
-      element.blur();
-      const y = place === 'filtro' ? 10 : innerHeight - 50;
-      scrollBy({ top: element.getBoundingClientRect().top - y, behavior: 'instant' });
-    }, edge);
-    await page.waitForTimeout(500);
-    await link.focus();
-    await page.waitForTimeout(900);
-    const covered = await page.evaluate(() => {
-      const { left, top, width, height } = document.activeElement.getBoundingClientRect();
-      return !document.activeElement.contains(document.elementFromPoint(left + width / 2, top + height / 2));
-    });
-    assert.equal(covered, false, `foco coberto: ${edge}`);
-  }
+/* Escolher muda a frase da tela e o convite que vai para os amigos. */
+async function checkWish(page) {
+  await page.locator('.wish label', { hasText: 'Narguilé' }).click();
+  assert.equal(await page.locator('[data-wish]').textContent(), 'beber uma, resenhar, jogar sinuca e pedir um narguilé');
+  const href = await page.locator('[data-invite]').getAttribute('href');
+  assert.equal(new URL(href).searchParams.get('phone'), null);
+  assert.ok(messageOf(href).includes('pedir um narguilé. Av. Emancipação, 417'));
+  const checked = page.locator('.wish input:checked');
+  while (await checked.count()) await checked.first().click();
+  assert.equal(await page.locator('[data-wish]').textContent(), 'sair de casa');
 }
 
 async function checkScreen(screen) {
@@ -107,74 +72,45 @@ async function checkScreen(screen) {
   await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
 
-  await checkHeroActions(page);
+  // Letreiro em uma linha no computador; "Como chegar" à vista na chegada.
+  await page.evaluate(() => document.fonts.ready);
+  const lines = await page.locator('.sign__word').evaluateAll((words) => new Set(words.map((word) => Math.round(word.getBoundingClientRect().top))).size);
+  assert.equal(lines, screen.width > 720 ? 1 : 2);
+  await page.locator('.top__go').click({ trial: true, timeout: 5000 });
+  const right = await page.locator('.top__go').evaluate((button) => button.getBoundingClientRect().right);
+  assert.ok(right <= screen.width - 12, `botão do topo cortado: vai até ${Math.round(right)}px`);
 
-  assert.equal(await page.locator('.product').count(), PRODUCTS.length);
-  await checkFirstProduct(page, screen);
-  await checkCategoryStart(page);
-  await page.locator('.tab[data-category="todas"]').click();
-  await checkFocusVisible(page);
+  await checkShot(page);
+  await checkWish(page);
 
-  // Todas as imagens carregam de verdade.
+  // Imagens carregadas, sem rolagem lateral, alvos de toque.
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
   await page.waitForFunction(() => [...document.images].every((image) => image.complete));
-  const broken = await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth && image.getAttribute('src') !== 'data:,').map((image) => image.src));
-  assert.deepEqual(broken, []);
+  assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth).map((image) => image.src)), []);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'rolagem lateral');
+  if (screen.touch) {
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('button, .button, .top a, .footer a, .wish label')]
+      .filter((element) => element.checkVisibility({ visibilityProperty: true }) && element.getBoundingClientRect().height < 43)
+      .map((element) => element.textContent)), []);
+  }
 
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.equal(overflow, 0, 'rolagem lateral');
+  // Link com número vai para a loja; link sem número é convite. Todos levam texto.
+  const links = await page.locator('a[href*="whatsapp.com"]:not([data-challenge])').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
+  assert.ok(links.length >= 5);
+  links.forEach((href) => {
+    const phone = new URL(href).searchParams.get('phone');
+    assert.ok(messageOf(href));
+    assert.ok(phone === null || phone === STORE.whatsapp, href);
+  });
 
-  // O nome da categoria cabe no espaço dele, sem passar por cima das bebidas.
-  const wide = await page.locator('.shelf__title').evaluateAll((titles) => titles.filter((title) => title.scrollWidth > title.clientWidth + 1).map((title) => title.textContent));
-  assert.deepEqual(wide, []);
-
-  // Alvos de toque.
-  const small = await page.evaluate(() => [...document.querySelectorAll('button, a.button, .product__ask, .questions a, .index a, .also a, .header a, .dock a')]
-    .filter((element) => element.checkVisibility() && element.getBoundingClientRect().height < 40)
-    .map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().height)}px`));
-  if (screen.touch) assert.deepEqual(small, []);
-
-  // Todo WhatsApp vai para a loja, com texto.
-  const links = await page.locator('a[href*="whatsapp.com"]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
-  assert.ok(links.length > PRODUCTS.length);
-  links.forEach((href) => { assert.ok(href.startsWith(`https://api.whatsapp.com/send?phone=${STORE.whatsapp}&text=`), href); assert.ok(messageOf(href).startsWith('Olá!')); });
-
-  // Busca, filtro e endereço compartilhado.
-  await page.fill('.catalog__search input', 'ciroc');
-  assert.equal(await page.locator('.product').count(), 2);
-  await page.fill('.catalog__search input', '<b>xyz</b>');
-  assert.equal(await page.locator('.catalog__results b').count(), 0, 'busca não injeta HTML');
-  await page.evaluate(() => { location.hash = '#gins'; });
-  await page.waitForFunction(() => document.querySelectorAll('.product').length === 6);
-
-  // Lista: dois itens, ajuste de quantidade, mensagem e memória.
-  await page.locator('[data-add="beefeater"]').click();
-  await page.locator('[data-add="rocks"]').click();
-  await page.evaluate(() => [...document.querySelectorAll('[data-open-list]')].find((button) => button.checkVisibility()).click());
-  await page.locator('#ticket [data-id="beefeater"][data-step="1"]').click();
-  await page.fill('#ticket textarea', 'com gelo');
-  const message = messageOf(await page.locator('.ticket__send').getAttribute('href'));
-  assert.match(message, /2x Beefeater London Dry, 750 ml\n1x Rock’s, Gin seco, 1 L\n\nObservação: com gelo/);
-  await page.locator('#ticket [data-close]').click();
-
-  // A barra fixa leva a mesma mensagem da lista e volta ao normal quando ela esvazia.
-  const dock = page.locator('.dock a');
-  assert.equal(await dock.textContent(), 'Enviar no WhatsApp');
-  assert.equal(messageOf(await dock.getAttribute('href')), message);
-  await page.reload();
-  assert.equal(await dock.textContent(), 'Enviar no WhatsApp', 'lista guardada volta para a barra');
-  assert.equal(await page.locator('[data-list-count]').first().textContent(), '3');
-  assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
-
-  await page.evaluate(() => document.querySelector('#ticket [data-clear]').click());
-  assert.equal(await dock.textContent(), 'WhatsApp');
-  assert.match(messageOf(await dock.getAttribute('href')), /quero fazer uma consulta/);
-
-  // Galeria.
-  await page.locator('[data-photo]').first().click();
-  await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator('#lightbox figcaption').textContent(), '2 de 7');
-  await page.keyboard.press('Escape');
+  // A barra do celular some sobre a mesa e aparece no resto da página.
+  if (screen.width <= 720) {
+    await page.locator('#balcao').scrollIntoViewIfNeeded();
+    await page.locator('#balcao-titulo').evaluate((title) => title.scrollIntoView({ behavior: 'instant' }));
+    await page.locator('.dock a').first().click({ trial: true, timeout: 5000 });
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.dock')).visibility === 'hidden');
+  }
 
   // Mapa: nada do Google antes do toque.
   assert.equal(await page.locator('.map iframe').count(), 0);
@@ -182,28 +118,42 @@ async function checkScreen(screen) {
   await page.locator('.map__load').click();
   await page.frameLocator('.map iframe').locator('text=mapa').waitFor({ timeout: 5000 });
 
-  // Menu do celular.
-  const toggle = page.locator('.header__toggle');
-  if (screen.width < 960) {
-    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    await toggle.click();
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
-    await page.locator('.header__nav a[href="#contato"]').click();
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-  }
-
+  await page.reload();
+  assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
   assert.deepEqual(problems, []);
   await context.close();
-  return screen.name;
 }
 
-async function checkReducedMotion() {
-  const { context, page, problems } = await openPage(SCREENS[3], { reducedMotion: 'reduce' });
+/* Partida inteira só com o teclado, com o relógio acelerado. */
+async function checkFullGame() {
+  const { context, page, problems } = await openPage(SCREENS[1], { fakeClock: true, reducedMotion: 'reduce' });
   await page.click('[data-age="yes"]');
-  await checkHeroActions(page);
+  const cue = page.locator('.pool__cue');
+  const finish = page.locator('.pool__finish');
+  let strokes = 0;
+  for (; strokes < 90 && !(await finish.isVisible()); strokes += 1) {
+    await cue.focus();
+    for (let i = 0; i < 5; i += 1) await page.keyboard.press('ArrowUp');
+    await cue.evaluate((element, turns) => {
+      for (let i = 0; i < turns; i += 1) element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }));
+    }, (strokes * 48) % 126);
+    await page.keyboard.press('Enter');
+    await page.clock.runFor(9000);
+  }
+  assert.ok(await finish.isVisible(), 'a mesa não foi limpa');
+  assert.equal(await page.locator('.sign__word.is-lit').count(), 4, 'letreiro todo aceso');
+  assert.ok(messageOf(await page.locator('[data-challenge]').getAttribute('href')).includes(`em ${strokes} tacada`));
+  await page.locator('[data-again]').press('Enter');
+  assert.equal(await page.locator('.sign__word.is-lit').count(), 0);
   assert.deepEqual(problems, []);
   await context.close();
-  return 'Movimento reduzido';
+}
+
+async function checkWithoutScript() {
+  const { context, page } = await openPage(SCREENS[1], { javaScriptEnabled: false });
+  assert.equal(await page.locator('.pool').isVisible(), false, 'sem JavaScript não há mesa parada');
+  assert.ok(await page.locator('.top__go').isVisible());
+  await context.close();
 }
 
 async function checkNotFound() {
@@ -213,13 +163,16 @@ async function checkNotFound() {
   await page.click('text=Voltar ao início');
   assert.equal(page.url(), url);
   await page.close();
-  return 'Página 404';
 }
 
-const checks = [...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]), ['Movimento reduzido', checkReducedMotion], ['Página 404', checkNotFound]];
+const queue = [
+  ...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]),
+  ['Partida inteira pelo teclado', checkFullGame],
+  ['Sem JavaScript', checkWithoutScript],
+  ['Página 404', checkNotFound],
+];
 let failed = 0;
 // Dois por vez: mais do que isso disputa processador e gera falha falsa.
-const queue = [...checks];
 await Promise.all([1, 2].map(async () => {
   while (queue.length) {
     const [name, run] = queue.shift();
