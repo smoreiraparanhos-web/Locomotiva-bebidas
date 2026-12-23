@@ -1,11 +1,16 @@
-.place { background: var(--verdigris); color: var(--warm-white); padding-block: var(--section); overflow: hidden; }
-/* Placa de estação: o nome da cidade é o título da seção. */
-.sign { position: relative; padding: clamp(1.6rem, 4.5vw, 4rem) clamp(1rem, 4vw, 4rem); background: var(--aged-cream); color: var(--coal); text-align: center; border-radius: var(--radius); box-shadow: inset 0 0 0 .45rem var(--aged-cream), inset 0 0 0 calc(.45rem + 3px) var(--coal), var(--shadow-lift); }
-.sign h2 { font-size: clamp(2.5rem, 10.6vw, 10.5rem); font-weight: 800; line-height: .95; letter-spacing: -.035em; }
-.sign__post { display: flex; justify-content: space-between; padding-inline: 14%; }
-.sign__post i { width: clamp(.7rem, 1.4vw, 1.3rem); height: clamp(3rem, 7vw, 6rem); background: linear-gradient(90deg, #171614, #4a4640 40%, #171614); }
-.place__grid { display: grid; gap: 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
-.place__address { font: 700 var(--type-heading)/1.15 var(--serif); font-style: normal; letter-spacing: -.015em; }
-.place__facts { display: grid; gap: 1.2rem; }
-.place__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
-@media (min-width: 60rem) { .place__grid { grid-template-columns: 1fr 1fr auto; align-items: end; gap: 4rem; } }
+.place { padding-block: var(--section); overflow: clip; }
+.place__address { font-size: clamp(3.2rem, .9rem + 11.4vw, 13rem); line-height: .82; text-transform: uppercase; }
+.place__address span { display: block; }
+.place__grid { display: grid; gap: 2.2rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.place__info { display: grid; gap: 1.3rem; align-content: start; justify-items: start; }
+.place__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
+
+/* O mapa do Google só carrega quando a pessoa pede: página mais leve e sem rastreio antes disso. */
+.map { position: relative; min-height: 19rem; background: var(--felt); color: var(--chalk); --focus: var(--ball); }
+.map__load { position: absolute; inset: 0; width: 100%; display: grid; align-content: end; justify-items: start; gap: .5rem; padding: 1.6rem; text-align: left; }
+.map__load strong { display: flex; align-items: center; gap: .6rem; font: 900 clamp(2.2rem, 4vw, 3.4rem)/.95 var(--display); text-transform: uppercase; }
+.map__load strong .icon { transition: transform var(--medium) var(--ease-out); }
+.map__load:hover .icon { transform: translateX(.4rem); }
+.map__ball { position: absolute; right: 1.6rem; top: 1.6rem; width: 5.6rem; height: 5.6rem; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #fff 0 1.75rem, var(--cue) 1.8rem); color: var(--ink); font: 900 1.7rem/1 var(--display); }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (min-width: 60rem) { .place__grid { grid-template-columns: 5fr 7fr; gap: 4rem; } .map { min-height: 26rem; } }

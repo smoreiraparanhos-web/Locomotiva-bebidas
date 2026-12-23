@@ -1,34 +1,30 @@
+/* Produto: sem caixa. As garrafas ficam em pé na mesma prateleira, em proporção entre si. */
 .product { display: flex; flex-direction: column; min-width: 0; }
-/* O palco: parede pintada, luz de estúdio e a borda do vagão na frente das garrafas. */
-.product__stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: radial-gradient(60% 48% at var(--lx, 50%) var(--ly, 46%), var(--tone-light), transparent 100%), linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 62%, black)); }
-.product__stage::after { content: ''; position: absolute; inset: auto 0 0; height: 8%; background: var(--rivets), linear-gradient(color-mix(in srgb, var(--tone) 70%, white) 0 2px, color-mix(in srgb, var(--tone) 88%, black) 2px, color-mix(in srgb, var(--tone) 50%, black)); box-shadow: 0 -.5rem 1rem rgb(0 0 0 / .28); }
-.product__stage img { position: absolute; left: 50%; bottom: 4%; height: 90%; width: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 100%; filter: drop-shadow(.6rem .3rem .7rem rgb(0 0 0 / .38)); transition: transform .7s var(--ease-out); }
+.product__stage { position: relative; aspect-ratio: 4 / 5; border-bottom: 3px solid currentColor; }
+.product__stage img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .6s var(--ease-out); }
+.shelf[data-surface='night'] .product__stage { background: radial-gradient(50% 46% at 50% 62%, color-mix(in srgb, var(--neon) 46%, transparent), transparent); }
 /* Foco pelo teclado: a rolagem para antes do cabeçalho com filtro e da barra do celular. */
 .product__add, .product__ask { scroll-margin-block: 13rem 6rem; }
-.product__add { position: absolute; z-index: 1; top: .6rem; right: .6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(16 16 15 / .55); color: var(--warm-white); transition: background var(--fast), color var(--fast), transform var(--fast); }
-.product__add:active { transform: scale(.92); }
-.product__quantity { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--amber); color: var(--coal); font-weight: 600; }
-.product__promo { position: absolute; z-index: 1; top: .6rem; left: .6rem; padding: .3rem .7rem; background: var(--amber); color: var(--coal); font-weight: 600; font-size: var(--type-small); border-radius: var(--radius); }
-.product__body { display: grid; gap: .3rem; padding-top: 1rem; flex: 1; grid-template-rows: auto 1fr auto auto; }
-.product__name { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.5rem); line-height: 1.1; letter-spacing: -.01em; }
-.product__detail { color: var(--text-soft); font-size: var(--type-small); line-height: 1.4; }
-.product__price { font-weight: 600; font-size: 1.25rem; }
-.product__price--ask { font-weight: 400; font-size: var(--type-small); color: var(--text-soft); }
-.product__ask { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; justify-self: start; font-weight: 600; text-decoration: none; color: var(--accent); background: linear-gradient(currentColor, currentColor) left calc(100% - .55rem) / 100% 1.5px no-repeat; transition: background-size var(--medium) var(--ease-out); }
+/* O + é uma bola; na lista, ela mostra o número no disco branco. */
+.product__add { position: absolute; z-index: 1; top: .4rem; right: .6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--ball); color: var(--ink); transition: transform var(--medium) var(--ease-out); }
+.product__add:active { transform: scale(.9); }
+.product__quantity { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #fff 0 .88rem, var(--cue) .92rem); color: var(--ink); font-weight: 600; }
+.product__promo { position: absolute; z-index: 1; top: .6rem; left: 0; padding: .3rem .7rem; background: var(--cue); color: #fff; font-weight: 600; font-size: var(--type-small); }
+.product__body { display: grid; gap: .2rem; padding: .9rem .9rem 0 0; flex: 1; grid-template-rows: auto 1fr auto auto; }
+.product__name { font-size: clamp(1.55rem, 1.35rem + .7vw, 2rem); font-weight: 800; line-height: .95; }
+.product__detail { color: var(--text-soft); font-size: var(--type-small); line-height: 1.35; }
+.product__price { font: 900 2rem/1.1 var(--display); }
+.product__price--ask { font: 400 var(--type-small)/1.4 var(--sans); color: var(--text-soft); }
+.product__ask { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; justify-self: start; font-weight: 600; text-decoration: none; color: var(--accent); background: linear-gradient(currentColor, currentColor) left calc(100% - .5rem) / 100% 2px no-repeat; transition: background-size var(--medium) var(--ease-out); }
 
 @media (hover: hover) {
-  .product__stage:hover img { transform: translateX(-50%) translateY(-1.5%) scale(1.045); }
-  .product__add:hover { background: var(--warm-white); color: var(--coal); }
-  .product__ask:hover { background-size: 0 1.5px; background-position: right calc(100% - .55rem); }
+  .product__stage:hover img { transform: translateX(-50%) scale(1.05); }
+  .product__add .icon { transition: transform var(--medium) var(--ease-out); }
+  .product__add:hover .icon { transform: rotate(90deg); }
+  .product__ask:hover { background-size: 0 2px; background-position: right calc(100% - .5rem); }
 }
-/* Quantidade ímpar no celular: o último card deita, foto de um lado e texto do outro, e a grade fecha sem buraco. */
+/* Quantidade ímpar no celular: o último produto deita, foto de um lado e texto do outro, e a grade fecha. */
 @media (max-width: 44.99rem) {
   .product:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
-  .product:last-child:nth-child(odd):not(:first-child) .product__body { grid-template-rows: none; padding-top: 0; }
-}
-@media (min-width: 60rem) {
-  .product--featured { grid-column: span 2; grid-row: span 2; }
-  .product--featured .product__stage { aspect-ratio: auto; flex: 1 1 0; min-height: 30rem; }
-  .product--featured .product__body { flex: none; }
-  .product--featured .product__name { font-size: var(--type-heading); }
+  .product:last-child:nth-child(odd):not(:first-child) .product__body { grid-template-rows: none; padding: 0 0 0 1rem; }
 }

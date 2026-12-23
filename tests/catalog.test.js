@@ -22,12 +22,6 @@ test('preço é null ou número positivo, nunca texto', () => {
   PRODUCTS.forEach(({ id, price }) => assert.ok(price === null || (typeof price === 'number' && price > 0), id));
 });
 
-test('a carga dos vagões só usa produtos do catálogo e da própria categoria', () => {
-  CATEGORIES.forEach(({ id, cargo }) => cargo.forEach((productId) => {
-    assert.equal(PRODUCTS.find((product) => product.id === productId)?.category, id, productId);
-  }));
-});
-
 test('busca ignora acento, apóstrofo e maiúscula', () => {
   assert.equal(normalize('Cîroc'), 'ciroc');
   assert.deepEqual(filterProducts(PRODUCTS, { query: 'BALLANTINES' }).map(({ id }) => id), ['ballantines-12']);

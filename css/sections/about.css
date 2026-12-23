@@ -1,25 +1,31 @@
-.about { background: var(--coal); color: var(--warm-white); }
-.about__grid { display: grid; gap: 3.5rem; padding-block: clamp(4rem, 8vw, 8rem) var(--section); }
-.about__text { display: grid; gap: 1.6rem; align-content: start; }
-.about__quote p { font: 700 var(--type-heading)/1.1 var(--serif); letter-spacing: -.015em; }
-.about__quote cite { display: block; margin-top: .8rem; font-style: normal; font-size: var(--type-small); color: #c9c0b3; }
-@media (min-width: 60rem) { .about__grid { grid-template-columns: 5fr 6fr; gap: 6rem; } }
+.about { overflow: clip; }
+.about__grid { display: grid; gap: 2.5rem; padding-block: var(--section); }
+.about__photo img { width: 100%; }
+.about__quote { font-size: var(--type-title); line-height: 1; text-transform: uppercase; }
+.about__source { margin-top: .9rem; color: var(--text-soft); font-size: var(--type-small); }
+.about__text { display: grid; gap: 1.1rem; max-width: 36em; font-size: var(--type-lead); line-height: 1.5; }
 
-/* Anoitecer. As duas frases têm "puxa" na segunda linha, no mesmo ponto da tela:
-   o farol passa por cima e a mesma palavra troca o dia pela noite. */
-.nightfall { --night-radius: 0; }
-.nightfall__text { position: relative; padding: 0 var(--gutter) .14em; font: 700 clamp(2.4rem, 11.4vw, 11rem)/1 var(--serif); letter-spacing: -.03em; }
-.nightfall__text span { display: block; }
-.nightfall__day { display: grid; align-items: end; padding-block: 6rem 3rem; background: var(--warm-white); color: var(--coal); }
-.nightfall__night { position: relative; display: grid; align-items: end; overflow: hidden; padding-block: 3rem; background: var(--coal); color: var(--amber); }
-.nightfall__ambient { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; mask: linear-gradient(#000 40%, transparent); }
-.nightfall__photo { position: relative; justify-self: end; width: min(62vw, 29rem); margin: 0 var(--gutter) 2rem; border-radius: var(--radius); }
+/* Índice: a variedade em números, cada um leva à sua prateleira. */
+.index { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 3px solid var(--ink); }
+.index a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; padding: 1rem var(--gutter); min-height: 5rem; text-decoration: none; font: 800 1.6rem/1 var(--display); text-transform: uppercase; border-bottom: 1px solid var(--line); transition: background var(--fast), color var(--fast); }
+.index li:nth-child(odd) a { border-right: 1px solid var(--line); }
+.index li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.index b { font-size: 3.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.index .icon { opacity: .5; transition: transform var(--medium) var(--ease-out), opacity var(--fast); }
+@media (hover: hover) { .index a:hover { background: var(--ball); } .index a:hover .icon { transform: translateX(.3rem); opacity: 1; } }
 
-/* Com movimento, o palco fica preso e as camadas se sobrepõem (js/modules/nightfall.js). */
-.nightfall.is-live { height: 260vh; }
-.is-live .nightfall__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.is-live :is(.nightfall__day, .nightfall__night, .nightfall__rim) { position: absolute; inset: 0; padding-block: 0 clamp(6rem, 11svh, 8rem); }
-.is-live .nightfall__rim { background: linear-gradient(115deg, var(--amber), var(--copper-deep) 60%); clip-path: circle(calc(var(--night-radius) * 1px + min(var(--night-radius), 14) * 1px) at 70% 36%); }
-.is-live .nightfall__night { clip-path: circle(calc(var(--night-radius) * 1px) at 70% 36%); }
-.is-live .nightfall__photo { position: absolute; top: 9svh; right: 0; width: auto; height: min(52svh, 36rem); transform: scale(calc(1.25 - var(--night, 0) * .25)); }
-@media (min-width: 60rem) { .is-live .nightfall__photo { top: 14svh; right: 4vw; height: min(62svh, 36.6rem); } }
+@media (max-width: 40rem) { .index a { grid-template-columns: auto 1fr; padding-inline: 1.25rem; font-size: 1.4rem; } .index .icon { display: none; } .about__photo { margin-inline: calc(var(--gutter) * -1) 22%; } }
+@media (min-width: 60rem) {
+  /* A foto encosta na borda esquerda da tela; a citação passa por cima dela. */
+  .about__grid { grid-template-columns: 4fr 1fr 7fr; column-gap: 0; row-gap: 3rem; align-items: end; }
+  .about__photo { grid-area: 1 / 1 / 3 / 3; margin-left: calc((100vw - min(100vw - 2 * var(--gutter), var(--content))) / -2); align-self: stretch; }
+  .about__photo img { height: 100%; object-fit: cover; }
+  .about__quote-box { grid-area: 1 / 2 / 2 / 4; z-index: 1; padding: 1.6rem 0 0 2.4rem; background: var(--chalk); }
+  .about__text { grid-area: 2 / 3; padding: 0 0 .4rem 2.4rem; }
+  .index { grid-template-columns: repeat(5, 1fr); }
+  .index li:last-child:nth-child(odd) { grid-column: auto; }
+  .index a { padding: 1.6rem 1.4rem; border-bottom: 0; border-right: 1px solid var(--line); }
+  .index li:first-child a { padding-left: var(--gutter); }
+  .index li:last-child a { border-right: 0; padding-right: var(--gutter); }
+  .index b { font-size: 4.6rem; }
+}

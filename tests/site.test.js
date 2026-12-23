@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { CATEGORIES } from '../data/categories.js';
 import { PRODUCTS } from '../data/products.js';
 import { STORE } from '../data/store.js';
 
@@ -15,7 +16,7 @@ const html = read('index.html');
 
 test('todo arquivo citado no HTML existe', () => {
   const paths = [...html.matchAll(/(?:src|srcset|href)="((?:assets|css|js)\/[^"#]+)"/g)].map((match) => match[1]);
-  assert.ok(paths.length > 40);
+  assert.ok(paths.length > 25);
   paths.forEach((path) => assert.ok(existsSync(join(ROOT, path)), path));
 });
 
@@ -35,12 +36,19 @@ test('os 35 originais estão preservados', () => {
   assert.equal(walk('assets/originals').filter((file) => file.endsWith('.png')).length, 35);
 });
 
-test('todos os quadros da abertura existem', () => {
-  const source = read('js/modules/hero-sequence.js');
-  [...source.matchAll(/folder: '(\w+)', count: (\d+)/g)].forEach(([, folder, count]) => {
-    for (let i = 0; i < Number(count); i += 1) {
-      assert.ok(existsSync(join(ROOT, `assets/images/hero/${folder}/${String(i).padStart(2, '0')}.webp`)), `${folder} ${i}`);
-    }
+test('toda foto recortada é usada no site, e vem de um original', () => {
+  const script = read('tools/assets/crops.sh');
+  walk('assets/images/photos').forEach((file) => {
+    const name = file.split('/').pop();
+    assert.ok(html.includes(`assets/images/photos/${name}`), `${name} não aparece no HTML`);
+    assert.ok(script.includes(name.replace('.webp', '')), `${name} não está em crops.sh`);
+  });
+});
+
+test('o índice do HTML mostra a quantidade real de cada categoria', () => {
+  CATEGORIES.forEach(({ id }) => {
+    const [, shown] = html.match(new RegExp(`href="#${id}"><b>(\\d+)</b>`));
+    assert.equal(Number(shown), PRODUCTS.filter(({ category }) => category === id).length, id);
   });
 });
 

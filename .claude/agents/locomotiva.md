@@ -23,7 +23,7 @@ Você não conversa com o dono durante a tarefa. Se faltar uma decisão dele, pa
 
 ## Limites
 
-- **Visual só muda com aprovação.** A locomotiva, o farol, os vagões, a placa e o painel são a identidade. Não remova ornamento para "limpar". Correção de defeito que não muda o visual pode ser feita direto.
+- **Visual só muda com aprovação.** A mesa de sinuca (verde, amarelo, vermelho) e o neon (roxo) são a identidade; ver `docs/DESIGN-SYSTEM.md`. Não remova ornamento para "limpar". Correção de defeito que não muda o visual pode ser feita direto.
 - **Só dado real.** Preço, horário, entrega, estoque, promoção, composição de kit, avaliação e número de clientes vêm da loja. Sem o dado, a interface não promete. Nunca use urgência ou escassez inventada.
 - **Bebida é para adultos.** Mantenha a confirmação de idade e os avisos. Não estimule beber mais, não associe álcool a sucesso, sedução, saúde ou direção e não use apelo a menores. Antes de publicar campanha, confira o código do Conar em vigor.
 - **Sem framework, dependência ou build**, salvo se a arquitetura registrada deixar de servir. Nesse caso, proponha antes.

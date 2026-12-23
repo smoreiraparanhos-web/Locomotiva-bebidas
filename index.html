@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gtDVyD3ORdoL0ORnTMm5mMgwCtDJ+hOnVI1k8ENTXtk='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gtDVyD3ORdoL0ORnTMm5mMgwCtDJ+hOnVI1k8ENTXtk='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
 <title>Locomotiva Bebidas | Loja de bebidas em Eldorado do Sul</title>
 <meta name="description" content="Cerveja, whisky, vodka, gin, licor e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS). Veja os rótulos e consulte valor e disponibilidade pelo WhatsApp.">
 <link rel="canonical" href="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/">
-<meta name="theme-color" content="#10100f">
+<meta name="theme-color" content="#0b4a3b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Locomotiva Bebidas">
@@ -17,11 +17,11 @@
 <meta property="og:image" content="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/assets/images/branding/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Locomotiva a vapor preta com farol aceso e o texto Lugar de gente feliz">
+<meta property="og:image:alt" content="Latas de cerveja na mesa de sinuca da loja e o texto Eldorado tem um lugar certo para suas bebidas">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-cut12.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/big-shoulders-display-latin-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/base/tokens.css">
 <link rel="stylesheet" href="css/base/base.css">
@@ -31,7 +31,6 @@
 <link rel="stylesheet" href="css/components/dialogs.css">
 <link rel="stylesheet" href="css/sections/hero.css">
 <link rel="stylesheet" href="css/sections/about.css">
-<link rel="stylesheet" href="css/sections/train.css">
 <link rel="stylesheet" href="css/sections/catalog.css">
 <link rel="stylesheet" href="css/sections/gallery.css">
 <link rel="stylesheet" href="css/sections/place.css">
@@ -65,7 +64,7 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
-  <symbol id="icon-front" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="25" r="15"/><path d="M12 41h24M19 10V5h10v5"/></g><circle cx="24" cy="25" r="6.4" fill="var(--amber)"/><g fill="currentColor"><circle cx="24" cy="13.8" r="1.3"/><circle cx="24" cy="36.2" r="1.3"/><circle cx="12.8" cy="25" r="1.3"/><circle cx="35.2" cy="25" r="1.3"/></g></symbol>
+  <symbol id="icon-front" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="25" r="15"/><path d="M12 41h24M19 10V5h10v5"/></g><circle cx="24" cy="25" r="6.4" fill="var(--ball)"/><g fill="currentColor"><circle cx="24" cy="13.8" r="1.3"/><circle cx="24" cy="36.2" r="1.3"/><circle cx="12.8" cy="25" r="1.3"/><circle cx="35.2" cy="25" r="1.3"/></g></symbol>
   <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
   <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
   <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
@@ -79,7 +78,7 @@
     <nav class="header__nav" id="menu" aria-label="Principal">
       <a href="#a-locomotiva">A Locomotiva</a>
       <a href="#bebidas">Bebidas</a>
-      <a href="#narguiles">Narguilé</a>
+      <a href="#narguiles">Sinuca e narguilé</a>
       <a href="#eldorado-do-sul">Onde fica</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -91,128 +90,50 @@
 </header>
 
 <main id="conteudo">
-  <section class="hero" id="inicio" data-header="dark" aria-labelledby="titulo">
-    <div class="hero__stage">
-      <div class="hero__scene">
-        <picture class="hero__poster">
-          <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/hero/poster-mobile.webp" width="900" height="1600">
-          <img src="assets/images/hero/poster-desktop.webp" width="1600" height="900" fetchpriority="high" alt="Locomotiva a vapor preta com frisos de latão, farol aceso e o número 417, envolta em vapor.">
-        </picture>
-        <canvas class="hero__canvas" aria-hidden="true"></canvas>
-      </div>
-      <div class="hero__shade"></div>
-      <div class="hero__content">
-        <h1 class="hero__title" id="titulo"><span class="hero__line"><span style="--i:0">Lugar</span></span> <span class="hero__line"><span style="--i:1">de gente</span></span> <span class="hero__line"><span style="--i:2">feliz</span></span></h1>
-        <p class="hero__lead">Cerveja, whisky, vodka, gin, licor e narguilé na Avenida Emancipação, em Eldorado do Sul.</p>
+  <section class="hero" id="inicio" data-header="dark" data-surface="felt" aria-labelledby="titulo">
+    <div class="container hero__text">
+      <h1 class="hero__title" id="titulo"><span class="hero__line"><span style="--i:0">Eldorado tem</span></span> <span class="hero__line"><span style="--i:1">um lugar certo</span></span> <span class="hero__line"><span style="--i:2">para suas bebidas.</span></span></h1>
+      <div class="hero__row">
+        <p class="hero__lead">Variedade, atendimento e qualidade para acompanhar todos os momentos.</p>
         <div class="hero__actions">
-          <a class="button button--light" href="#bebidas">Ver as bebidas</a>
-          <a class="button button--outline" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas e quero fazer uma consulta."><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar no WhatsApp</a>
+          <a class="button button--ball" href="#bebidas">Conheça nossos produtos</a>
+          <a class="button button--outline" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas e quero fazer uma consulta."><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Fale conosco pelo WhatsApp</a>
         </div>
       </div>
-      <p class="hero__next" aria-hidden="true"><small>Próxima parada</small>Avenida Emancipação, 417</p>
-      <div class="hero__flare"></div>
     </div>
+    <ul class="hero__table">
+      <li style="--i:0"><img src="assets/images/photos/mesa-polar.webp" width="440" height="610" fetchpriority="high" alt="Latão de Polar na borda verde da mesa de sinuca da loja, com as bolas ao fundo."></li>
+      <li style="--i:1"><img src="assets/images/photos/mesa-skol.webp" width="466" height="565"  alt="Latão de Skol na mesma mesa."></li>
+      <li style="--i:2"><img src="assets/images/photos/mesa-brahma.webp" width="476" height="560"  alt="Latão de Brahma Chopp na mesma mesa."></li>
+      <li style="--i:3"><img src="assets/images/photos/mesa-original.webp" width="470" height="520"  alt="Latão de Antarctica Original na mesma mesa."></li>
+      <li style="--i:4"><img src="assets/images/photos/mesa-budweiser.webp" width="480" height="520"  alt="Latão de Budweiser na mesma mesa."></li>
+    </ul>
   </section>
 
-  <section class="about" id="a-locomotiva" data-header="light" aria-labelledby="sobre-titulo">
-    <h2 class="visually-hidden" id="sobre-titulo">Toda locomotiva puxa alguma coisa. A nossa puxa a noite.</h2>
-    <div class="nightfall">
-      <div class="nightfall__stage">
-        <div class="nightfall__day" aria-hidden="true"><p class="nightfall__text"><span>Toda locomotiva</span> <span>puxa alguma</span> <span>coisa.</span></p></div>
-        <div class="nightfall__rim"></div>
-        <div class="nightfall__night" data-header="dark">
-          <img class="nightfall__ambient" src="assets/images/gallery/sinuca-ambiente.webp" width="240" height="301" loading="lazy" alt="">
-          <img class="nightfall__photo" src="assets/images/gallery/sinuca-polar.webp" width="468" height="586" loading="lazy" alt="Latão de cerveja Polar na borda da mesa de sinuca, com as bolas ao fundo.">
-          <p class="nightfall__text" aria-hidden="true"><span>A nossa</span> <span>puxa</span> <span>a noite.</span></p>
-        </div>
-      </div>
-    </div>
+  <section class="about" id="a-locomotiva" data-header="light" data-surface="chalk" aria-labelledby="sobre-titulo">
     <div class="container about__grid">
-      <blockquote class="about__quote"><p>Estamos de pé graças aos nossos clientes!</p><cite>Do nosso perfil no Instagram, <a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">@locomotivabebidas</a></cite></blockquote>
+      <figure class="about__photo" data-reveal="photo"><img src="assets/images/photos/mesa-polar-litro.webp" width="480" height="470" loading="lazy" alt="Garrafa de Polar de 1 litro na mesa de sinuca da Locomotiva."></figure>
+      <div class="about__quote-box">
+        <h2 class="about__quote" id="sobre-titulo">“Estamos de pé graças aos nossos clientes!”</h2>
+        <p class="about__source">Do nosso Instagram, <a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">@locomotivabebidas</a></p>
+      </div>
       <div class="about__text">
-        <p class="lead">A Locomotiva Bebidas é um comércio de bebidas e conveniência em Eldorado do Sul. Tem a cerveja do churrasco, o whisky do brinde e o narguilé de quem não está com pressa.</p>
-        <p class="lead">No site você vê os rótulos. O valor e o que tem hoje, a gente responde no WhatsApp.</p>
+        <p>A Locomotiva Bebidas é um comércio de bebidas e conveniência na Avenida Emancipação, em Eldorado do Sul. Tem a cerveja do churrasco, o whisky do brinde, mesa de sinuca e narguilé.</p>
+        <p>Quem atende é a própria loja, pelo WhatsApp: você pergunta e recebe o valor e o que tem no dia.</p>
       </div>
     </div>
+    <ul class="index" aria-label="Rótulos por categoria">
+      <li><a href="#cervejas"><b>13</b> <span>Cervejas</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
+      <li><a href="#whiskies"><b>5</b> <span>Whiskies</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
+      <li><a href="#vodkas"><b>6</b> <span>Vodkas</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
+      <li><a href="#gins"><b>6</b> <span>Gins</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
+      <li><a href="#licores"><b>2</b> <span>Licores</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
+    </ul>
   </section>
 
-  <section class="train" id="vagoes" data-header="light" aria-labelledby="vagoes-titulo">
-    <div class="train__stage">
-      <div class="container train__intro">
-        <h2 class="title" id="vagoes-titulo">Escolha o seu vagão</h2>
-        <p class="lead">Cada um leva uma categoria. Abra e veja a carga.</p>
-      </div>
-      <div class="train__viewport">
-        <div class="train__track">
-          <div class="engine" aria-hidden="true">
-            <img src="assets/images/train/locomotiva.webp" width="1635" height="742" loading="lazy" alt="">
-            <img class="wheel wheel--small" style="--x:2.1;--d:.72" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.7;--d:1.44" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:6.4;--d:1.44" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:8.1;--d:1.44" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-          </div>
-          <a class="wagon" href="#cervejas" data-wagon="cervejas">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-cervejas.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Cervejas<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#whiskies" data-wagon="whiskies">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-whiskies.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Whiskies<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#vodkas" data-wagon="vodkas">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-vodkas.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Vodkas<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#gins" data-wagon="gins">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-gins.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Gins<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#licores" data-wagon="licores">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-licores.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Licores<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#narguiles" data-wagon="narguiles">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-narguiles.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Narguilés<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="catalog" id="bebidas" data-header="light" aria-labelledby="bebidas-titulo">
+  <section class="catalog" id="bebidas" data-header="light" data-surface="chalk" aria-labelledby="bebidas-titulo">
     <div class="container catalog__head">
-      <h2 class="title" id="bebidas-titulo" data-reveal>Bebidas em Eldorado do Sul, rótulo por rótulo</h2>
+      <h2 class="title" id="bebidas-titulo" data-reveal>Escolha pelo rótulo</h2>
       <p class="lead">Toque no + e consulte tudo de uma vez.</p>
     </div>
     <div class="catalog__bar">
@@ -222,74 +143,101 @@
       </div>
     </div>
     <p class="visually-hidden catalog__status" role="status"></p>
-    <div class="container catalog__results"></div>
+    <div class="catalog__results"></div>
     <noscript><p class="container">Para ver o catálogo, ative o JavaScript ou <a href="https://wa.me/5551980443213">chame no WhatsApp</a>.</p></noscript>
   </section>
 
-  <section class="campaigns" data-header="light" aria-labelledby="campanhas-titulo" hidden>
+  <section class="also" data-header="light" data-surface="ball" aria-labelledby="mais-titulo">
+    <div class="container also__grid">
+      <div><h2 id="mais-titulo">Procura outra coisa?</h2><p>Estas categorias ainda não têm fotos no site. Toque em uma e pergunte o que tem hoje.</p></div>
+      <ul>
+        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Quais refrigerantes vocês têm?">Refrigerantes</a></li>
+        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Quais energéticos vocês têm?">Energéticos</a></li>
+        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Vocês têm água? Com e sem gás?">Águas</a></li>
+        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Vocês têm gelo?">Gelo</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="campaigns" data-header="light" data-surface="chalk" aria-labelledby="campanhas-titulo" hidden>
     <div class="container"><h2 class="title" id="campanhas-titulo">Na programação</h2><ul class="campaigns__list"></ul></div>
   </section>
 
-  <section class="gallery" id="narguiles" data-header="dark" aria-labelledby="narguiles-titulo">
+  <section class="gallery" id="narguiles" data-header="dark" data-surface="night" aria-labelledby="narguiles-titulo">
     <div class="container gallery__grid">
       <div class="gallery__text">
         <h2 class="title" id="narguiles-titulo" data-reveal>Sinuca, neon e narguilé</h2>
-        <p class="lead">Para quem vem sem hora de ir embora. Pergunte pela sessão de narguilé antes de chegar.</p>
-        <a class="button button--light" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem sessão de narguilé hoje? Qual o valor?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar pela sessão</a>
+        <p class="lead">Pergunte pela sessão de narguilé antes de chegar.</p>
+        <a class="button button--ball" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem sessão de narguilé hoje? Qual o valor?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar pela sessão</a>
         <small>Narguilé faz mal à saúde. Proibido para menores de 18 anos.</small>
       </div>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/narguile-vermelho.webp" width="469" height="727" loading="lazy" alt="Narguilé vermelho com mangueira laranja sobre a mesa, com o telão aceso ao fundo."></button>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/narguile-roxo.webp" width="483" height="716" loading="lazy" alt="Narguilé de vidro sob luz roxa."></button>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/sinuca-skol.webp" width="490" height="561" loading="lazy" alt="Latão de Skol na borda verde da mesa de sinuca."></button>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/neon-ballantines.webp" width="431" height="411" loading="lazy" alt="Garrafa de Ballantine’s iluminada por luz roxa e verde."></button>
+      <button class="gallery__photo gallery__photo--tall" type="button" data-photo><img src="assets/images/photos/noite-narguile-vermelho.webp" width="455" height="735" loading="lazy" alt="Narguilé vermelho sobre a mesa, com o telão aceso ao fundo."></button>
+      <button class="gallery__photo" type="button" data-photo><img src="assets/images/photos/noite-ballena.webp" width="475" height="520" loading="lazy" alt="Garrafa rosa de Ballena sob luz roxa."></button>
+      <button class="gallery__photo" type="button" data-photo><img src="assets/images/photos/mesa-corona.webp" width="450" height="530" loading="lazy" alt="Long neck de Corona Cero na mesa de sinuca."></button>
+      <button class="gallery__photo" type="button" data-photo><img src="assets/images/photos/noite-ballantines.webp" width="405" height="420" loading="lazy" alt="Garrafa de Ballantine’s 12 anos sob luz roxa e verde."></button>
+      <button class="gallery__photo" type="button" data-photo><img src="assets/images/photos/mesa-stella.webp" width="470" height="470" loading="lazy" alt="Long neck de Stella Artois na mesa de sinuca."></button>
+      <button class="gallery__photo gallery__photo--tall" type="button" data-photo><img src="assets/images/photos/noite-narguile-roxo.webp" width="465" height="700" loading="lazy" alt="Narguilé de vidro sob luz roxa."></button>
+      <button class="gallery__photo gallery__photo--wide" type="button" data-photo><img src="assets/images/photos/noite-black-label.webp" width="340" height="480" loading="lazy" alt="Garrafa de Johnnie Walker Black Label sob luz verde."></button>
     </div>
   </section>
 
-  <section class="place" id="eldorado-do-sul" data-header="dark" aria-labelledby="lugar-titulo">
+  <section class="place" id="eldorado-do-sul" data-header="light" data-surface="chalk" aria-labelledby="lugar-titulo">
     <div class="container">
-      <div class="sign"><h2 id="lugar-titulo">Eldorado do Sul</h2></div>
-      <div class="sign__post" aria-hidden="true"><i></i><i></i></div>
+      <h2 class="place__address" id="lugar-titulo"><span>Emancipação,</span> <span>417</span></h2>
       <div class="place__grid">
-        <address class="place__address">Av. Emancipação, 417<br>Eldorado do Sul, RS</address>
-        <div class="place__facts">
-          <p>Eldorado do Sul fica na Região Metropolitana, vizinha de Guaíba e de Porto Alegre.</p>
+        <div class="place__info">
+          <p class="lead">Av. Emancipação, 417, Eldorado do Sul, RS. A cidade fica na Região Metropolitana, vizinha de Guaíba e de Porto Alegre.</p>
           <p><strong>Horário:</strong> confirme pelo WhatsApp <a class="nowrap" href="tel:+5551980443213">(51) 98044-3213</a>.</p>
+          <div class="place__actions">
+            <a class="button button--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps</a>
+            <a class="button button--outline" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Como chego na loja?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar o caminho</a>
+          </div>
         </div>
-        <div class="place__actions">
-          <a class="button button--light" href="https://www.google.com/maps/search/?api=1&amp;query=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Abrir no mapa</a>
+        <div class="map" data-map="https://www.google.com/maps?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;z=16&amp;hl=pt-BR&amp;output=embed">
+          <button class="map__load" type="button"><span class="map__ball" aria-hidden="true">417</span><strong>Ver o mapa aqui <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></strong><span>O mapa é do Google e só carrega depois do toque.</span></button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contato" data-header="dark" aria-labelledby="contato-titulo">
+  <section class="contact" id="contato" data-header="dark" data-surface="felt" aria-labelledby="contato-titulo">
     <div class="container contact__grid">
       <div class="contact__intro">
-        <h2 class="title" id="contato-titulo" data-reveal>Pergunte antes de sair</h2>
-        <p class="lead">Toque em uma pergunta e a conversa abre com ela escrita.</p>
-        <a class="button button--outline" href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Ver o Instagram</a>
+        <h2 class="title" id="contato-titulo" data-reveal>Chame a loja</h2>
+        <p class="lead">Toque em uma pergunta e a conversa abre com ela escrita. Ou mande a sua:</p>
+        <a class="contact__phone" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas.">(51) 98044-3213</a>
+        <a class="button button--ball" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas e quero fazer uma consulta."><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Abrir o WhatsApp</a>
       </div>
-      <div class="contact__board"><ul class="board">
+      <ul class="questions">
         <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Está aberto agora?">Está aberto agora?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
         <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem cerveja gelada?">Tem cerveja gelada?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
         <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Entrega no meu endereço?">Entrega no meu endereço?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
         <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Monta kit com gelo e energético?">Monta kit com gelo e energético?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
         <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem narguilé hoje?">Tem narguilé hoje?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-      </ul></div>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer__grid">
-    <a class="wordmark" href="#inicio" aria-label="Locomotiva Bebidas, voltar ao início"><svg aria-hidden="true"><use href="#icon-front"/></svg>Locomotiva</a>
-    <ul>
-      <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas.">WhatsApp (51) 98044-3213</a></li>
-      <li><a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Instagram @locomotivabebidas</a></li>
-    </ul>
+<footer class="footer" data-header="dark">
+  <div class="container">
+    <p class="footer__name"><svg aria-hidden="true"><use href="#icon-front"/></svg>Locomotiva</p>
+    <p class="footer__slogan">Lugar de gente feliz</p>
+    <div class="footer__grid">
+      <div><h2>Endereço</h2><address>Av. Emancipação, 417<br>Eldorado do Sul, RS</address></div>
+      <div><h2>Contato</h2><ul>
+        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas.">WhatsApp (51) 98044-3213</a></li>
+        <li><a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Instagram @locomotivabebidas</a></li>
+      </ul></div>
+      <nav aria-label="Rodapé"><h2>No site</h2><ul>
+        <li><a href="#bebidas">Bebidas</a></li>
+        <li><a href="#eldorado-do-sul">Onde fica</a></li>
+        <li><a href="privacidade.html">Privacidade</a></li>
+      </ul></nav>
+    </div>
     <div class="footer__legal">
       <p>Venda proibida para menores de 18 anos. Beba com moderação. Se beber, não dirija.</p>
-      <p>As marcas mostradas pertencem aos seus fabricantes. <a href="privacidade.html">Privacidade</a></p>
+      <p>As marcas mostradas pertencem aos seus fabricantes.</p>
     </div>
   </div>
 </footer>

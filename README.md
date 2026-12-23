@@ -59,7 +59,7 @@ js/services/          mensagens e links de WhatsApp
 js/utils/             funções de apoio
 assets/images/        imagens usadas no site
 assets/originals/     as 35 fotos originais, intocadas
-tools/                servidor local, recorte das fotos e cena 3D
+tools/                servidor local, recorte das fotos
 tests/                testes automáticos
 docs/                 arquitetura, design system, biblioteca de imagens, publicação, auditoria e testes
 archive/              versão anterior (destilaria fictícia), fora do Google

@@ -2,16 +2,12 @@ import { PRODUCTS } from '../data/products.js';
 import { initAgeGate } from './modules/age-gate.js';
 import { initCampaigns } from './modules/campaigns.js';
 import { initCatalog } from './modules/catalog.js';
-import { initDepartures } from './modules/departures.js';
 import { initGallery } from './modules/gallery.js';
 import { initHeader } from './modules/header.js';
-import { initHeroSequence } from './modules/hero-sequence.js';
 import { createListStore } from './modules/list-store.js';
-import { initNightfall } from './modules/nightfall.js';
+import { initMap } from './modules/map.js';
 import { initOrderList } from './modules/order-list.js';
-import { initParallax } from './modules/parallax.js';
 import { initReveal } from './modules/reveal.js';
-import { initTrain } from './modules/train.js';
 import { initWhatsappLinks } from './modules/whatsapp-links.js';
 
 const list = initOrderList(createListStore(PRODUCTS));
@@ -23,12 +19,8 @@ const list = initOrderList(createListStore(PRODUCTS));
   initHeader,
   () => initCatalog({ onRender: list.paint }),
   initCampaigns,
-  initTrain,
   initGallery,
-  initHeroSequence,
-  initNightfall,
-  initDepartures,
-  initParallax,
+  initMap,
   initReveal,
 ].forEach((init) => {
   try { init(); } catch (error) { console.error(error); }

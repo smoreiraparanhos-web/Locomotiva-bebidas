@@ -1,5 +1,5 @@
 /* Páginas avulsas: 404 e privacidade. */
-.page { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.8rem; padding-block: 5rem; color: var(--warm-white); }
-.page h1 { font-size: var(--type-title); font-weight: 800; }
+.page { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.8rem; padding-block: 5rem; color: var(--chalk); }
+.page h1 { font-size: var(--type-title); font-weight: 900; text-transform: uppercase; }
 .page h2 { margin-top: 1rem; font-size: var(--type-heading); }
 .page p { max-width: 38em; }

@@ -17,7 +17,7 @@ const SCREENS = [
 
 const server = await serve(0);
 const url = `http://localhost:${server.address().port}${BASE}`;
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch();
 const messageOf = (href) => new URL(href).searchParams.get('text');
 
 async function openPage(screen, options = {}) {
@@ -38,20 +38,6 @@ async function checkHeroActions(page) {
   if (await whatsapp.isVisible()) await whatsapp.click({ trial: true, timeout: 5000 });
   await catalogLink.click({ timeout: 5000 });
   await page.waitForFunction(() => Math.abs(document.querySelector('#bebidas').getBoundingClientRect().top) < innerHeight / 2, null, { timeout: 5000 });
-}
-
-/* Com o texto já apagado pela rolagem, o botão invisível não pode receber o toque. */
-async function checkFadedHero(page) {
-  await page.evaluate(() => {
-    const hero = document.querySelector('.hero');
-    scrollTo({ top: (hero.offsetHeight - innerHeight) * 0.4, behavior: 'instant' });
-  });
-  await page.waitForFunction(() => {
-    const content = document.querySelector('.hero__content');
-    return getComputedStyle(content).opacity === '0' && getComputedStyle(content.querySelector('.button')).pointerEvents === 'none';
-  }, null, { timeout: 5000 });
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero__content .button')).pointerEvents === 'auto', null, { timeout: 5000 });
 }
 
 /* Ao chegar pelo botão da abertura, já dá para ver uma bebida inteira acima da barra fixa. */
@@ -121,7 +107,6 @@ async function checkScreen(screen) {
   await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
 
-  await checkFadedHero(page);
   await checkHeroActions(page);
 
   assert.equal(await page.locator('.product').count(), PRODUCTS.length);
@@ -139,8 +124,12 @@ async function checkScreen(screen) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.equal(overflow, 0, 'rolagem lateral');
 
+  // O nome da categoria cabe no espaço dele, sem passar por cima das bebidas.
+  const wide = await page.locator('.shelf__title').evaluateAll((titles) => titles.filter((title) => title.scrollWidth > title.clientWidth + 1).map((title) => title.textContent));
+  assert.deepEqual(wide, []);
+
   // Alvos de toque.
-  const small = await page.evaluate(() => [...document.querySelectorAll('button, a.button, .product__ask, .board a, .header a, .dock a')]
+  const small = await page.evaluate(() => [...document.querySelectorAll('button, a.button, .product__ask, .questions a, .index a, .also a, .header a, .dock a')]
     .filter((element) => element.checkVisibility() && element.getBoundingClientRect().height < 40)
     .map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().height)}px`));
   if (screen.touch) assert.deepEqual(small, []);
@@ -150,7 +139,7 @@ async function checkScreen(screen) {
   assert.ok(links.length > PRODUCTS.length);
   links.forEach((href) => { assert.ok(href.startsWith(`https://api.whatsapp.com/send?phone=${STORE.whatsapp}&text=`), href); assert.ok(messageOf(href).startsWith('Olá!')); });
 
-  // Busca, filtro e vagão.
+  // Busca, filtro e endereço compartilhado.
   await page.fill('.catalog__search input', 'ciroc');
   assert.equal(await page.locator('.product').count(), 2);
   await page.fill('.catalog__search input', '<b>xyz</b>');
@@ -184,8 +173,14 @@ async function checkScreen(screen) {
   // Galeria.
   await page.locator('[data-photo]').first().click();
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator('#lightbox figcaption').textContent(), '2 de 4');
+  assert.equal(await page.locator('#lightbox figcaption').textContent(), '2 de 7');
   await page.keyboard.press('Escape');
+
+  // Mapa: nada do Google antes do toque.
+  assert.equal(await page.locator('.map iframe').count(), 0);
+  await page.route('https://www.google.com/**', (route) => route.fulfill({ contentType: 'text/html', body: 'mapa' }));
+  await page.locator('.map__load').click();
+  await page.frameLocator('.map iframe').locator('text=mapa').waitFor({ timeout: 5000 });
 
   // Menu do celular.
   const toggle = page.locator('.header__toggle');
@@ -204,7 +199,6 @@ async function checkScreen(screen) {
 
 async function checkReducedMotion() {
   const { context, page, problems } = await openPage(SCREENS[3], { reducedMotion: 'reduce' });
-  assert.ok(await page.locator('.hero').evaluate((hero) => hero.classList.contains('is-static')));
   await page.click('[data-age="yes"]');
   await checkHeroActions(page);
   assert.deepEqual(problems, []);

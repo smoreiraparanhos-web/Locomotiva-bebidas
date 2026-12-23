@@ -9,12 +9,20 @@ const shelves = CATEGORIES.filter(({ id }) => PRODUCTS.some((product) => product
 
 const plural = (count) => `${count} ${count === 1 ? 'rótulo' : 'rótulos'}`;
 
-const shelfMarkup = ({ id, name }, products) => `<section class="shelf" aria-labelledby="shelf-${id}">
-    <h3 class="shelf__title" id="shelf-${id}">${name}<span class="shelf__count">${plural(products.length)}</span></h3>
-    <ul class="shelf__grid">${products.map(productCard).join('')}</ul>
+/* Casas que o título ocupa para a grade fechar sem buraco, com 3 e com 4 colunas. */
+const titleSpan = (count, columns) => columns - (count % columns);
+
+/* As cervejas foram fotografadas de dia, na mesa; os destilados, à noite, com o neon aceso. */
+const surfaceOf = (id) => (id === 'cervejas' ? 'chalk' : 'night');
+
+const shelfMarkup = ({ id, name }, products) => `<section class="shelf" data-surface="${surfaceOf(id)}" aria-labelledby="shelf-${id}">
+    <div class="container shelf__grid" style="--span-3:${titleSpan(products.length, 3)};--span-4:${titleSpan(products.length, 4)}">
+      <h3 class="shelf__title" id="shelf-${id}">${name} <span class="shelf__count">${plural(products.length)}</span></h3>
+      <ul class="shelf__list" role="list">${products.map(productCard).join('')}</ul>
+    </div>
   </section>`;
 
-const emptyMarkup = (query) => `<div class="catalog__empty">
+const emptyMarkup = (query) => `<div class="container catalog__empty">
     <p>Não achamos “${escapeHtml(query)}” nas fotos do site, mas a loja pode ter.</p>
     <a class="button button--dark" href="${escapeHtml(whatsappLink(`Olá! Vim pelo site da Locomotiva Bebidas. Vocês têm ${query}?`))}" target="_blank" rel="noopener noreferrer">
       <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar no WhatsApp</a>
@@ -42,6 +50,9 @@ export function initCatalog({ onRender }) {
       : emptyMarkup(state.query);
     status.textContent = found.length ? plural(found.length) : 'Nenhum rótulo encontrado';
     qsa('.tab', tabs).forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.category === state.category)));
+    // No celular, a categoria aberta por um link pode estar fora da faixa.
+    const active = qs('[aria-pressed="true"]', tabs);
+    tabs.scrollLeft = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
     onRender();
   };
 
@@ -70,7 +81,7 @@ export function initCatalog({ onRender }) {
     showStart();
   });
 
-  /* Vagões e menu apontam para #cervejas, #gins...: o endereço pode ser compartilhado. */
+  /* O índice e o menu apontam para #cervejas, #gins...: o endereço pode ser compartilhado. */
   const openFromHash = () => {
     const id = location.hash.slice(1);
     if (!shelves.some((shelf) => shelf.id === id)) return;

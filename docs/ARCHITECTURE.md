@@ -21,19 +21,11 @@ dados      regras puras, sem DOM (testadas com node --test)           tela
 
 **O catálogo é montado no navegador.** Assim, editar `products.js` no GitHub já atualiza o site. O custo é depender de JavaScript para listar os produtos; o Google executa JavaScript, e nome, endereço, categorias e contato estão no HTML puro.
 
-**A abertura junta quadros prontos e shader.** A locomotiva tem 36 quadros renderizados no Blender (30 no celular), com fundo transparente. O vapor é calculado ao vivo em WebGL (`hero-renderer.js`), atrás e na frente da máquina. Three.js em tempo real exigiria uns 170 KB de biblioteca e uma placa de vídeo melhor para um resultado pior.
-- O pôster estático aparece primeiro; os quadros só baixam depois da página pronta.
-- O vapor é calculado em 240 px de largura e ampliado: é névoa, ninguém vê a diferença, e o celular agradece.
-- Sem WebGL, com economia de dados ou com "reduzir movimento", fica o pôster.
-- O laço de animação para quando a abertura sai da tela.
+**A abertura é HTML e fotos.** A versão anterior baixava uma sequência 3D de cerca de 2 MB. Agora são cinco recortes de fotos da loja e animação em CSS.
 
-**O trem usa a mesma escala em tudo.** `--u` equivale a um metro. Locomotiva, vagões e rodas saíram da mesma cena 3D, então encaixam por conta, sem ajuste visual. As rodas giram pelo deslocamento real dividido pela circunferência.
+**A saída da abertura usa `animation-timeline: scroll()`.** O navegador liga a animação à rolagem sem JavaScript. Onde não há suporte, a faixa fica parada.
 
-**No computador a rolagem puxa o trem; no celular, o dedo.** Prender a rolagem vertical em tela pequena atrapalha. O trilho nativo é mais previsível.
-
-**O anoitecer são duas camadas e um `clip-path`.** A frase clara e a escura ocupam o mesmo lugar; a de cima é recortada por um círculo que cresce com a rolagem. Como "puxa" está na segunda linha das duas, a palavra parece trocar de cor. Sem JavaScript ou com movimento reduzido, as duas aparecem uma abaixo da outra.
-
-**O painel de partidas nasce de links comuns.** O HTML tem cinco links para o WhatsApp; `departures.js` os transforma em palhetas e guarda a pergunta inteira no `aria-label`, para o leitor de tela não soletrar.
+**O mapa só carrega depois do toque.** O `iframe` do Google é pesado e recebe dados do visitante. `map.js` só o cria a pedido, e a CSP libera `frame-src` apenas para o Google Maps.
 
 **Várias folhas de CSS em vez de uma com `@import`.** O `@import` baixa em cascata; os `<link>` baixam em paralelo.
 

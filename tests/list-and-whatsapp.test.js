@@ -4,7 +4,6 @@ import { STORE } from '../data/store.js';
 import { activeCampaigns } from '../js/modules/campaign-schedule.js';
 import { createListStore } from '../js/modules/list-store.js';
 import { listMessage, productMessage, whatsappLink } from '../js/services/whatsapp.js';
-import { wrapWords } from '../js/utils/text.js';
 
 const POLAR = { id: 'polar', name: 'Polar', detail: 'Latão', volume: '473 ml' };
 const SOL = { id: 'sol', name: 'Sol', detail: null, volume: null };
@@ -61,9 +60,4 @@ test('campanha só aparece aprovada e dentro do prazo', () => {
   assert.equal(at('2027-03-21T00:01:00-03:00'), 0);
   assert.equal(at('2027-02-28T23:00:00-03:00'), 0);
   assert.equal(at('2027-03-10T12:00:00-03:00', { approved: false }), 0);
-});
-
-test('o painel quebra a pergunta em linhas sem partir palavra', () => {
-  assert.deepEqual(wrapWords('Monta kit com gelo e energético?', 18), ['Monta kit com gelo', 'e energético?']);
-  assert.deepEqual(wrapWords('Está aberto agora?', 34), ['Está aberto agora?']);
 });

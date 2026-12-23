@@ -1,6 +1,6 @@
 {
   "name": "locomotiva-bebidas",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Site da Locomotiva Bebidas, em Eldorado do Sul. HTML, CSS e JavaScript, sem etapa de build.",
   "type": "module",

@@ -2,54 +2,52 @@
 
 ## Ideia central
 
-Uma locomotiva puxa vagões; cada vagão leva uma categoria. Tudo na interface vem desse mundo: o número 417 é o da loja, o card tem a borda rebitada do vagão, a cidade é uma placa de estação, a lista é um bilhete com picote.
-
-O teste para qualquer elemento novo: ele existe em uma ferrovia? Se não, provavelmente é enfeite.
+**A mesa e o neon.** As fotos da loja têm dois cenários: a mesa de sinuca de dia e o salão com neon à noite. O site usa essas duas luzes como identidade. O teste para um elemento novo: ele existe na loja? Se não, provavelmente é enfeite.
 
 ## Cores
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--coal` | `#10100f` | Abertura, galeria, rodapé, texto |
-| `--graphite` | `#20201e` | Contato |
-| `--copper` / `--copper-deep` | `#a65e37` / `#83431f` | Destaque; a versão escura é a legível sobre creme |
-| `--amber` | `#d49a48` | Farol: foco, contadores, ação no celular |
-| `--aged-cream` | `#e8ddc9` | Papel: placa, bilhete |
-| `--warm-white` | `#f5f0e8` | Fundo de leitura e do catálogo |
-| `--verdigris` | `#24493f` | Cobre oxidado: a seção da cidade |
+| Token | Valor | De onde vem | Uso |
+|---|---|---|---|
+| `--felt` / `--felt-deep` | `#0b4a3b` / `#062e25` | Feltro da mesa | Abertura, contato, rodapé |
+| `--ball` | `#f6c51b` | Bola amarela | Ação principal, faixa "Procura outra coisa?" |
+| `--cue` | `#b3202c` | Bola vermelha | Contadores e aba ativa |
+| `--night` / `--neon` | `#150d33` / `#7c5cff` | Salão à noite | Destilados e galeria |
+| `--chalk` | `#f1f2ec` | Giz do taco | Fundo de leitura |
+| `--ink` | `#0c1512` | | Texto |
 
-Cada categoria tem um `data-tone` com a pintura do vagão, repetida no palco do produto. Claro e escuro se alternam: a luz do farol "vira" a primeira seção clara.
+Uma seção escolhe o fundo com `data-surface` (`felt`, `night`, `ball`, `chalk`), e texto, linhas e foco trocam sozinhos.
 
 ## Tipografia
 
-- **Bodoni Moda** (títulos): as letras gordas dos cartazes ferroviários do século XIX. O arquivo já vem no corte óptico 12 (`bodoni-moda-cut12.woff2`, pesos 700 a 800), porque no automático os traços finos somem na tela.
-- **Barlow** (texto): desenhada a partir de placas de estrada, ônibus e trens.
-- **Barlow Condensed** (`--plate`): só para inscrição pintada em vagão e painel de partidas.
+- **Big Shoulders Display** (títulos): desenhada para Chicago, cidade de ferrovia e indústria. Estreita e pesada, permite título grande no celular.
+- **Barlow** (texto): inspirada em placas de estrada e de trem.
 
-Tamanhos fluidos com `clamp()`, de `--type-small` a `--type-display`.
+Títulos com acento usam entrelinha perto de 1, para o acento não encostar na linha de cima.
 
-## Espaço e quebras
+## Uma personalidade por seção
 
-`--gutter` (margem lateral), `--section` (respiro entre seções), `--content` (largura máxima). Quebras em 40, 45 e 60rem.
+| Seção | Ideia |
+|---|---|
+| Abertura | Cartaz em cima, a mesa embaixo. As fotos chegam engatadas, como um trem |
+| A Locomotiva | A frase da loja passa por cima da foto |
+| Índice | A variedade em números; cada um abre a sua categoria |
+| Catálogo | Garrafas em pé na mesma prateleira, sem caixa em volta |
+| Procura outra coisa? | Faixa amarela, só palavras |
+| Galeria | Mosaico assimétrico |
+| Onde fica | O endereço é o título |
+| Contato | Perguntas prontas |
 
 ## Movimento
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--fast` | 180 ms | Cor e resposta ao toque |
-| `--medium` | 420 ms | Botões, menu |
-| `--slow` | 1100 ms | Entrada de títulos |
-
-Movimento grande só ligado à rolagem ou ao dedo. O vapor é o único que se move sozinho. `prefers-reduced-motion` desliga tudo e a página continua completa.
+`--fast` 180 ms para cor e toque, `--medium` 420 ms para botões e menu, `--slow` 900 ms para a entrada de títulos e fotos. `prefers-reduced-motion` desliga tudo.
 
 ## Componentes
 
-- **Botão** `.button` + `--light`, `--dark` ou `--outline`. Preenche da esquerda para a direita, no sentido da viagem.
-- **Card** `.product`: palco 4:5, produto apoiado atrás da borda do vagão, nome, detalhe, preço, consulta e `+`. No computador, `--featured` ocupa 2 × 2. No celular, se a quantidade for ímpar, o último card ocupa a linha toda, com foto e texto lado a lado.
-- **Anoitecer** `.nightfall`: o farol troca o dia pela noite. Uma vez por página, no máximo.
-- **Painel** `.board`: palhetas de 34 colunas no computador e 18 no celular.
-- **Vagão** `.wagon`, **placa** `.sign`, **bilhete** `.ticket`.
+- **Botão** `.button` + `--ball`, `--dark` ou `--outline`.
+- **Produto** `.product`. O `+` é uma bola; na lista, vira uma bola vermelha com o número.
+- **Prateleira** `.shelf`: `catalog.js` calcula quantas colunas o título ocupa para a grade fechar sem buraco.
+- **Bilhete** `.ticket`: a lista.
 
 ## Acessibilidade
 
-Alvos de toque de 44 px, foco âmbar visível, contraste mínimo AA, janelas com `<dialog>` nativo (prendem o foco e fecham com Esc), link para pular ao conteúdo.
+Alvos de toque de 44 px, foco visível em todos os fundos, janelas com `<dialog>` nativo, link para pular ao conteúdo.

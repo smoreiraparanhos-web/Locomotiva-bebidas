@@ -16,9 +16,9 @@ const priceMarkup = (price) => (price === null
   : `<p class="product__price">${currency.format(price)}</p>`);
 
 export function productCard(product) {
-  const { id, name, detail, volume, price, promo, category, featured } = product;
+  const { id, name, detail, volume, price, promo } = product;
   const label = escapeHtml(productLabel(product));
-  return `<li class="product${featured ? ' product--featured' : ''}" data-tone="${category}">
+  return `<li class="product">
     <div class="product__stage">
       ${promo ? `<p class="product__promo">${escapeHtml(promo)}</p>` : ''}
       ${productPhoto(product)}

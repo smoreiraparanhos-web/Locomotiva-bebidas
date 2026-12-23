@@ -2,7 +2,7 @@
 
 ## Originais
 
-As 35 fotos recebidas em `img-bebidas-locomotiva.zip` estão em `assets/originals/`, por categoria, conferidas byte a byte com o ZIP. Não são usadas pelo site.
+As 35 fotos recebidas em `img-bebidas-locomotiva.zip` estão em `assets/originals/`, por categoria, conferidas byte a byte com o ZIP. O site usa recortes delas, nunca os originais inteiros.
 
 | Pasta | Arquivos | No site |
 |---|---|---|
@@ -28,10 +28,7 @@ Só entrou volume legível no rótulo fotografado. Faltam: Antarctica Original l
 | Pasta | Conteúdo | Formato |
 |---|---|---|
 | `products/<categoria>/` | Recortes em quadro único de 480 × 720, base embaixo, tamanho proporcional entre lata, long neck e garrafa | WebP com transparência |
-| `gallery/` | Ambiente, recortado das mesmas fotos | WebP |
-| `hero/desktop`, `hero/mobile` | Quadros da locomotiva | WebP com transparência |
-| `hero/poster-*` | Primeira imagem da página | WebP |
-| `train/` | Locomotiva lateral, seis vagões e roda | WebP com transparência |
+| `photos/` | Abertura, seção da loja e galeria: cortes das fotos originais, sem filtro nem ampliação | WebP |
 | `branding/` | Imagem de compartilhamento | JPG 1200 × 630 |
 
 A luz roxa nas garrafas é a do ambiente na hora da foto. Não foi corrigida para não alterar a cor de rótulos e bebidas.
@@ -48,4 +45,12 @@ python tools/assets/cutout.py BiRefNet-general-epoch_244.onnx /tmp/recortes
 python tools/assets/export.py /tmp/recortes
 ```
 
-Cena 3D (precisa de `pip install bpy fonttools brotli`): ver o cabeçalho de `tools/render/locomotive.py`.
+Fotos da abertura e da galeria (precisa do ImageMagick):
+
+```bash
+bash tools/assets/crops.sh
+```
+
+## O que melhoraria mais o site
+
+As fotos têm cerca de 480 px de largura e nenhuma mostra a fachada ou o salão. Uma foto da fachada e uma do interior, na horizontal, com 2400 px ou mais, permitiriam uma abertura em tela cheia. Também faltam o logotipo em arquivo e fotos de refrigerantes, energéticos e águas.
