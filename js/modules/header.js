@@ -10,9 +10,12 @@ export function initHeader() {
   let lastY = scrollY;
 
   /* `--header-offset` diz ao filtro do catálogo quanto descer para não ficar atrás do cabeçalho. */
-  const setHidden = (hidden) => {
-    header.classList.toggle('is-hidden', hidden);
-    document.documentElement.style.setProperty('--header-offset', hidden ? '0px' : `${header.offsetHeight}px`);
+  let offset = null;
+  const syncOffset = () => {
+    const next = header.classList.contains('is-hidden') ? 0 : header.offsetHeight;
+    if (next === offset) return;
+    offset = next;
+    document.documentElement.style.setProperty('--header-offset', `${offset}px`);
   };
 
   const setMenu = (open) => {
@@ -35,11 +38,12 @@ export function initHeader() {
     if (current) header.dataset.theme = current.dataset.header;
     const moved = scrollY - lastY;
     if (Math.abs(moved) > 6) {
-      setHidden(moved > 0 && scrollY > innerHeight * 0.6);
+      header.classList.toggle('is-hidden', moved > 0 && scrollY > innerHeight * 0.6);
       lastY = scrollY;
     }
     // No catálogo o cabeçalho ganha fundo: não se mistura ao título e forma um bloco com o filtro.
     header.classList.toggle('is-docked', current === catalog);
+    syncOffset();
   });
-  header.addEventListener('focusin', () => setHidden(false));
+  header.addEventListener('focusin', () => { header.classList.remove('is-hidden'); syncOffset(); });
 }

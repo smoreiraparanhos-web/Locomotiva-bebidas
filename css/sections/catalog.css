@@ -16,7 +16,7 @@
 .shelf__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1rem; }
 .catalog__empty { display: grid; gap: 1.5rem; justify-items: start; padding-block: 5rem; font-size: var(--type-lead); }
 /* No celular, o topo encolhe para as primeiras bebidas aparecerem logo na chegada. */
-@media (max-width: 40rem) { .catalog__head { gap: .8rem; margin-bottom: .6rem; } .shelf:first-child { padding-top: 1.1rem; } .shelf__title { margin-bottom: .6rem; } .catalog__search { flex: none; max-width: none; } .catalog__controls { flex-flow: column-reverse nowrap; align-items: stretch; } }
+@media (max-width: 40rem) { .catalog__head { gap: 1.1rem; margin-bottom: 1.3rem; } .shelf:first-child { padding-top: 1.7rem; } .shelf__title { margin-bottom: 1.1rem; } .catalog__search { flex: none; max-width: none; } .catalog__controls { flex-flow: column-reverse nowrap; align-items: stretch; gap: 0; padding-block: .5rem 0; } }
 @media (min-width: 45rem) { .shelf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.5rem; } }
 @media (min-width: 60rem) { .shelf__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .catalog__tabs { margin: 0; padding: 0; } .catalog__head { grid-template-columns: 7fr 5fr; align-items: end; gap: 3rem; } }
 

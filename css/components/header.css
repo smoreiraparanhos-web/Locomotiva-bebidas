@@ -3,6 +3,7 @@
 .header.is-hidden:not(.is-open) { transform: translateY(-100%); }
 .header.is-docked:not(.is-open) { background: var(--paper); }
 .header__bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.1rem var(--gutter); }
+@media (max-width: 40rem) { .header.is-docked:not(.is-open) .header__bar { padding-block: .3rem; } }
 .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .7rem; font: 800 1.5rem/1 var(--serif); letter-spacing: -.02em; text-decoration: none; }
 .wordmark svg { width: 2.1rem; height: 2.1rem; }
 .header__nav a { text-decoration: none; }
@@ -30,5 +31,6 @@
 .dock { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr auto; gap: 1px; overflow: hidden; background: var(--iron); border-radius: var(--radius) var(--radius) 0 0; padding-bottom: env(safe-area-inset-bottom); }
 .dock > * { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.6rem; padding: 0 1.4rem; background: var(--coal); color: var(--warm-white); font-weight: 600; text-decoration: none; }
 .dock > :first-child { background: var(--amber); color: var(--coal); }
+@media (max-width: 24rem) { .dock > * { gap: .45rem; padding-inline: .9rem; white-space: nowrap; } }
 @media (min-width: 60rem) { .dock { display: none; } }
 @media (max-width: 59.99rem) { .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important; } .header .list-button { display: none; } }

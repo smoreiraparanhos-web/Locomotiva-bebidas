@@ -33,7 +33,7 @@ export function initOrderList(store) {
     const total = store.total();
     const message = listMessage(store.items(), note.value);
     send.href = whatsappLink(message);
-    dockLabel.textContent = total ? 'Enviar lista' : dockDefault.label;
+    dockLabel.textContent = total ? 'Enviar no WhatsApp' : dockDefault.label;
     // O atributo também muda: é dele que o whatsapp-links.js monta o endereço.
     dock.dataset.whatsapp = total ? message : dockDefault.message;
     dock.href = whatsappLink(dock.dataset.whatsapp);

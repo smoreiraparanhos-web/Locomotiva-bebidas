@@ -91,6 +91,28 @@ async function checkCategoryStart(page) {
   assert.ok(stack.header > 40 && Math.abs(stack.header - stack.filter) <= 1 && stack.docked, `cabeçalho até ${stack.header}px, filtro em ${stack.filter}px`);
 }
 
+/* Quem navega pelo teclado não pode ter o foco escondido atrás do filtro ou da barra fixa. */
+async function checkFocusVisible(page) {
+  for (const edge of ['filtro', 'barra']) {
+    if (edge === 'barra' && !(await page.locator('.dock').isVisible())) continue;
+    const link = page.locator('.product__ask').nth(12);
+    // Põe o link na tela, mas embaixo de uma das barras, e só então dá o foco.
+    await link.evaluate((element, place) => {
+      element.blur();
+      const y = place === 'filtro' ? 10 : innerHeight - 50;
+      scrollBy({ top: element.getBoundingClientRect().top - y, behavior: 'instant' });
+    }, edge);
+    await page.waitForTimeout(500);
+    await link.focus();
+    await page.waitForTimeout(900);
+    const covered = await page.evaluate(() => {
+      const { left, top, width, height } = document.activeElement.getBoundingClientRect();
+      return !document.activeElement.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    assert.equal(covered, false, `foco coberto: ${edge}`);
+  }
+}
+
 async function checkScreen(screen) {
   const { context, page, problems } = await openPage(screen);
 
@@ -106,6 +128,7 @@ async function checkScreen(screen) {
   await checkFirstProduct(page, screen);
   await checkCategoryStart(page);
   await page.locator('.tab[data-category="todas"]').click();
+  await checkFocusVisible(page);
 
   // Todas as imagens carregam de verdade.
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
@@ -147,10 +170,10 @@ async function checkScreen(screen) {
 
   // A barra fixa leva a mesma mensagem da lista e volta ao normal quando ela esvazia.
   const dock = page.locator('.dock a');
-  assert.equal(await dock.textContent(), 'Enviar lista');
+  assert.equal(await dock.textContent(), 'Enviar no WhatsApp');
   assert.equal(messageOf(await dock.getAttribute('href')), message);
   await page.reload();
-  assert.equal(await dock.textContent(), 'Enviar lista', 'lista guardada volta para a barra');
+  assert.equal(await dock.textContent(), 'Enviar no WhatsApp', 'lista guardada volta para a barra');
   assert.equal(await page.locator('[data-list-count]').first().textContent(), '3');
   assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
 
