@@ -5,6 +5,15 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ417';
 const COLUMNS = { wide: 34, narrow: 18 };
 const TURN_MS = 70;
 
+function createFlap(letter) {
+  const flap = document.createElement('span');
+  flap.className = 'flap';
+  flap.setAttribute('aria-hidden', 'true');
+  flap.dataset.letter = letter;
+  flap.textContent = letter;
+  return flap;
+}
+
 function turn(flap, turns) {
   const { letter } = flap.dataset;
   if (letter === ' ') return;
@@ -28,16 +37,10 @@ export function initDepartures() {
     const columns = wide.matches ? COLUMNS.wide : COLUMNS.narrow;
     board.style.setProperty('--columns', columns);
     rows.forEach(({ link, text, icon }) => {
-      const letters = wrapWords(text, columns).map((line) => line.padEnd(columns)).join('');
+      const lines = wrapWords(text, columns).map((line) => line.padEnd(columns));
       link.setAttribute('aria-label', text);
-      link.replaceChildren(...[...letters].map((letter) => {
-        const flap = document.createElement('span');
-        flap.className = 'flap';
-        flap.setAttribute('aria-hidden', 'true');
-        flap.dataset.letter = letter;
-        flap.textContent = letter;
-        return flap;
-      }));
+      // O espaço entre as linhas não aparece; evita que duas palavras se juntem no texto lido.
+      link.replaceChildren(...lines.flatMap((line) => [...[...line].map(createFlap), ' ']));
       if (wide.matches) link.lastElementChild.replaceChildren(icon);
     });
   };
