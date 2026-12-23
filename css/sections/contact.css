@@ -1,0 +1,32 @@
+.contact { background: var(--graphite); color: var(--warm-white); padding-block: var(--section); }
+.contact__grid { display: grid; gap: 3rem; }
+.contact__intro { display: grid; gap: 1.6rem; align-content: start; justify-items: start; }
+/* Painel de partidas: cada linha é uma pergunta pronta que já abre a conversa. */
+.board { container-type: inline-size; border-top: 1px solid rgb(245 240 232 / .25); }
+.board a { display: flex; align-items: center; justify-content: space-between; min-height: 3.6rem; border-bottom: 1px solid rgb(245 240 232 / .25); font: 600 1.7rem/1.05 var(--plate); text-decoration: none; }
+.board .icon { color: var(--amber); }
+
+/* Com JavaScript, a pergunta é montada em palhetas (js/modules/departures.js). */
+.board.is-flaps { --cell: calc(100cqi / var(--columns)); display: grid; gap: calc(var(--cell) * .3); padding: calc(var(--cell) * .3); margin-inline: calc(var(--cell) * -.3); background: #0a0a09; border: 0; border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--iron), 0 2.4rem 4rem -2rem #000; }
+.board.is-flaps { container-type: normal; }
+.contact__board { container-type: inline-size; }
+.board.is-flaps a { display: grid; grid-template-columns: repeat(var(--columns), 1fr); gap: 2px; min-height: 0; border: 0; }
+.flap { display: grid; place-items: center; height: calc(var(--cell) * 1.55); background: linear-gradient(#2c2a27 0 calc(50% - 1px), #050505 calc(50% - 1px) calc(50% + 1px), #211f1d calc(50% + 1px)); border-radius: 2px; color: var(--aged-cream); font: 600 calc(var(--cell) * 1.18)/1 var(--plate); text-transform: uppercase; transition: color var(--fast); }
+.flap.is-turning { animation: flap 90ms linear infinite; }
+.flap .icon { font-size: calc(var(--cell) * .72); }
+@keyframes flap { from { transform: perspective(12em) rotateX(-70deg); } to { transform: none; } }
+/* No celular a palheta é mais alta: cada fileira é um alvo de toque de 44 px. */
+@media (max-width: 59.99rem) { .flap { height: max(2.75rem, calc(var(--cell) * 1.55)); font-size: calc(var(--cell) * 1.35); } }
+@media (hover: hover) { .board.is-flaps a:hover .flap { color: var(--amber); } }
+.board.is-flaps a:active .flap { color: var(--amber); }
+@media (min-width: 60rem) {
+  .contact__intro { grid-template-columns: 1fr auto; align-items: end; justify-items: stretch; column-gap: 3rem; }
+  .contact__intro .title { grid-column: 1 / -1; }
+}
+
+.footer { background: var(--coal); color: #c9c0b3; padding-block: 4rem 2.5rem; font-size: var(--type-small); }
+.footer__grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; align-items: start; }
+.footer .wordmark { color: var(--warm-white); font-size: 1.9rem; }
+.footer ul { display: grid; gap: .2rem; }
+.footer li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.footer__legal { display: grid; gap: .4rem; max-width: 34em; }

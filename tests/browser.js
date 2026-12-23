@@ -1,0 +1,136 @@
+/* Percurso real em navegador: npm run test:browser
+   Sobe o servidor local e confere, em cinco telas, erros, imagens, layout, lista e WhatsApp. */
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { STORE } from '../data/store.js';
+import { PRODUCTS } from '../data/products.js';
+import { BASE, serve } from '../tools/serve.js';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const SCREENS = [
+  { name: 'Android pequeno', width: 360, height: 640, touch: true },
+  { name: 'Android comum', width: 412, height: 915, touch: true },
+  { name: 'Tablet', width: 820, height: 1180, touch: true },
+  { name: 'Notebook', width: 1366, height: 768 },
+  { name: 'Monitor grande', width: 1920, height: 1080 },
+];
+
+const server = await serve(0);
+const url = `http://localhost:${server.address().port}${BASE}`;
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const messageOf = (href) => new URL(href).searchParams.get('text');
+
+async function openPage(screen, options = {}) {
+  const context = await browser.newContext({ viewport: screen, hasTouch: Boolean(screen.touch), isMobile: Boolean(screen.touch), ...options });
+  const page = await context.newPage();
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });
+  page.on('response', (response) => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
+  await page.goto(url, { waitUntil: 'load' });
+  return { context, page, problems };
+}
+
+async function checkScreen(screen) {
+  const { context, page, problems } = await openPage(screen);
+
+  // Idade: Esc não pula a pergunta; o "sim" fecha.
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.querySelector('#age-gate').open);
+  await page.click('[data-age="yes"]');
+
+  assert.equal(await page.locator('.product').count(), PRODUCTS.length);
+
+  // Todas as imagens carregam de verdade.
+  await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
+  await page.waitForFunction(() => [...document.images].every((image) => image.complete));
+  const broken = await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth && image.getAttribute('src') !== 'data:,').map((image) => image.src));
+  assert.deepEqual(broken, []);
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  assert.equal(overflow, 0, 'rolagem lateral');
+
+  // Alvos de toque.
+  const small = await page.evaluate(() => [...document.querySelectorAll('button, a.button, .product__ask, .board a, .header a, .dock a')]
+    .filter((element) => element.checkVisibility() && element.getBoundingClientRect().height < 40)
+    .map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().height)}px`));
+  if (screen.touch) assert.deepEqual(small, []);
+
+  // Todo WhatsApp vai para a loja, com texto.
+  const links = await page.locator('a[href*="whatsapp.com"]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
+  assert.ok(links.length > PRODUCTS.length);
+  links.forEach((href) => { assert.ok(href.startsWith(`https://api.whatsapp.com/send?phone=${STORE.whatsapp}&text=`), href); assert.ok(messageOf(href).startsWith('Olá!')); });
+
+  // Busca, filtro e vagão.
+  await page.fill('.catalog__search input', 'ciroc');
+  assert.equal(await page.locator('.product').count(), 2);
+  await page.fill('.catalog__search input', '<b>xyz</b>');
+  assert.equal(await page.locator('.catalog__results b').count(), 0, 'busca não injeta HTML');
+  await page.evaluate(() => { location.hash = '#gins'; });
+  await page.waitForFunction(() => document.querySelectorAll('.product').length === 6);
+
+  // Lista: dois itens, ajuste de quantidade, mensagem e memória.
+  await page.locator('[data-add="beefeater"]').click();
+  await page.locator('[data-add="rocks"]').click();
+  await page.evaluate(() => [...document.querySelectorAll('[data-open-list]')].find((button) => button.checkVisibility()).click());
+  await page.locator('#ticket [data-id="beefeater"][data-step="1"]').click();
+  await page.fill('#ticket textarea', 'com gelo');
+  const message = messageOf(await page.locator('.ticket__send').getAttribute('href'));
+  assert.match(message, /2x Beefeater London Dry, 750 ml\n1x Rock’s, Gin seco, 1 L\n\nObservação: com gelo/);
+  await page.locator('#ticket [data-close]').click();
+  await page.reload();
+  assert.equal(await page.locator('[data-list-count]').first().textContent(), '3');
+  assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
+
+  // Galeria.
+  await page.locator('[data-photo]').first().click();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#lightbox figcaption').textContent(), '2 de 4');
+  await page.keyboard.press('Escape');
+
+  // Menu do celular.
+  const toggle = page.locator('.header__toggle');
+  if (screen.width < 960) {
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await page.locator('.header__nav a[href="#contato"]').click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  }
+
+  assert.deepEqual(problems, []);
+  await context.close();
+  return screen.name;
+}
+
+async function checkReducedMotion() {
+  const { context, page, problems } = await openPage(SCREENS[3], { reducedMotion: 'reduce' });
+  assert.ok(await page.locator('.hero').evaluate((hero) => hero.classList.contains('is-static')));
+  assert.deepEqual(problems, []);
+  await context.close();
+  return 'Movimento reduzido';
+}
+
+async function checkNotFound() {
+  const page = await browser.newPage();
+  const response = await page.goto(`${url}nao/existe`);
+  assert.equal(response.status(), 404);
+  await page.click('text=Voltar ao início');
+  assert.equal(page.url(), url);
+  await page.close();
+  return 'Página 404';
+}
+
+const checks = [...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]), ['Movimento reduzido', checkReducedMotion], ['Página 404', checkNotFound]];
+let failed = 0;
+// Dois por vez: mais do que isso disputa processador e gera falha falsa.
+const queue = [...checks];
+await Promise.all([1, 2].map(async () => {
+  while (queue.length) {
+    const [name, run] = queue.shift();
+    try { await run(); console.log(`ok    ${name}`); } catch (error) { failed += 1; console.log(`FALHA ${name}: ${error.message}`); }
+  }
+}));
+await browser.close();
+server.close();
+process.exitCode = failed ? 1 : 0;
