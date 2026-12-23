@@ -6,10 +6,11 @@
 .hero__canvas.is-ready { opacity: 1; }
 .hero__shade { background: linear-gradient(90deg, rgb(16 16 15 / .72), transparent 55%), linear-gradient(transparent 62%, rgb(16 16 15 / .55)); opacity: calc(1 - var(--progress) * 1.6); }
 
-/* O farol toma a tela e vira o papel da próxima seção. */
-.hero__flare { --open: clamp(0, (var(--progress) - .58) / .42, 1); background: radial-gradient(circle at var(--lamp-x) var(--lamp-y), var(--warm-white) calc(var(--open) * var(--open) * 120%), color-mix(in srgb, var(--warm-white) 60%, transparent) calc(var(--open) * var(--open) * 150% + 1px), transparent calc(var(--open) * 170% + 2px)); opacity: calc(var(--open) * 6); }
+/* O farol toma a tela e vira o papel da próxima seção. Fica por cima de tudo, então deixa o toque passar. */
+.hero__flare { pointer-events: none; --open: clamp(0, (var(--progress) - .58) / .42, 1); background: radial-gradient(circle at var(--lamp-x) var(--lamp-y), var(--warm-white) calc(var(--open) * var(--open) * 120%), color-mix(in srgb, var(--warm-white) 60%, transparent) calc(var(--open) * var(--open) * 150% + 1px), transparent calc(var(--open) * 170% + 2px)); opacity: calc(var(--open) * 6); }
 
 .hero__content { position: absolute; inset: auto var(--gutter) clamp(2.5rem, 7vh, 5rem); display: grid; gap: clamp(1.4rem, 3vh, 2.2rem); justify-items: start; opacity: calc(1 - var(--progress) * 3.4); transform: translateY(calc(var(--progress) * -14vh)); }
+.hero__content.is-faded { pointer-events: none; }
 .hero__title { font-size: min(var(--type-display), 21.5svh); line-height: .86; font-weight: 800; letter-spacing: -.035em; }
 .hero__line { display: block; overflow: clip; padding-bottom: .26em; margin-bottom: -.26em; }
 .hero__line span { display: block; }
