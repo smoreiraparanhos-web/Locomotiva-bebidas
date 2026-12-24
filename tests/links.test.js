@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { STORE } from '../data/store.js';
 import { activeCampaigns } from '../js/modules/campaign-schedule.js';
+import { inviteText, whenText } from '../js/modules/crew-label-text.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
 
 test('link aponta para o número da loja e preserva o texto', () => {
@@ -24,4 +25,13 @@ test('convite para amigos não leva número: quem envia escolhe o destino', () =
   const link = new URL(shareLink('Bora na Locomotiva hoje?'));
   assert.equal(link.searchParams.get('phone'), null);
   assert.equal(link.searchParams.get('text'), 'Bora na Locomotiva hoje?');
+});
+
+test('rótulo da turma: hora por extenso e convite com endereço e rota', () => {
+  assert.equal(whenText('Sexta', '20:00'), 'Sexta, 20h');
+  assert.equal(whenText('Hoje', '09:30'), 'Hoje, 9h30');
+  assert.equal(whenText('Hoje', ''), 'Hoje');
+  const text = inviteText('Turma do Zé', 'Sexta, 20h');
+  assert.ok(text.startsWith('Turma do Zé na Locomotiva. Sexta, 20h.'));
+  assert.ok(text.includes(STORE.address.street) && text.includes('https://www.google.com/maps/dir/'));
 });

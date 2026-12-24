@@ -21,7 +21,7 @@
 .spirits .list li { break-inside: avoid; border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
 .spirits .list a { display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; padding-block: .45rem .35rem; }
 .spirits .list .icon { grid-area: 1 / 2 / span 2; color: var(--gold); }
-.spirits .list b { display: block; font-size: 1.45rem; line-height: 1.2; }
+.spirits .list b { white-space: normal; display: block; font-size: 1.45rem; line-height: 1.2; }
 .spirits .list span { margin: 0; text-align: left; color: inherit; font-size: 1.125rem; }
 .menu__note { margin-top: 2.6rem; text-align: center; }
 
@@ -35,6 +35,6 @@
   .list b { font-size: 1.55rem; }
   .spirits__grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .spirits .list { column-gap: 1.2rem; }
-  .spirits .list b { font-size: 1.3rem; white-space: normal; }
+  .spirits .list b { font-size: 1.3rem; }
   .spirits .lineup { --h: 46vw; --gap: .4vw; }
 }

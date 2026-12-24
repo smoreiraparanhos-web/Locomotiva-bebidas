@@ -1,0 +1,76 @@
+import { qs } from '../utils/dom.js';
+import { SIZE, drawLabel, loadLabelFonts } from './crew-label-image.js';
+import { inviteText, whenText } from './crew-label-text.js';
+
+const FILE_NAME = 'rotulo-da-turma.png';
+
+function download(file) {
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = FILE_NAME;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+/* A seção vem escondida no HTML: sem JavaScript não há como desenhar a imagem. */
+export function initCrewLabel() {
+  const section = qs('#turma');
+  const form = qs('form', section);
+  const canvas = qs('canvas', section);
+  const status = qs('[role="status"]', section);
+  const read = () => {
+    const { name, day, time } = form.elements;
+    return { name: name.value.trim(), when: whenText(day.value, time.value) };
+  };
+  const draw = () => {
+    const { name, when } = read();
+    drawLabel(canvas, { name: name || 'Sua turma', when });
+    canvas.setAttribute('aria-label', `Prévia do rótulo: ${name || 'Sua turma'}. ${when}.`);
+  };
+  const toFile = () => new Promise((resolve) => {
+    canvas.toBlob((blob) => resolve(new File([blob], FILE_NAME, { type: 'image/png' })), 'image/png');
+  });
+
+  canvas.width = SIZE.width;
+  canvas.height = SIZE.height;
+  section.hidden = false;
+  // Com o rótulo no ar, "Chamar a turma" leva até ele; sem JavaScript, continua sendo o convite em texto.
+  const crewLink = qs('[data-crew-link]');
+  crewLink.href = '#turma';
+  crewLink.removeAttribute('target');
+  loadLabelFonts().finally(draw);
+  form.addEventListener('input', () => {
+    form.elements.name.setCustomValidity('');
+    status.textContent = '';
+    draw();
+  });
+
+  // Só oferece "Mandar" onde o aparelho manda imagem de verdade; nos outros, baixar vira o caminho.
+  const canShare = Boolean(navigator.canShare?.({ files: [new File([''], FILE_NAME, { type: 'image/png' })] }));
+  qs('[value="share"]', form).hidden = !canShare;
+  qs('[value="download"]', form).className = `button ${canShare ? 'button--line' : 'button--gold'}`;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { name, when } = read();
+    const field = form.elements.name;
+    if (!name) {
+      field.setCustomValidity('Escreve o nome da turma.');
+      field.reportValidity();
+      return;
+    }
+    const wantsShare = canShare && event.submitter?.value !== 'download';
+    const file = await toFile();
+    if (wantsShare) {
+      try {
+        await navigator.share({ files: [file], text: inviteText(name, when) });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return; // a pessoa desistiu
+      }
+    }
+    download(file);
+    status.textContent = 'Rótulo baixado. Agora é só mandar no grupo ou postar.';
+  });
+}

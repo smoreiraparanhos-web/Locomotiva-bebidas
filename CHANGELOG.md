@@ -8,6 +8,7 @@ O site vira o rótulo da Locomotiva, visual escolhido pelo dono entre três cami
 - Cardápio com as 32 fotos em fila e a lista de nomes.
 - Sinuca e narguilé no "contra-rótulo".
 - Endereço com o 417 em destaque, rota a pé, de ônibus, de carro e pelo Waze, e convite com a localização.
+- Rótulo da turma: nome, dia e hora viram uma imagem para mandar no grupo.
 - Cada bebida abre o WhatsApp da loja com a pergunta pronta.
 
 ## 6.0.0 (dezembro de 2026)

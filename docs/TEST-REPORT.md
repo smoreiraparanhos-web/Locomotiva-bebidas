@@ -6,9 +6,9 @@ Versão 7.0.0, 24 de dezembro de 2026. Chromium com tela simulada, no servidor l
 
 | O quê | Como | Resultado |
 |---|---|---|
-| Links, campanhas, arquivos, SEO e CSP | `npm test` | 13 de 13 |
+| Links, campanhas, arquivos, SEO e CSP | `npm test` | 14 de 14 |
 | 360×640, 412×915, 820×1180, 1366×768 e 1920×1080 | `npm run test:browser` | Passou nas cinco |
-| Copiar endereço, sem JavaScript e página 404 | `npm run test:browser` | Passou |
+| Rótulo da turma (baixar e mandar), copiar endereço, sem JavaScript e página 404 | `npm run test:browser` | Passou |
 | Acessibilidade (axe-core), 1366 e 390 px | manual | Nenhuma violação |
 
 Em cada tela, o teste confere: pergunta de idade, botão do topo inteiro, as 32 bebidas inteiras na tela, imagens, rolagem lateral, alvos de toque, número dos links do WhatsApp, barra do celular, mapa e erros no console.
@@ -19,8 +19,8 @@ Medição de laboratório, sem compressão do servidor.
 
 | Tela | Condição | LCP | Baixado sem rolar a página |
 |---|---|---|---|
-| Celular | 1,6 Mbps, 150 ms, processador 4× mais lento | 1,5 s | 458 KB |
-| Computador | sem limite | 0,1 s | 825 KB |
+| Celular | 1,6 Mbps, 150 ms, processador 4× mais lento | 1,1 s | 471 KB |
+| Computador | sem limite | 0,1 s | 837 KB |
 
 Meta do Google para o LCP: até 2,5 s.
 

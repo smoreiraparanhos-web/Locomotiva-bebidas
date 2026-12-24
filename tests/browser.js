@@ -1,6 +1,7 @@
 /* Percurso real em navegador: npm run test:browser (ou node tests/browser.js Tablet, para rodar só um)
    Sobe o servidor local e confere, em cinco telas, erros, layout, cardápio, mapa e links. */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { STORE } from '../data/store.js';
 import { BASE, serve } from '../tools/serve.js';
@@ -37,6 +38,45 @@ async function checkCopy() {
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${STORE.address.street}, ${STORE.address.city} - RS`);
   assert.match(await page.locator('[data-copy]').textContent(), /copiado/);
   await context.close();
+}
+
+async function checkCrewLabel() {
+  // Onde o aparelho não manda imagem: só o botão de baixar, e o arquivo tem o tamanho certo.
+  const desktop = await openPage(SCREENS[3]);
+  await desktop.context.addInitScript(() => { navigator.canShare = undefined; });
+  await desktop.page.reload();
+  await desktop.page.click('[data-age="yes"]');
+  assert.ok(!(await desktop.page.locator('#turma [value="share"]').isVisible()));
+  await desktop.page.click('#turma [value="download"]');
+  assert.ok(await desktop.page.locator('#turma [name="name"]').evaluate((field) => !field.validity.valid), 'sem nome não baixa');
+  await desktop.page.fill('#turma [name="name"]', 'Turma do Zé');
+  const [file] = await Promise.all([desktop.page.waitForEvent('download'), desktop.page.click('#turma [value="download"]')]);
+  const png = readFileSync(await file.path());
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350]);
+  assert.deepEqual(desktop.problems, []);
+  await desktop.context.close();
+
+  // No celular, vai a imagem com o convite; desistir não baixa nada.
+  const phone = await openPage(SCREENS[1]);
+  await phone.context.addInitScript(() => {
+    navigator.canShare = () => true;
+    navigator.share = async (data) => { window.shared = { type: data.files[0].type, size: data.files[0].size, text: data.text }; throw new DOMException('', 'AbortError'); };
+  });
+  await phone.page.reload();
+  await phone.page.click('[data-age="yes"]');
+  await phone.page.click('[data-crew-link]');
+  await phone.page.waitForFunction(() => Math.abs(document.querySelector('#turma').getBoundingClientRect().top) < 200);
+  await phone.page.fill('#turma [name="name"]', 'Os Guris');
+  await phone.page.selectOption('#turma [name="day"]', 'Sábado');
+  await phone.page.fill('#turma [name="time"]', '21:30');
+  assert.match(await phone.page.locator('#turma canvas').getAttribute('aria-label'), /Os Guris\. Sábado, 21h30/);
+  await phone.page.click('#turma [value="share"]');
+  const shared = await (await phone.page.waitForFunction(() => window.shared)).jsonValue();
+  assert.equal(shared.type, 'image/png');
+  assert.ok(shared.size > 20000);
+  assert.match(shared.text, /^Os Guris na Locomotiva\. Sábado, 21h30\./);
+  assert.equal(await phone.page.locator('#turma [role="status"]').textContent(), '');
+  await phone.context.close();
 }
 
 async function checkScreen(screen) {
@@ -120,6 +160,7 @@ async function checkNotFound() {
 const queue = [
   ...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]),
   ['Copiar endereço', checkCopy],
+  ['Rótulo da turma', checkCrewLabel],
   ['Sem JavaScript', checkWithoutScript],
   ['Página 404', checkNotFound],
 ].filter(([name]) => name.includes(process.argv[2] ?? ''));

@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/sections/hero.css">
 <link rel="stylesheet" href="css/sections/menu.css">
 <link rel="stylesheet" href="css/sections/house.css">
+<link rel="stylesheet" href="css/sections/crew.css">
 <link rel="stylesheet" href="css/sections/place.css">
 <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!document.documentElement.dataset.ready)document.documentElement.classList.remove('js')},4000);</script>
 <script type="module" src="js/main.js"></script>
@@ -189,7 +190,7 @@
           <div><dt>Modo de servir</dt><dd>Com a turma, sem pressa.</dd></div>
           <div><dt>Origem</dt><dd>Eldorado do Sul, Rio Grande do Sul.</dd></div>
         </dl>
-        <a class="button button--gold" href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar a turma</a>
+        <a class="button button--gold" data-crew-link href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar a turma</a>
         <a class="button button--line" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Tem sessão de narguilé hoje?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar do narguilé</a>
         <small>Narguilé faz mal à saúde. Proibido para menores de 18 anos.</small>
       </div>
@@ -199,6 +200,27 @@
 
   <section class="campaigns" aria-labelledby="campanhas-titulo" hidden>
     <div class="wrap"><h2 id="campanhas-titulo">Na programação</h2><ul class="campaigns__list"></ul></div>
+  </section>
+
+  <section class="crew" id="turma" aria-labelledby="turma-titulo" hidden>
+    <div class="wrap crew__grid">
+      <div class="crew__intro">
+        <h2 id="turma-titulo">O rótulo da turma</h2>
+        <p class="crew__lead">Põe o nome da turma, o dia e a hora. Sai um rótulo da casa para mandar no grupo ou postar.</p>
+        <form novalidate>
+          <label class="wide">Nome da turma<input name="name" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Turma do Zé"></label>
+          <label>Dia<select name="day"><option>Hoje</option><option>Amanhã</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select></label>
+          <label>Hora<input name="time" type="time" value="20:00"></label>
+          <div class="crew__actions wide">
+            <button class="button button--gold" value="share">Mandar no grupo</button>
+            <button class="button button--line" value="download">Baixar a imagem</button>
+          </div>
+          <p class="crew__note wide" role="status"></p>
+          <p class="crew__note wide">O rótulo é um convite, não reserva mesa. Antes de marcar, <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Quero marcar com a turma. Que dias e horários vocês abrem?">confirma com a casa se vai estar aberta</a>.</p>
+        </form>
+      </div>
+      <canvas role="img" aria-label="Prévia do rótulo"></canvas>
+    </div>
   </section>
 
   <section class="place frame" id="onde" aria-labelledby="onde-titulo">
