@@ -23,8 +23,7 @@ Não havia arte de campanha separada no ZIP. Por isso não existe pasta de campa
 | Pasta | Conteúdo | Formato |
 |---|---|---|
 | `photos/` | Mesa de sinuca e narguilés: cortes das originais, sem filtro nem ampliação | WebP |
-| `bebidas/` | 32 recortes de 480 × 720, base embaixo | WebP com transparência |
-| `cena/` | Abertura, larga e em pé | WebP |
+| `bebidas/` | 32 recortes de 720 px de altura, sem sobra lateral, base embaixo | WebP com transparência |
 | `branding/` | Imagem de compartilhamento | JPG 1200 × 630 |
 
 ## Refazer
@@ -33,12 +32,6 @@ Fotos (precisa do ImageMagick):
 
 ```bash
 bash tools/assets/crops.sh
-```
-
-Abertura (precisa de numpy, scipy e pillow). Para trocar as garrafas, edite `LINEUP`:
-
-```bash
-python3 tools/assets/scene.py
 ```
 
 Os recortes das bebidas saem de `cutout.py` e `export.py`.

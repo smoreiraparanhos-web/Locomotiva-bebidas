@@ -1,15 +1,22 @@
-/* O que mais tem na casa: sinuca e narguilé, em fotos do lugar. */
-.house { display: grid; grid-template-columns: 1.15fr 1fr; }
-.room { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 46rem; padding: 3rem var(--gutter); }
-.room > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.room::before { content: ''; position: absolute; inset: 30% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(8 6 15 / .93) 72%); }
-.room h2 { font-size: clamp(4.4rem, 8vw, 8.5rem); }
-.room > div { display: grid; gap: .9rem; justify-items: start; }
-.room p { max-width: 24em; font-size: 1.15rem; }
-.room small { font-size: .95rem; color: var(--soft); }
-@media (max-width: 50rem) { .house { grid-template-columns: 1fr; } .room { min-height: 34rem; padding-block: 2rem; } }
+/* Contra-rótulo: o que a casa tem, em formato de composição. */
+.house { padding-block: var(--section); }
+.house__grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 2rem; align-items: stretch; }
+.photo { position: relative; padding: .7rem; border: 3px solid var(--gold); }
+.photo img { width: 100%; height: 100%; min-height: 30rem; object-fit: cover; }
+.photo figcaption { position: absolute; inset: auto .7rem .7rem; padding: .7rem 1rem .8rem; background: var(--red-deep); font: 700 1.6rem/1.1 var(--caps); letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+.back { padding: 3.4rem clamp(1.6rem, 3vw, 3rem); display: grid; align-content: center; gap: 1.2rem; }
+.back h2 { font-size: clamp(3.4rem, 5vw, 4.9rem); text-align: center; }
+.back dl { border-top: 3px solid; }
+.back dl > div { padding: .8rem 0; border-bottom: 1px solid; }
+.back dt { font: 700 1.05rem/1.3 var(--caps); letter-spacing: .08em; text-transform: uppercase; }
+.back dd { color: var(--ink); }
+.back .button--gold { background: var(--wine); color: var(--paper); }
+.back .button--gold:hover { background: var(--ink); }
+.back small { font-size: 1.05rem; line-height: 1.35; color: var(--ink); text-align: center; }
+@media (max-width: 68rem) { .house__grid { grid-template-columns: 1fr 1fr; } .back { grid-column: 1 / -1; grid-row: 1; } }
+@media (max-width: 50rem) { .house__grid { gap: .75rem; } .photo { padding: .4rem; } .photo img { min-height: 17rem; } .photo figcaption { inset: auto .4rem .4rem; padding: .5rem; font-size: 1.2rem; } }
 
-.campaigns { padding-block: var(--section) 0; }
+.campaigns { padding-bottom: var(--section); }
 .campaigns__list { display: grid; gap: 2.5rem; margin-top: 2rem; }
 .campaign { display: grid; gap: 1.5rem; align-items: center; }
 .campaign > div { display: grid; gap: 1rem; justify-items: start; }

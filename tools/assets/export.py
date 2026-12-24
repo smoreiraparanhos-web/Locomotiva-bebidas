@@ -10,7 +10,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from catalog_sources import HEIGHTS, SOURCES
 
 IMAGES = Path(__file__).parents[2] / 'assets/images'
-CANVAS = (480, 720)
+# Altura única para todos: a página iguala as alturas e a proporção entre as bebidas se mantém.
+FRAME = 720
 
 # Vidro transparente em fundo escuro confunde o modelo: nestes, o contorno foi traçado à mão.
 # 'replace' usa só o traçado; 'add' soma o traçado à máscara do modelo.
@@ -49,8 +50,8 @@ def export_products(cutouts):
         height = HEIGHTS[shape]
         width = round(image.width * height / image.height)
         image = image.resize((width, height), Image.Resampling.LANCZOS)
-        canvas = Image.new('RGBA', CANVAS)
-        canvas.paste(image, ((CANVAS[0] - width) // 2, CANVAS[1] - height))
+        canvas = Image.new('RGBA', (width + 2, FRAME))
+        canvas.paste(image, (1, FRAME - height))
         target = IMAGES / 'bebidas' / f'{product_id}.webp'
         target.parent.mkdir(parents=True, exist_ok=True)
         canvas.save(target, quality=84, method=6, alpha_quality=90)

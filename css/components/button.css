@@ -1,11 +1,11 @@
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .6rem 1.6rem; border-radius: .5rem; font-weight: 700; line-height: 1.15; text-decoration: none; }
-.button--light { background: var(--light); color: var(--night); }
-.button--line { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 55%, transparent); }
-.button--line:hover { box-shadow: inset 0 0 0 2px var(--light); color: var(--light); }
-.button--light:hover { background: var(--text); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .5rem 1.6rem; font: 700 1.2rem/1.15 var(--caps); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; text-align: center; }
+.button--gold { background: var(--gold); color: var(--wine); }
+.button--gold:hover { background: var(--paper); }
+.button--line { box-shadow: inset 0 0 0 2px currentColor; }
+.button--line:hover { background: var(--paper); color: var(--wine); }
 
 /* Barra do celular. */
-.dock { position: fixed; inset: auto 0 0; z-index: 40; display: flex; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--night); }
+.dock { position: fixed; inset: auto 0 0; z-index: 40; display: flex; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--red-deep); border-top: 2px solid var(--gold); }
 .dock.is-away { visibility: hidden; }
 .dock .button { flex: 1; min-height: 3rem; padding-inline: .5rem; white-space: nowrap; }
 @media (min-width: 50.01rem) { .dock { display: none; } }

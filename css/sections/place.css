@@ -1,26 +1,23 @@
-/* Onde fica: o endereço é o título. */
-.place { padding-block: var(--section); background: radial-gradient(60rem 34rem at 12% 20%, color-mix(in srgb, var(--deep) 80%, transparent), transparent), var(--night); }
-.place__grid { display: grid; gap: 2.5rem 5vw; }
-.place h2 { font-size: min(16.4vw, 9rem); }
-.place h2 span { display: block; white-space: nowrap; }
-.place__number { font-size: 1.9em; line-height: .78; color: var(--light); }
-.place__city { margin-top: 1.2rem; font-size: 1.35rem; }
-.place__actions { display: grid; gap: .6rem; margin-top: 1.8rem; max-width: 25rem; }
-.place__ask { margin-top: 1.4rem; max-width: 26em; }
+/* Onde fica: o endereço do tamanho de um rótulo. */
+.place { padding: clamp(3.5rem, 6vw, 6rem) 0; background: var(--red-deep); text-align: center; }
+.place__street { font: 700 clamp(1.5rem, 3.4vw, 3rem)/1 var(--caps); letter-spacing: .08em; text-transform: uppercase; }
+.place h2 { font: 400 1em/1 var(--name); }
+.place__number { display: block; margin-block: .1em .06em; font: 400 clamp(11rem, 27vw, 25rem)/.82 var(--name); color: var(--gold); }
+.place__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
+.place__ask { margin-top: 1.4rem; }
 /* O mapa do Google só carrega quando a pessoa pede. */
-.map { position: relative; min-height: 32rem; overflow: clip; border-radius: .75rem; background: var(--wall) url('../../assets/images/photos/narguile-vermelho.webp') 50% 12% / 135%; }
-.map::before { content: ''; position: absolute; inset: 0; background: rgb(8 6 15 / .72); }
-.map__load { position: absolute; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: .9rem; }
-.map__load b { font: 400 3.4rem/1 var(--display); text-transform: uppercase; }
-.map__load:hover b { color: var(--light); }
-.map__load .icon { width: 3.4rem; height: 3.4rem; color: var(--light); }
-.map__load:focus-visible { outline-offset: -6px; }
+.map { position: relative; height: 9rem; margin-top: 2.6rem; border: 3px solid var(--gold); }
+.map:has(iframe) { height: 28rem; }
+.map__load { position: absolute; inset: 0; width: 100%; display: grid; place-content: center; gap: .3rem; }
+.map__load b { font: 700 1.7rem/1.1 var(--caps); letter-spacing: .06em; text-transform: uppercase; }
+.map__load:hover { background: var(--red); }
+.map__load:focus-visible { outline-offset: -8px; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (min-width: 50.01rem) { .place h2 { font-size: clamp(3.6rem, 7.3vw, 7.6rem); } .place__grid { grid-template-columns: 1fr 1.05fr; } }
-@media (max-width: 50rem) { .map { min-height: 19rem; } }
+@media (max-width: 50rem) { .place__actions .button { width: 100%; } }
 
-.footer { padding-block: 2.4rem; background: var(--wall); }
-.footer .wrap { display: flex; flex-wrap: wrap; gap: .4rem 2.2rem; align-items: center; }
-.footer .wrap > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.footer p { flex-basis: 100%; font-size: 1rem; color: var(--soft); }
+.footer { padding-block: 2.6rem; background: var(--paper); color: var(--wine); text-align: center; }
+.footer strong { display: block; font: 400 3.4rem/1 var(--name); }
+.footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; margin-top: .4rem; }
+.footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.footer p { max-width: 46em; margin: .6rem auto 0; font-size: 1.05rem; color: var(--ink); }
 @media (max-width: 50rem) { .footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); } }

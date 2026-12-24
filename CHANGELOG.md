@@ -1,5 +1,14 @@
 # Mudanças
 
+## 7.0.0 (dezembro de 2026)
+
+O site vira o rótulo da Locomotiva, visual escolhido pelo dono entre três caminhos.
+
+- Emblema em SVG na abertura, entre duas garrafas.
+- Cardápio com as 32 fotos em fila e a lista de nomes.
+- Sinuca e narguilé no "contra-rótulo".
+- Endereço com o 417 em destaque; rotas, cópia do endereço e mapa continuam.
+
 ## 6.0.0 (dezembro de 2026)
 
 Eldorado tem onde beber: cardápio e localização no centro do site.

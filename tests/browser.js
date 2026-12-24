@@ -30,34 +30,6 @@ async function openPage(screen, { ...options } = {}) {
   return { context, page, problems };
 }
 
-/* Cada escolha mostra só a prateleira dela e troca a cor da página; o voltar do navegador desfaz. */
-async function checkMenu(page) {
-  const light = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--light'));
-  const seen = new Set();
-  const picks = await page.locator('.pick').all();
-  assert.equal(picks.length, 5);
-  for (const pick of picks) {
-    const id = (await pick.getAttribute('href')).slice(1);
-    await pick.click();
-    assert.deepEqual(await page.locator('.shelf').evaluateAll((all) => all.filter((shelf) => shelf.checkVisibility()).map((shelf) => shelf.id)), [id]);
-    assert.equal(await page.locator('.pick[aria-current="true"]').getAttribute('href'), `#${id}`);
-    seen.add(await light());
-  }
-  assert.equal(seen.size, 5, 'uma cor por categoria');
-  await page.goBack();
-  await page.waitForFunction(() => document.documentElement.dataset.tema === 'gins');
-}
-
-/* Um link direto para os gins já abre nos gins. */
-async function checkDirectLink() {
-  const { context, page, problems } = await openPage(SCREENS[1]);
-  await page.goto(`${url}#gins`);
-  await page.reload();
-  assert.equal(await page.locator('.shelf:not([hidden])').getAttribute('id'), 'gins');
-  assert.deepEqual(problems, []);
-  await context.close();
-}
-
 async function checkCopy() {
   const { context, page } = await openPage(SCREENS[1], { permissions: ['clipboard-read', 'clipboard-write'] });
   await page.click('[data-age="yes"]');
@@ -81,7 +53,10 @@ async function checkScreen(screen) {
   const right = await page.locator('.top__go').evaluate((button) => button.getBoundingClientRect().right);
   assert.ok(right <= screen.width - 12, `botão do topo cortado: vai até ${Math.round(right)}px`);
 
-  await checkMenu(page);
+  // As 32 bebidas inteiras: nenhuma garrafa passa da lateral.
+  const bottles = await page.locator('.lineup li').evaluateAll((items) => items.map((item) => item.getBoundingClientRect()).map(({ left, right }) => [left, right]));
+  assert.equal(bottles.length, 32);
+  bottles.forEach(([left, right]) => assert.ok(left >= 0 && right <= screen.width, `garrafa cortada: ${Math.round(left)} a ${Math.round(right)}`));
 
   // Imagens carregadas, sem rolagem lateral, alvos de toque.
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
@@ -105,7 +80,7 @@ async function checkScreen(screen) {
 
   // A barra do celular some na abertura e aparece no resto da página.
   if (screen.width <= 800) {
-    await page.locator('#sinuca-titulo').evaluate((title) => title.scrollIntoView());
+    await page.locator('#casa-titulo').evaluate((title) => title.scrollIntoView());
     await page.locator('.dock a').first().click({ trial: true, timeout: 5000 });
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.dock')).visibility === 'hidden');
@@ -125,7 +100,7 @@ async function checkScreen(screen) {
 
 async function checkWithoutScript() {
   const { context, page } = await openPage(SCREENS[1], { javaScriptEnabled: false });
-  assert.equal(await page.locator('.shelf').evaluateAll((all) => all.filter((shelf) => shelf.checkVisibility()).length), 5, 'cardápio inteiro sem JavaScript');
+  assert.ok(await page.locator('.spirits').isVisible(), 'cardápio sem JavaScript');
   assert.ok(await page.locator('.top__go').isVisible());
   await context.close();
 }
@@ -141,7 +116,6 @@ async function checkNotFound() {
 
 const queue = [
   ...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]),
-  ['Link direto', checkDirectLink],
   ['Copiar endereço', checkCopy],
   ['Sem JavaScript', checkWithoutScript],
   ['Página 404', checkNotFound],

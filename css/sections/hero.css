@@ -1,37 +1,26 @@
-/* Abertura: as garrafas da loja no balcão, em uma cena parada (tools/assets/scene.py). */
-.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(100svh, 62rem); overflow: clip; }
-.hero__scene { position: absolute; inset: 0; z-index: -1; }
-.hero__scene img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 62%; }
-.hero__scene::after { content: ''; position: absolute; inset: auto 0 0; height: 7rem; background: linear-gradient(transparent, var(--night)); }
+/* Abertura: o rótulo da casa. */
+.hero { position: relative; overflow: clip; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: min(100svh, 68rem); padding: clamp(.5rem, 1.3vw, 1.1rem); background: radial-gradient(circle at 50% 45%, #cc2029, var(--red-deep)); }
+.top { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 1rem 2rem 0; font: 700 1.15rem/1 var(--caps); letter-spacing: .07em; text-transform: uppercase; }
+.top a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; white-space: nowrap; }
+.top a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.top nav { display: flex; gap: 2.2rem; }
+.hero__middle { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 1.6rem; padding: 0 1rem 2.6rem; }
+.hero h1 { width: min(100%, 60rem, 100svh); }
+.hero h1 svg { width: 100%; height: auto; }
+.hero h1 text { font-family: var(--caps); font-weight: 700; fill: var(--wine); text-anchor: middle; }
+.hero h1 .brand { font-family: var(--name); font-weight: 400; fill: var(--paper); }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.hero__bottle { position: absolute; bottom: -4rem; width: auto; height: clamp(27rem, 45vw, 54rem); max-width: none; }
+.hero__bottle--left { left: clamp(2rem, 7vw, 11rem); rotate: -4deg; }
+.hero__bottle--right { right: clamp(2rem, 7vw, 11rem); rotate: 4deg; }
 
-.top { display: flex; align-items: center; gap: 2.2rem; padding: 1.3rem var(--gutter) 0; }
-.top a { white-space: nowrap; text-decoration: none; }
-.top nav { display: flex; gap: 2.2rem; margin-left: auto; }
-.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-.top nav a:hover { color: var(--light); }
-.top__go { min-height: 2.75rem; padding-inline: 1.2rem; }
-.wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; font: 400 1.9rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; }
-
-.hero__text { margin-block: auto; padding: 2rem var(--gutter) 5rem; width: min(100%, 52rem); }
-.hero h1 { font-size: clamp(6rem, 12.4vw, 13.5rem); line-height: .8; }
-.hero h1 span { display: block; white-space: nowrap; }
-.hero h1 em { font-size: .55em; vertical-align: .06em; }
-.hero__lead { margin-top: 1.9rem; max-width: 24em; font-size: 1.25rem; line-height: 1.45; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.7rem; }
-
-@media (max-width: 68rem) { .top nav { display: none; } .top__go { margin-left: auto; } }
 @media (max-width: 50rem), (max-aspect-ratio: 1/1) {
-  .hero { min-height: 0; }
-  .top { position: absolute; inset: 0 0 auto; padding-top: .8rem; z-index: 1; gap: .75rem; }
-  .top .wordmark { font-size: min(1.7rem, 7vw); }
-  .hero__scene { position: relative; aspect-ratio: 900 / 860; max-height: 54svh; width: 100%; margin-top: 3.4rem; }
-  .hero__scene img { object-position: 50% 78%; }
-  .hero__scene::before { content: ''; position: absolute; inset: 0 0 auto; height: 4rem; background: linear-gradient(var(--night), transparent); }
-  .hero__scene::after { height: 4.5rem; }
-  .hero__text { width: 100%; margin: -1.6rem 0 0; padding-block: 0 2.5rem; }
-  .hero h1 { font-size: clamp(5.4rem, 27vw, 13rem); }
-  .hero__lead { margin-top: 1rem; font-size: 1.125rem; }
-  .hero__actions { margin-top: 1.2rem; }
-  .hero__actions .button { flex: 1; white-space: nowrap; padding-inline: 1rem; }
+  .hero { min-height: min(100svh, 70rem); grid-template-rows: auto auto 1fr; padding-bottom: 0; }
+  .top { padding: .9rem 1.1rem 0; font-size: 1.05rem; }
+  .top nav a:not(.top__go) { display: none; }
+  .hero__middle { padding: 1.2rem .35rem 0; gap: 1.3rem; }
+  .hero__actions { width: 100%; padding-inline: .9rem; flex-wrap: nowrap; }
+  .hero__actions .button { flex: 1; padding-inline: .6rem; white-space: nowrap; }
+  .hero__bottles { position: relative; z-index: 1; display: flex; justify-content: center; align-self: end; gap: 8vw; margin-top: 1rem; }
+  .hero__bottle { position: static; rotate: none; height: min(100vw, 50svh); margin-bottom: -4rem; }
 }
-@media (max-width: 25rem) { .top__go .icon { display: none; } .top__go { padding-inline: 1rem; } }

@@ -3,11 +3,10 @@ import { initCampaigns } from './modules/campaigns.js';
 import { initCopyAddress } from './modules/copy-address.js';
 import { initDock } from './modules/dock.js';
 import { initMap } from './modules/map.js';
-import { initMenu } from './modules/menu.js';
 import { initWhatsappLinks } from './modules/whatsapp-links.js';
 
 /* Um módulo com defeito não pode levar os outros junto. */
-[initWhatsappLinks, initAgeGate, initMenu, initDock, initCampaigns, initCopyAddress, initMap].forEach((init) => {
+[initWhatsappLinks, initAgeGate, initDock, initCampaigns, initCopyAddress, initMap].forEach((init) => {
   try { init(); } catch (error) { console.error(error); }
 });
 

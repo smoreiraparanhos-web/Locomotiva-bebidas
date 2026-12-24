@@ -1,25 +1,18 @@
 /* Design tokens. Ver docs/DESIGN-SYSTEM.md */
 :root {
-  --night: #08060f;         /* salão apagado */
-  --wall: #120d1f;          /* parede com um resto de luz */
-  --text: #f4efe6;
-  --soft: #b6adc6;
+  --red: #b3151d;
+  --red-deep: #860b13;
+  --wine: #6e0910;         /* tinta sobre o papel */
+  --gold: #e6b54a;
+  --paper: #f6e7c1;
+  --bottle: #0d3323;       /* vidro da garrafa */
+  --ink: #3a2413;
 
-  /* A luz da casa: muda com a bebida escolhida (atributo data-tema). */
-  --light: #f7a928;
-  --deep: #5a2f06;
+  --name: 'Pirata One', 'Old English Text MT', serif;
+  --caps: 'Antonio', 'Arial Narrow', sans-serif;
+  --text: 'Alegreya', Georgia, serif;
 
-  --display: 'League Gothic', 'Arial Narrow', Impact, sans-serif;
-  --neon: 'Yellowtail', 'Brush Script MT', cursive;
-  --sans: 'Hanken Grotesk', system-ui, sans-serif;
-
-  --gutter: clamp(1.25rem, 4.6vw, 5.5rem);
-  --section: clamp(4.5rem, 8vw, 8rem);
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --section: clamp(4rem, 7.5vw, 7.5rem);
 }
-[data-tema='cervejas'] { --light: #f7a928; --deep: #5a2f06; }
-[data-tema='whiskies'] { --light: #ff7f3a; --deep: #5b1c08; }
-[data-tema='vodkas']   { --light: #62a8ff; --deep: #0b2f73; }
-[data-tema='gins']     { --light: #3fd694; --deep: #06462f; }
-[data-tema='licores']  { --light: #ff75a6; --deep: #62103a; }
-[data-tema='salao']    { --light: #a987ff; --deep: #2e1472; }
 /* Ponto de quebra: 50rem. */

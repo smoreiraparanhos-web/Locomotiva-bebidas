@@ -1,6 +1,6 @@
 # Relatório de testes
 
-Versão 6.0.0, 24 de dezembro de 2026. Chromium com tela simulada, no servidor local. Repita com `npm test` e `npm run test:browser`.
+Versão 7.0.0, 24 de dezembro de 2026. Chromium com tela simulada, no servidor local. Repita com `npm test` e `npm run test:browser`.
 
 ## Resultado
 
@@ -8,10 +8,10 @@ Versão 6.0.0, 24 de dezembro de 2026. Chromium com tela simulada, no servidor l
 |---|---|---|
 | Links, campanhas, arquivos, SEO e CSP | `npm test` | 13 de 13 |
 | 360×640, 412×915, 820×1180, 1366×768 e 1920×1080 | `npm run test:browser` | Passou nas cinco |
-| Link direto para uma categoria, copiar endereço, sem JavaScript e página 404 | `npm run test:browser` | Passou |
+| Copiar endereço, sem JavaScript e página 404 | `npm run test:browser` | Passou |
 | Acessibilidade (axe-core), 1366 e 390 px | manual | Nenhuma violação |
 
-Em cada tela, o teste confere: pergunta de idade, botão do topo inteiro, as cinco categorias do cardápio e a cor de cada uma, imagens, rolagem lateral, alvos de toque, número dos links do WhatsApp, barra do celular, mapa e erros no console.
+Em cada tela, o teste confere: pergunta de idade, botão do topo inteiro, as 32 bebidas inteiras na tela, imagens, rolagem lateral, alvos de toque, número dos links do WhatsApp, barra do celular, mapa e erros no console.
 
 ## Desempenho
 
@@ -19,16 +19,16 @@ Medição de laboratório, sem compressão do servidor.
 
 | Tela | Condição | LCP | Baixado sem rolar a página |
 |---|---|---|---|
-| Celular | 1,6 Mbps, 150 ms, processador 4× mais lento | 1,6 s | 486 KB |
-| Computador | sem limite | 0,1 s | 846 KB |
+| Celular | 1,6 Mbps, 150 ms, processador 4× mais lento | 1,3 s | 443 KB |
+| Computador | sem limite | 0,1 s | 810 KB |
 
 Meta do Google para o LCP: até 2,5 s.
 
-## Defeitos encontrados e corrigidos na versão 6
+## Defeitos encontrados e corrigidos na versão 7
 
-- O título da abertura cobria uma garrafa no computador.
-- "Como chegar", no topo, encostava na borda em tela de 360 px.
-- No tablet, o nome da categoria ficava por cima dos rótulos.
+- A página passava da lateral no computador e no celular.
+- As latas se encobriam na fila de cervejas.
+- Nomes de whisky passavam da borda em tela de 360 px.
 
 ## Não testado
 

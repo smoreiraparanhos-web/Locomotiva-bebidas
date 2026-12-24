@@ -2,37 +2,37 @@
 
 ## Ideia central
 
-**Eldorado tem onde beber.** O site mostra o que a casa serve e como chegar. A referência é o Maré de Essências, do mesmo autor: produto grande em luz de cinema e uma cor para cada categoria. O público tem 18 anos ou mais; nada pode ter apelo infantil.
+**O site é o rótulo da Locomotiva.** A abertura é o rótulo da frente, o cardápio é a lista da casa, a seção da sinuca e do narguilé é o contra-rótulo. O público tem 18 anos ou mais.
 
-## A luz da casa
+O emblema é um desenho feito para o site, não o logotipo oficial. Quando a loja mandar o arquivo do logotipo, ele deve substituir o emblema.
 
-Tudo que é colorido usa dois tokens: `--light` (a luz) e `--deep` (a sombra dela). O atributo `data-tema` troca os dois de uma vez, na página inteira ou em um bloco só.
+## Cores
 
-| Tema | `--light` | `--deep` |
+| Token | Valor | Uso |
 |---|---|---|
-| `cervejas` (padrão) | `#f7a928` | `#5a2f06` |
-| `whiskies` | `#ff7f3a` | `#5b1c08` |
-| `vodkas` | `#62a8ff` | `#0b2f73` |
-| `gins` | `#3fd694` | `#06462f` |
-| `licores` | `#ff75a6` | `#62103a` |
-| `salao` | `#a987ff` | `#2e1472` |
-
-Base: `--night` `#08060f`, `--wall` `#120d1f`, `--text` `#f4efe6`, `--soft` `#b6adc6`.
+| `--red` / `--red-deep` | `#b3151d` / `#860b13` | Fundo do rótulo |
+| `--paper` | `#f6e7c1` | Papel: cardápio, contra-rótulo, rodapé |
+| `--wine` | `#6e0910` | Tinta sobre o papel |
+| `--gold` | `#e6b54a` | Molduras, ação principal, número 417 |
+| `--bottle` | `#0d3323` | Vidro da garrafa: destilados |
+| `--ink` | `#3a2413` | Texto corrido sobre o papel |
 
 ## Tipografia
 
-- **League Gothic**: títulos em caixa alta, estreitos e altos, como nas artes do Instagram da loja.
-- **Yellowtail** (`em` dentro do título): a palavra acesa no letreiro. Só uma por título.
-- **Hanken Grotesk**: texto.
+- **Pirata One**: nome, títulos e o número 417. Só em tamanho grande.
+- **Antonio**: caixa alta em nomes de bebidas, botões e textos do rótulo.
+- **Alegreya**: texto corrido.
 
-## Garrafas
+## Peças
 
-As garrafas nascem atrás de uma borda: a base fica fora do quadro. Isso dá a ideia de prateleira e resolve as fotos em que a base não aparece.
+- `.frame`: moldura dupla dourada.
+- `.paper`: papel com os cantos recortados em curva (`mask`).
+- `.lineup`: bebidas em fila. Todo recorte tem 720 px de altura e nenhuma sobra lateral; `--h` define a altura da fila e as bebidas mantêm a proporção entre si.
 
 ## Movimento
 
-Não há animação. A resposta ao toque é a troca de cor.
+Não há animação.
 
 ## Acessibilidade
 
-Alvos de 44 px, foco visível, prateleiras roláveis por teclado, categoria escolhida marcada com `aria-current`.
+Alvos de 44 px, foco visível. O emblema é um SVG com descrição em texto; o nome da casa é lido como título da página.
