@@ -81,7 +81,7 @@ export function drawLabel(canvas, { name, when }) {
   ctx.strokeRect(34, 34, width - 68, height - 68);
 
   ctx.fillStyle = COLOR.paper;
-  caps(ctx, 'TÁ MARCADO', 150, 56, 8);
+  caps(ctx, 'ENCONTRO MARCADO', 150, 56, 8);
 
   ellipse(ctx, 470, 316, { fill: COLOR.gold });
   ellipse(ctx, 457, 303, { fill: COLOR.paper });

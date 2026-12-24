@@ -10,5 +10,5 @@ export function whenText(day, time) {
 export function inviteText(name, when) {
   const { street, city } = STORE.address;
   const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${street}, ${city} - RS`)}`;
-  return `${name} na Locomotiva. ${when}. ${street}, ${city}. Rota: ${route}`;
+  return `Encontro marcado: ${name} na Locomotiva. ${when}. Endereço: ${street}, ${city}. Como chegar: ${route}`;
 }

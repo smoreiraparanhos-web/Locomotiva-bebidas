@@ -25,7 +25,7 @@ As bebidas ficam no `index.html`: a fila de fotos (`.lineup`) e a lista de nomes
 
 Três arquivos, um trabalho cada: `crew-label-text.js` monta os textos, `crew-label-image.js` desenha a imagem em um canvas de 1080 × 1350 e `crew-label.js` liga o formulário ao envio. Nada vai para servidor.
 
-O canvas não escreve em curva; `curvedText` põe letra por letra sobre a elipse. O envio usa a Web Share API com arquivo. Onde o aparelho não aceita, o botão "Mandar no grupo" some e fica "Baixar a imagem". Sem JavaScript, a seção não aparece e "Chamar a turma" manda um convite em texto.
+O canvas não escreve em curva; `curvedText` põe letra por letra sobre a elipse. O envio usa a Web Share API com arquivo. Onde o aparelho não aceita, o botão "Enviar no grupo" some e fica "Baixar a imagem". Sem JavaScript, a seção não aparece e "Convidar a turma" manda um convite em texto.
 
 ## Outras decisões
 

@@ -35,10 +35,11 @@ export function initCrewLabel() {
   canvas.width = SIZE.width;
   canvas.height = SIZE.height;
   section.hidden = false;
-  // Com o rótulo no ar, "Chamar a turma" leva até ele; sem JavaScript, continua sendo o convite em texto.
+  // Com o rótulo no ar, "Convidar a turma" leva até ele; sem JavaScript, continua sendo o convite em texto.
   const crewLink = qs('[data-crew-link]');
   crewLink.href = '#turma';
   crewLink.removeAttribute('target');
+  qs('.icon', crewLink).remove();
   loadLabelFonts().finally(draw);
   form.addEventListener('input', () => {
     form.elements.name.setCustomValidity('');
@@ -46,7 +47,7 @@ export function initCrewLabel() {
     draw();
   });
 
-  // Só oferece "Mandar" onde o aparelho manda imagem de verdade; nos outros, baixar vira o caminho.
+  // Só oferece "Enviar" onde o aparelho manda imagem de verdade; nos outros, baixar vira o caminho.
   const canShare = Boolean(navigator.canShare?.({ files: [new File([''], FILE_NAME, { type: 'image/png' })] }));
   qs('[value="share"]', form).hidden = !canShare;
   qs('[value="download"]', form).className = `button ${canShare ? 'button--line' : 'button--gold'}`;
@@ -56,7 +57,7 @@ export function initCrewLabel() {
     const { name, when } = read();
     const field = form.elements.name;
     if (!name) {
-      field.setCustomValidity('Escreve o nome da turma.');
+      field.setCustomValidity('Escreva o nome da turma.');
       field.reportValidity();
       return;
     }
@@ -71,6 +72,6 @@ export function initCrewLabel() {
       }
     }
     download(file);
-    status.textContent = 'Rótulo baixado. Agora é só mandar no grupo ou postar.';
+    status.textContent = 'Imagem baixada. Agora é só enviar no grupo ou postar.';
   });
 }

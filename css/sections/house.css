@@ -1,4 +1,4 @@
-/* Contra-rótulo: o que a casa tem, em formato de composição. */
+/* Sinuca e narguilé: papel recortado entre duas fotos. */
 .house { padding-block: var(--section); }
 .house__grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 2rem; align-items: stretch; }
 .photo { position: relative; padding: .7rem; border: 3px solid var(--gold); }

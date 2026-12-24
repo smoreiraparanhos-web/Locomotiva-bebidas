@@ -32,6 +32,6 @@ test('rótulo da turma: hora por extenso e convite com endereço e rota', () => 
   assert.equal(whenText('Hoje', '09:30'), 'Hoje, 9h30');
   assert.equal(whenText('Hoje', ''), 'Hoje');
   const text = inviteText('Turma do Zé', 'Sexta, 20h');
-  assert.ok(text.startsWith('Turma do Zé na Locomotiva. Sexta, 20h.'));
+  assert.ok(text.startsWith('Encontro marcado: Turma do Zé na Locomotiva. Sexta, 20h.'));
   assert.ok(text.includes(STORE.address.street) && text.includes('https://www.google.com/maps/dir/'));
 });

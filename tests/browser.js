@@ -74,7 +74,7 @@ async function checkCrewLabel() {
   const shared = await (await phone.page.waitForFunction(() => window.shared)).jsonValue();
   assert.equal(shared.type, 'image/png');
   assert.ok(shared.size > 20000);
-  assert.match(shared.text, /^Os Guris na Locomotiva\. Sábado, 21h30\./);
+  assert.match(shared.text, /^Encontro marcado: Os Guris na Locomotiva\. Sábado, 21h30\./);
   assert.equal(await phone.page.locator('#turma [role="status"]').textContent(), '');
   await phone.context.close();
 }
