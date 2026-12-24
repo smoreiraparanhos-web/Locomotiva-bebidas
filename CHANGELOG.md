@@ -1,5 +1,14 @@
 # Mudanças
 
+## 6.0.0 (dezembro de 2026)
+
+Eldorado tem onde beber: cardápio e localização no centro do site.
+
+- Abertura com garrafas reais em luz de cinema, em imagem parada.
+- Cardápio com 32 bebidas; cada categoria troca a cor da página e tem link próprio.
+- Rota no Google Maps e no Waze, e botão para copiar o endereço.
+- Saem a sinuca 3D, a comanda e todas as animações.
+
 ## 5.0.0 (dezembro de 2026)
 
 Bar raiz: o site ganha a matéria do lugar, para público adulto.

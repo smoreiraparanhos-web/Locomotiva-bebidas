@@ -6,8 +6,8 @@ As 35 fotos recebidas em `img-bebidas-locomotiva.zip` estão em `assets/original
 
 | Pasta | Arquivos | No site |
 |---|---|---|
-| `cervejas/` | 13 | 3 (Polar, Skol e Brahma) |
-| `whiskies/`, `vodkas/`, `gins/`, `licores/` | 19 | 0 |
+| `cervejas/` | 13 | 13 |
+| `whiskies/`, `vodkas/`, `gins/`, `licores/` | 19 | 19 |
 | `narguiles/` | 3 | 2 |
 
 O site mostra só fotos em que a garrafa aparece inteira. Muitas das outras já vieram cortadas na captura do Instagram.
@@ -23,7 +23,8 @@ Não havia arte de campanha separada no ZIP. Por isso não existe pasta de campa
 | Pasta | Conteúdo | Formato |
 |---|---|---|
 | `photos/` | Mesa de sinuca e narguilés: cortes das originais, sem filtro nem ampliação | WebP |
-| `wood/` | Fundos de madeira gerados por fórmula | WebP |
+| `bebidas/` | 32 recortes de 480 × 720, base embaixo | WebP com transparência |
+| `cena/` | Abertura, larga e em pé | WebP |
 | `branding/` | Imagem de compartilhamento | JPG 1200 × 630 |
 
 ## Refazer
@@ -34,11 +35,13 @@ Fotos (precisa do ImageMagick):
 bash tools/assets/crops.sh
 ```
 
-Madeiras (precisa também do Playwright):
+Abertura (precisa de numpy, scipy e pillow). Para trocar as garrafas, edite `LINEUP`:
 
 ```bash
-node tools/assets/wood.mjs
+python3 tools/assets/scene.py
 ```
+
+Os recortes das bebidas saem de `cutout.py` e `export.py`.
 
 ## O que melhoraria mais o site
 

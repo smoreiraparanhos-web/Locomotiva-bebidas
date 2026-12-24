@@ -2,45 +2,37 @@
 
 ## Ideia central
 
-**Bar raiz. Saiu do serviço? Aqui é o lugar certo.** O site é para homens e mulheres adultos que querem um lugar sem frescura depois do trabalho. O teste para um elemento novo: ele existiria dentro do bar? Madeira, pano verde, luminária, comanda, placa de rua e giz passam. Bolha, onda, adesivo e cor chapada de brinquedo não passam.
+**Eldorado tem onde beber.** O site mostra o que a casa serve e como chegar. A referência é o Maré de Essências, do mesmo autor: produto grande em luz de cinema e uma cor para cada categoria. O público tem 18 anos ou mais; nada pode ter apelo infantil.
 
-## Cores
+## A luz da casa
 
-| Token | Valor | De onde vem |
+Tudo que é colorido usa dois tokens: `--light` (a luz) e `--deep` (a sombra dela). O atributo `data-tema` troca os dois de uma vez, na página inteira ou em um bloco só.
+
+| Tema | `--light` | `--deep` |
 |---|---|---|
-| `--dark` | `#0e0906` | Bar com a luz baixa; fundo do site |
-| `--cream` | `#ecdfc3` | Tinta de placa; texto e títulos |
-| `--lamp` | `#e9a23b` | Luz da luminária; ação principal |
-| `--smoke` | `#b9a88a` | Texto secundário |
-| `--paper`, `--ink`, `--pen` | `#e9dcbf`, `#2b1d14`, `#173a8a` | Comanda, impressão e caneta |
-| `--enamel` | `#123a7c` | Placa de rua |
-| `--night` | `#0b0716` | Salão com a luz roxa |
+| `cervejas` (padrão) | `#f7a928` | `#5a2f06` |
+| `whiskies` | `#ff7f3a` | `#5b1c08` |
+| `vodkas` | `#62a8ff` | `#0b2f73` |
+| `gins` | `#3fd694` | `#06462f` |
+| `licores` | `#ff75a6` | `#62103a` |
+| `salao` | `#a987ff` | `#2e1472` |
 
-O amarelo da luminária é a única cor de destaque. As cores fortes vêm das fotos e das bolas.
+Base: `--night` `#08060f`, `--wall` `#120d1f`, `--text` `#f4efe6`, `--soft` `#b6adc6`.
 
 ## Tipografia
 
-- **Rakkas** (títulos, botões e placas): pesada e irregular, como letra pintada à mão.
-- **Special Elite** (comanda e recados): máquina de escrever.
-- **Covered By Your Grace**: só o que a pessoa escreve na comanda.
-- **Archivo Narrow** (texto).
+- **League Gothic**: títulos em caixa alta, estreitos e altos, como nas artes do Instagram da loja.
+- **Yellowtail** (`em` dentro do título): a palavra acesa no letreiro. Só uma por título.
+- **Hanken Grotesk**: texto.
 
-## Seções
+## Garrafas
 
-| Seção | Material |
-|---|---|
-| Abertura | A mesa de sinuca em 3D, sob a luminária. Placar em riscos de giz |
-| Bar raiz | Três fotos reais da mesma mesa; com o mesmo corte, a borda verde continua de uma para a outra |
-| Comanda | Papel picotado sobre o tampo; o que se marca vira convite |
-| Narguilé | A luz roxa do salão, em fotos grandes |
-| Onde fica | Placa de rua e número esmaltado na parede de tábua |
-
-As madeiras saem de `tools/assets/wood.mjs`, com a mesma fórmula da mesa.
+As garrafas nascem atrás de uma borda: a base fica fora do quadro. Isso dá a ideia de prateleira e resolve as fotos em que a base não aparece.
 
 ## Movimento
 
-O movimento é resposta: a tacada, o X que a caneta risca. Nada anima sozinho. `prefers-reduced-motion` tira as transições; as bolas continuam rolando, porque são o próprio jogo.
+Não há animação. A resposta ao toque é a troca de cor.
 
 ## Acessibilidade
 
-A sinuca funciona por teclado e avisa o resultado em uma região viva. Alvos de toque de 44 px, foco visível e campos com rótulo.
+Alvos de 44 px, foco visível, prateleiras roláveis por teclado, categoria escolhida marcada com `aria-current`.

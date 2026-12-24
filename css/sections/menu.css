@@ -1,0 +1,47 @@
+/* Cardápio: escolher a bebida troca a luz da página inteira. */
+.menu { padding-block: calc(var(--section) * .7) var(--section); background: radial-gradient(60rem 40rem at 82% 55%, color-mix(in srgb, var(--deep) 75%, transparent), transparent), var(--night); }
+.menu h2, .place h2, .campaigns h2 { font-size: clamp(4.4rem, 9vw, 9.5rem); }
+
+.picks { display: grid; gap: .75rem; margin-top: 2.4rem; grid-template-columns: 1.7fr 1fr 1fr; grid-template-rows: repeat(2, 15rem); }
+.pick { position: relative; overflow: clip; display: flex; align-items: flex-end; padding: 1.1rem 1.3rem; border-radius: .75rem; background: radial-gradient(80% 110% at 72% 40%, color-mix(in srgb, var(--light) 62%, var(--deep)), var(--deep) 78%); text-decoration: none; }
+.pick:first-child { grid-row: span 2; }
+.pick h3 { position: relative; font-size: clamp(2.6rem, 4vw, 4rem); text-shadow: 0 .04em .5em rgb(0 0 0 / .55); }
+.pick:first-child h3 { font-size: clamp(3.4rem, 5.2vw, 6rem); }
+/* A garrafa nasce atrás da borda do balcão: a base fica fora do quadro de propósito. */
+.pick img { position: absolute; right: -.5rem; top: 1.1rem; width: 13.5rem; max-width: none; filter: drop-shadow(0 .6rem 1rem rgb(0 0 0 / .45)); }
+.pick:first-child img { width: 23rem; right: -2.5rem; top: 1.4rem; }
+.pick:first-child img + img { right: 6.6rem; top: 2.6rem; }
+.pick[aria-current='true'] { outline: 3px solid var(--text); outline-offset: -3px; }
+.pick:hover h3 { text-decoration: underline; text-decoration-thickness: .05em; }
+
+.shelf { scroll-margin-top: 1rem; padding-top: 3rem; }
+.shelf__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; }
+.shelf h3 { font-size: clamp(3rem, 5vw, 5rem); color: var(--light); }
+.shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.2rem, 1fr)); gap: 1.6rem .75rem; margin-top: 1.4rem; }
+/* Categoria com poucas bebidas: cada uma ganha mais espaço. */
+.shelf__list:not(:has(:nth-child(7))) { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+/* Cada bebida em pé na prateleira, com a luz da categoria por trás. */
+.drink__stage { position: relative; height: 19rem; overflow: clip; border-radius: .6rem .6rem 0 0; border-bottom: .3rem solid var(--light); background: radial-gradient(70% 62% at 50% 52%, color-mix(in srgb, var(--light) 62%, var(--deep)), var(--deep) 90%); }
+.drink__stage img { position: absolute; left: 50%; bottom: -1.1rem; width: 13.2rem; max-width: none; translate: -50%; filter: drop-shadow(0 .4rem .8rem rgb(0 0 0 / .5)); }
+.drink b { display: block; margin-top: .7rem; font: 400 1.75rem/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.drink span { color: var(--soft); font-size: 1rem; }
+.menu__note { margin-top: 2.4rem; max-width: 40em; }
+
+@media (max-width: 60rem) {
+  .picks { grid-template-columns: 1fr 1fr; grid-template-rows: 13.5rem 9.5rem 9.5rem; gap: .5rem; margin-top: 1.6rem; }
+  .pick { padding: .8rem .9rem; }
+  .pick:first-child { grid-row: auto; grid-column: span 2; }
+  .pick:first-child h3 { font-size: 3.6rem; }
+  .pick:first-child img { width: 13rem; right: -2.4rem; top: .8rem; }
+  .pick:first-child img + img { right: 2.9rem; top: 1.4rem; }
+  .pick img { width: 9rem; right: -1.6rem; top: .7rem; }
+  .pick h3 { font-size: 2.5rem; }
+}
+@media (max-width: 50rem) {
+  /* No celular a prateleira corre para o lado, e a próxima bebida já aparece. */
+  .shelf { padding-top: 2.2rem; }
+  .shelf__list { display: flex; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .drink { flex: 0 0 42vw; max-width: 12rem; scroll-snap-align: start; }
+  .drink__stage { height: 15.5rem; }
+  .drink__stage img { width: 10.8rem; }
+}

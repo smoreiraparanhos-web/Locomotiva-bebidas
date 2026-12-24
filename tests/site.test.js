@@ -30,9 +30,10 @@ test('os 35 originais estão preservados', () => {
 });
 
 test('toda foto publicada é usada', () => {
-  walk('assets/images/photos').forEach((file) => {
+  const used = html + walk('css').map((file) => readFileSync(file, 'utf8')).join('');
+  ['photos', 'bebidas', 'cena'].flatMap((folder) => walk(`assets/images/${folder}`)).forEach((file) => {
     const name = file.split('/').pop();
-    assert.ok(html.includes(name), `${name} não aparece no HTML`);
+    assert.ok(used.includes(name), `${name} não é usada`);
   });
 });
 

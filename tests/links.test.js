@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import { STORE } from '../data/store.js';
 import { activeCampaigns } from '../js/modules/campaign-schedule.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
-import { inviteText } from '../js/modules/invite.js';
 
 test('link aponta para o número da loja e preserva o texto', () => {
   const link = new URL(whatsappLink('Olá & até\nlogo'));
@@ -25,11 +24,4 @@ test('convite para amigos não leva número: quem envia escolhe o destino', () =
   const link = new URL(shareLink('Bora na Locomotiva hoje?'));
   assert.equal(link.searchParams.get('phone'), null);
   assert.equal(link.searchParams.get('text'), 'Bora na Locomotiva hoje?');
-});
-
-test('o convite leva o que foi preenchido e pula o que ficou vazio', () => {
-  const url = 'https://x.y/';
-  assert.equal(inviteText({ plans: ['sinuca', 'resenha'], crew: 'Duda e Rafa', time: '19h30' }, url),
-    'Bora na Locomotiva, 19h30?\nNa mesa: Duda e Rafa.\nHoje é dia de sinuca e resenha.\nAv. Emancipação, 417, Eldorado do Sul.\nhttps://x.y/');
-  assert.equal(inviteText({ plans: [], crew: '', time: '' }, url), 'Bora na Locomotiva depois do serviço?\nAv. Emancipação, 417, Eldorado do Sul.\nhttps://x.y/');
 });

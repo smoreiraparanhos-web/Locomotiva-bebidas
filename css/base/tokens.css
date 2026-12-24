@@ -1,23 +1,25 @@
-/* Design tokens: a única fonte de cor, tipo, espaço e movimento. Ver docs/DESIGN-SYSTEM.md */
+/* Design tokens. Ver docs/DESIGN-SYSTEM.md */
 :root {
-  --dark: #0e0906;          /* bar com a luz baixa */
-  --smoke: #b9a88a;         /* texto secundário */
-  --cream: #ecdfc3;         /* tinta de placa */
-  --lamp: #e9a23b;          /* luz da luminária */
-  --wine: #7d2016;          /* cabo do taco */
-  --paper: #e9dcbf;
-  --ink: #2b1d14;
-  --pen: #173a8a;           /* caneta da comanda */
-  --enamel: #123a7c;        /* placa de rua */
-  --night: #0b0716;         /* salão com a luz roxa */
+  --night: #08060f;         /* salão apagado */
+  --wall: #120d1f;          /* parede com um resto de luz */
+  --text: #f4efe6;
+  --soft: #b6adc6;
 
-  --sign: 'Rakkas', 'Rockwell Condensed', 'Rockwell', serif;
-  --type: 'Special Elite', 'Courier New', monospace;
-  --hand: 'Covered By Your Grace', 'Segoe Print', cursive;
-  --sans: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  /* A luz da casa: muda com a bebida escolhida (atributo data-tema). */
+  --light: #f7a928;
+  --deep: #5a2f06;
 
-  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
-  --section: clamp(5rem, 9vw, 8.5rem);
-  --ease: cubic-bezier(.2, .8, .2, 1);
+  --display: 'League Gothic', 'Arial Narrow', Impact, sans-serif;
+  --neon: 'Yellowtail', 'Brush Script MT', cursive;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 4.6vw, 5.5rem);
+  --section: clamp(4.5rem, 8vw, 8rem);
 }
+[data-tema='cervejas'] { --light: #f7a928; --deep: #5a2f06; }
+[data-tema='whiskies'] { --light: #ff7f3a; --deep: #5b1c08; }
+[data-tema='vodkas']   { --light: #62a8ff; --deep: #0b2f73; }
+[data-tema='gins']     { --light: #3fd694; --deep: #06462f; }
+[data-tema='licores']  { --light: #ff75a6; --deep: #62103a; }
+[data-tema='salao']    { --light: #a987ff; --deep: #2e1472; }
 /* Ponto de quebra: 50rem. */

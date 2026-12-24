@@ -8,7 +8,7 @@ Cole no Claude Code, dentro deste repositório. Ele aciona o agente `.claude/age
 Use o agente locomotiva no modo Propor.
 
 Objetivo: fazer mais gente ir à Locomotiva hoje à noite. A proposta do site é
-"Saiu do serviço? Aqui é o lugar certo."
+"Eldorado tem onde beber."
 
 Quem visita: maior de 18 anos, de Eldorado do Sul, no celular, saindo do
 serviço e decidindo com a turma aonde ir.
@@ -16,7 +16,7 @@ serviço e decidindo com a turma aonde ir.
 Pontos de partida. Confira se ainda valem:
 - O horário não aparece no site.
 - Não há foto do salão, da fachada nem da turma.
-- Não há medição de cliques em "Como chegar" e "Mandar no grupo".
+- Não há medição de cliques em "Como chegar" e "Chamar a turma".
 
 Entregue até cinco melhorias em ordem de efeito. Separe o que dá para fazer já
 do que depende de dado da loja. Não altere arquivos.

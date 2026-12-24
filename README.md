@@ -2,7 +2,7 @@
 
 Site da Locomotiva Bebidas, bar com sinuca e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS).
 
-A proposta é uma só: **"Saiu do serviço? Aqui é o lugar certo."** Quem abre o site precisa sentir vontade de ir hoje à noite, chamar a turma e achar o caminho.
+A proposta é uma só: **"Eldorado tem onde beber."** Quem abre o site vê o que a casa serve e acha o caminho.
 
 **Tecnologia:** HTML, CSS e JavaScript em módulos nativos. Sem framework, sem dependências e sem etapa de build. O arquivo que você edita é o que o visitante recebe.
 
@@ -18,9 +18,13 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ## Tarefas comuns
 
-### Mudar as opções da comanda
+### Incluir ou tirar uma bebida
 
-Cada opção é um `<label>` em `index.html`. `data-label` é o que aparece no papel; `value` é o que entra no convite: `value="sinuca"` vira "Hoje é dia de sinuca".
+Cada bebida é um `<li class="drink">` no `index.html`, dentro da categoria. Copie uma linha, troque foto, nome e detalhe. As fotos ficam em `assets/images/bebidas/` (WebP com transparência, 480 × 720).
+
+### Colocar preço
+
+Escreva no detalhe da bebida: `<span>Garrafa, 1 L · R$ 0,00</span>`.
 
 ### Trocar as fotos
 
@@ -43,14 +47,14 @@ privacidade.html      o que o site guarda
 data/                 loja e campanhas
 css/base/             tokens de design, fontes e regras gerais
 css/components/       botões e janela de idade
-css/sections/         abertura, seções da noite, localização e páginas avulsas
+css/sections/         abertura, cardápio, sinuca e narguilé, localização e páginas avulsas
 js/main.js            liga os módulos
-js/modules/           um comportamento por arquivo (sinuca: `pool-*`; comanda: `order*` e `invite`)
+js/modules/           um comportamento por arquivo
 js/services/          links de WhatsApp
 js/utils/             funções de apoio
 assets/images/        imagens usadas no site
 assets/originals/     as 35 fotos originais, intocadas
-tools/                servidor local, recorte das fotos
+tools/                servidor local, recorte das fotos e cena da abertura
 tests/                testes automáticos
 docs/                 arquitetura, design system, imagens, publicação, auditoria e testes
 archive/              versão anterior (destilaria fictícia), fora do Google
@@ -66,7 +70,7 @@ O agente `.claude/agents/locomotiva.md` conhece as regras do projeto. Os prompts
 npm test
 ```
 
-Confere a física da sinuca, caminhos, links e SEO em menos de um segundo.
+Confere caminhos, links e SEO em menos de um segundo.
 
 ```bash
 npm run test:browser
