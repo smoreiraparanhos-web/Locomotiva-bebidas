@@ -10,4 +10,6 @@
 /* Todo recorte tem a mesma altura de quadro (720 px), a base embaixo e nenhuma sobra
    dos lados. Com uma altura só (--h), as bebidas ficam em proporção entre si. */
 .lineup { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; column-gap: var(--gap, .3vw); }
+.lineup a { display: block; }
+.lineup a:hover img { filter: brightness(1.12); }
 .lineup img { width: auto; height: var(--h); max-width: none; }

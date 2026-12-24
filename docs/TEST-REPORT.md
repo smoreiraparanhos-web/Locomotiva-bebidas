@@ -19,8 +19,8 @@ Medição de laboratório, sem compressão do servidor.
 
 | Tela | Condição | LCP | Baixado sem rolar a página |
 |---|---|---|---|
-| Celular | 1,6 Mbps, 150 ms, processador 4× mais lento | 1,3 s | 443 KB |
-| Computador | sem limite | 0,1 s | 810 KB |
+| Celular | 1,6 Mbps, 150 ms, processador 4× mais lento | 1,5 s | 458 KB |
+| Computador | sem limite | 0,1 s | 825 KB |
 
 Meta do Google para o LCP: até 2,5 s.
 

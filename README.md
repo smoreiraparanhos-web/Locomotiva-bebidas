@@ -20,7 +20,7 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ### Incluir ou tirar uma bebida
 
-No `index.html`, cada tipo tem uma fila de fotos (`.lineup`) e uma lista de nomes (`.list`). Copie uma linha em cada uma e troque foto, nome e detalhe. A foto é um WebP transparente de 720 px de altura em `assets/images/bebidas/`.
+No `index.html`, cada tipo tem uma fila de fotos (`.lineup`) e uma lista de nomes (`.list`). Copie uma linha em cada uma e troque foto, nome, detalhe e a mensagem em `data-whatsapp`. A foto é um WebP transparente de 720 px de altura em `assets/images/bebidas/`.
 
 ### Colocar preço
 

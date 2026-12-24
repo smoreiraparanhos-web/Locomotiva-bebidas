@@ -1,9 +1,13 @@
 /* Cardápio: a lista da casa, no papel do rótulo. */
 .menu { padding: var(--section) 0 0; background: var(--paper); color: var(--wine); }
 .menu h2 { text-align: center; }
+.menu__hint { max-width: 30em; margin: 1rem auto 0; text-align: center; color: var(--ink); }
 .beers { --h: min(23.5rem, 25vw); --gap: min(.5rem, .5vw); margin-top: 2.4rem; border-bottom: 3px solid var(--wine); }
 .list { margin-top: 1.4rem; }
-.list li { display: flex; align-items: baseline; gap: .8rem; padding-top: .55rem; border-bottom: 3px dotted color-mix(in srgb, var(--wine) 55%, transparent); }
+.list li { border-bottom: 3px dotted color-mix(in srgb, var(--wine) 55%, transparent); }
+.list a { display: flex; align-items: baseline; gap: .8rem; min-height: 2.75rem; padding-top: .55rem; text-decoration: none; }
+.list a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.list .icon { align-self: center; width: 1.25rem; height: 1.25rem; }
 .list b { white-space: nowrap; font: 700 1.75rem/1.35 var(--caps); letter-spacing: .02em; text-transform: uppercase; }
 .list span { margin-left: auto; text-align: right; color: var(--ink); }
 .list--beers { columns: 2; column-gap: 5rem; padding-bottom: 4.5rem; }
@@ -14,9 +18,11 @@
 .spirits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.6rem 3.5rem; margin-top: 2.6rem; }
 .spirits .lineup { --h: min(20rem, 21.5vw); margin-top: calc(var(--h) * -.13); border-bottom: 3px solid var(--gold); }
 .spirits .list { columns: 2; column-gap: 2rem; margin-top: .3rem; }
-.spirits .list li { display: block; break-inside: avoid; border-color: color-mix(in srgb, var(--gold) 50%, transparent); padding-block: .45rem .35rem; }
+.spirits .list li { break-inside: avoid; border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+.spirits .list a { display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; padding-block: .45rem .35rem; }
+.spirits .list .icon { grid-area: 1 / 2 / span 2; color: var(--gold); }
 .spirits .list b { display: block; font-size: 1.45rem; line-height: 1.2; }
-.spirits .list span { color: inherit; font-size: 1.125rem; }
+.spirits .list span { margin: 0; text-align: left; color: inherit; font-size: 1.125rem; }
 .menu__note { margin-top: 2.6rem; text-align: center; }
 
 @media (max-width: 50rem) {

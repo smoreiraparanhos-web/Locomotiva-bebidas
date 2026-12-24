@@ -64,14 +64,17 @@ async function checkScreen(screen) {
   assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth).map((image) => image.src)), []);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'rolagem lateral');
   if (screen.touch) {
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('button, .button, .top a, .footer a')]
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('button, .button, .top a, .footer a, .list a, .place__facts a')]
       .filter((element) => element.checkVisibility({ visibilityProperty: true }) && element.getBoundingClientRect().height < 43)
       .map((element) => element.textContent)), []);
   }
 
   // Link com número vai para a loja; link sem número é convite. Todos levam texto.
   const links = await page.locator('a[href*="whatsapp.com"]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
-  assert.ok(links.length >= 4);
+  const drinks = await page.locator('#cardapio .list a').evaluateAll((anchors) => anchors.map((anchor) => [anchor.querySelector('b').textContent, anchor.href]));
+  assert.equal(drinks.length, 25);
+  drinks.forEach(([name, href]) => assert.ok(messageOf(href).includes(name), `mensagem sem o nome: ${name}`));
+  assert.equal(await page.locator('.lineup a[href*="phone="]').count(), 32);
   links.forEach((href) => {
     const phone = new URL(href).searchParams.get('phone');
     assert.ok(messageOf(href));

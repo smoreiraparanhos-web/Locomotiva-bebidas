@@ -3,8 +3,12 @@
 .place__street { font: 700 clamp(1.5rem, 3.4vw, 3rem)/1 var(--caps); letter-spacing: .08em; text-transform: uppercase; }
 .place h2 { font: 400 1em/1 var(--name); }
 .place__number { display: block; margin-block: .1em .06em; font: 400 clamp(11rem, 27vw, 25rem)/.82 var(--name); color: var(--gold); }
-.place__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
-.place__ask { margin-top: 1.4rem; }
+.place__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; text-align: left; }
+.place__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-block: 1.1rem; }
+.place__facts > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; min-height: 3.6rem; padding-block: .3rem; border-bottom: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.place__facts dt { font: 700 1.05rem/1.2 var(--caps); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.place__facts a, .place__facts button { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.place__facts dd:has(button) { display: grid; justify-items: start; }
 /* O mapa do Google só carrega quando a pessoa pede. */
 .map { position: relative; height: 9rem; margin-top: 2.6rem; border: 3px solid var(--gold); }
 .map:has(iframe) { height: 28rem; }
@@ -13,7 +17,7 @@
 .map__load:hover { background: var(--red); }
 .map__load:focus-visible { outline-offset: -8px; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (max-width: 50rem) { .place__actions .button { width: 100%; } }
+@media (max-width: 50rem) { .place .wrap { width: calc(100% - 4.2rem); } .place__facts > div { gap: .6rem; } .place__grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; } .place__facts > div { grid-template-columns: 5.4rem 1fr; } }
 
 .footer { padding-block: 2.6rem; background: var(--paper); color: var(--wine); text-align: center; }
 .footer strong { display: block; font: 400 3.4rem/1 var(--name); }
