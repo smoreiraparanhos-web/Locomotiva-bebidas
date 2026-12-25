@@ -1,5 +1,11 @@
 # Mudanças
 
+## 8.3.3
+
+- Preços iguais aos dos destaques do Instagram da loja: litrão Original R$ 13,00, litrão Budweiser R$ 12,00 e Cîroc Snap Frost R$ 150,00 (R$ 170,00 era o valor do kit).
+- Preço da Skyy cereja e kits das duas Cîroc e da Skyy.
+- O aviso do cardápio diz de onde vêm os preços, no lugar de "dezembro de 2026": os destaques são mais antigos.
+
 ## 8.3.2
 
 - Cena da garrafa mais suave no computador: os degraus da roda do mouse viram um movimento só.
