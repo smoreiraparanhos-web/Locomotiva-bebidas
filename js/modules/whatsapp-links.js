@@ -1,8 +1,9 @@
 import { qsa } from '../utils/dom.js';
-import { whatsappLink } from '../services/whatsapp.js';
+import { shareLink, whatsappLink } from '../services/whatsapp.js';
 
-/* Completa os links [data-whatsapp] com a mensagem pronta.
-   Sem JavaScript, o href do HTML já abre a conversa, só que sem o texto. */
+/* Completa os links com a mensagem pronta: [data-whatsapp] fala com a loja, [data-share] com os amigos.
+   Sem JavaScript, o href do HTML já abre a conversa ou o convite. */
 export function initWhatsappLinks() {
   qsa('[data-whatsapp]').forEach((link) => { link.href = whatsappLink(link.dataset.whatsapp); });
+  qsa('[data-share]').forEach((link) => { link.href = shareLink(link.dataset.share); });
 }

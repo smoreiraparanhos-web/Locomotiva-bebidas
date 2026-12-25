@@ -2,54 +2,49 @@
 
 ## Ideia central
 
-Uma locomotiva puxa vagões; cada vagão leva uma categoria. Tudo na interface vem desse mundo: o número 417 é o da loja, o card tem a borda rebitada do vagão, a cidade é uma placa de estação, a lista é um bilhete com picote.
+**Cardápio de bar em forma de aplicativo.** Preto de verdade, copos grandes com luz de estúdio e letra condensada em branco e dourado. A organização é a de um aplicativo de bebidas: endereço e busca no topo, atalhos por categoria, prateleiras e uma lista que vira mensagem. O público tem 18 anos ou mais.
 
-O teste para qualquer elemento novo: ele existe em uma ferrovia? Se não, provavelmente é enfeite.
+A referência de uso é o aplicativo de entrega que o cliente já conhece. A marca, as cores e os desenhos dele não são copiados.
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--coal` | `#10100f` | Abertura, galeria, rodapé, texto |
-| `--graphite` | `#20201e` | Contato |
-| `--copper` / `--copper-deep` | `#a65e37` / `#83431f` | Destaque; a versão escura é a legível sobre creme |
-| `--amber` | `#d49a48` | Farol: foco, contadores, ação no celular |
-| `--aged-cream` | `#e8ddc9` | Papel: placa, bilhete |
-| `--warm-white` | `#f5f0e8` | Fundo de leitura e do catálogo |
-| `--verdigris` | `#24493f` | Cobre oxidado: a seção da cidade |
+| `--black` | `#080706` | Fundo da página |
+| `--surface` | `#171411` | Cartões, campos, painéis |
+| `--line` | `#37302a` | Divisórias |
+| `--white` | `#f6f2ea` | Títulos e texto |
+| `--muted` | `#b8aea1` | Texto de apoio |
+| `--gold` | `#e8b33c` | Categorias, segunda parte dos títulos, ação principal, contador |
 
-Cada categoria tem um `data-tone` com a pintura do vagão, repetida no palco do produto. Claro e escuro se alternam: a luz do farol "vira" a primeira seção clara.
+A cor vem das bebidas. A interface só tem o dourado.
 
 ## Tipografia
 
-- **Bodoni Moda** (títulos): as letras gordas dos cartazes ferroviários do século XIX. O arquivo já vem no corte óptico 12 (`bodoni-moda-cut12.woff2`, pesos 700 a 800), porque no automático os traços finos somem na tela.
-- **Barlow** (texto): desenhada a partir de placas de estrada, ônibus e trens.
-- **Barlow Condensed** (`--plate`): só para inscrição pintada em vagão e painel de partidas.
+- **Sofia Sans Extra Condensed**, peso 750 a 900, caixa alta: títulos e nomes de bebidas.
+- **Sofia Sans**: todo o resto.
 
-Tamanhos fluidos com `clamp()`, de `--type-small` a `--type-display`.
+## Peças
 
-## Espaço e quebras
+- `.drink`: tocar na bebida pergunta no WhatsApp; o + coloca na lista. `--zoom` aumenta latas e garrafas baixas, para não sumirem no cartão.
+- `.shelf`: o copo de um lado, as bebidas do outro; os lados se alternam no computador, e o copo acompanha a rolagem.
+- `.list`: painel na lateral no computador, folha que sobe da base no celular.
+- `.tabs`: barra de baixo do celular.
+- Copos: imagem com fundo preto e `mix-blend-mode: lighten`, então só o copo aparece sobre a página.
 
-`--gutter` (margem lateral), `--section` (respiro entre seções), `--content` (largura máxima). Quebras em 40, 45 e 60rem.
+As fotos das bebidas são recortes de catálogo com fundo transparente, sem filtro de cor. A origem de cada uma está em `docs/FONTES-FOTOS.md`.
+
+## Textos
+
+- O título diz o assunto da seção; quem lê só os títulos entende o site.
+- O botão diz a ação, com verbo: "Ver o cardápio", "Enviar no grupo".
+- Trate a pessoa por "você": toque, escreva, escolha. Não misturar com "toca", "põe", "manda".
+- A mensagem do WhatsApp é a fala do cliente, em frase completa.
 
 ## Movimento
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--fast` | 180 ms | Cor e resposta ao toque |
-| `--medium` | 420 ms | Botões, menu |
-| `--slow` | 1100 ms | Entrada de títulos |
-
-Movimento grande só ligado à rolagem ou ao dedo. O vapor é o único que se move sozinho. `prefers-reduced-motion` desliga tudo e a página continua completa.
-
-## Componentes
-
-- **Botão** `.button` + `--light`, `--dark` ou `--outline`. Preenche da esquerda para a direita, no sentido da viagem.
-- **Card** `.product`: palco 4:5, produto apoiado atrás da borda do vagão, nome, detalhe, preço, consulta e `+`. `--featured` ocupa 2 × 2.
-- **Anoitecer** `.nightfall`: o farol troca o dia pela noite. Uma vez por página, no máximo.
-- **Painel** `.board`: palhetas de 34 colunas no computador e 18 no celular.
-- **Vagão** `.wagon`, **placa** `.sign`, **bilhete** `.ticket`.
+Não há animação.
 
 ## Acessibilidade
 
-Alvos de toque de 44 px, foco âmbar visível, contraste mínimo AA, janelas com `<dialog>` nativo (prendem o foco e fecham com Esc), link para pular ao conteúdo.
+Alvos de 44 px, foco visível, contagem da busca anunciada para leitor de tela. O que depende de JavaScript usa `.js-only` e some sem ele.

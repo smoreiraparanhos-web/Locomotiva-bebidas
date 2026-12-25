@@ -41,12 +41,3 @@ SOURCES = {
 
 # Altura do produto no quadro de 720 px: mantém a proporção real entre lata, long neck e litro.
 HEIGHTS = {'latao': 440, 'longneck': 560, 'garrafa-baixa': 520, 'garrafa': 590, 'garrafa-alta': 620, 'litro': 675}
-
-# Ambiente: recortes das mesmas fotos, sem a interface do Instagram nem preços.
-GALLERY = {
-    'sinuca-polar': ('cervejas/polar-latão.png', (0, .272, 1, 1)),
-    'sinuca-skol': ('cervejas/skol-latao.png', (0, .312, 1, 1)),
-    'neon-ballantines': ('whiskies/ballantines-escuro.png', (.126, .484, 1, 1)),
-    'narguile-vermelho': ('narguiles/narguile-vermelho.png', (0, .101, 1, 1)),
-    'narguile-roxo': ('narguiles/narguile-roxo.png', (0, .122, 1, 1)),
-}

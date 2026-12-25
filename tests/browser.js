@@ -1,9 +1,9 @@
-/* Percurso real em navegador: npm run test:browser
-   Sobe o servidor local e confere, em cinco telas, erros, imagens, layout, lista e WhatsApp. */
+/* Percurso real em navegador: npm run test:browser (ou node tests/browser.js Tablet, para rodar só um)
+   Sobe o servidor local e confere, em cinco telas, erros, layout, cardápio, busca, lista, mapa e links. */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { STORE } from '../data/store.js';
-import { PRODUCTS } from '../data/products.js';
 import { BASE, serve } from '../tools/serve.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -17,10 +17,10 @@ const SCREENS = [
 
 const server = await serve(0);
 const url = `http://localhost:${server.address().port}${BASE}`;
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch();
 const messageOf = (href) => new URL(href).searchParams.get('text');
 
-async function openPage(screen, options = {}) {
+async function openPage(screen, { ...options } = {}) {
   const context = await browser.newContext({ viewport: screen, hasTouch: Boolean(screen.touch), isMobile: Boolean(screen.touch), ...options });
   const page = await context.newPage();
   const problems = [];
@@ -31,27 +31,52 @@ async function openPage(screen, options = {}) {
   return { context, page, problems };
 }
 
-/* Toque real nos botões da abertura: o Playwright falha se outra camada receber o clique. */
-async function checkHeroActions(page) {
-  const catalogLink = page.locator('.hero__actions a[href="#bebidas"]');
-  const whatsapp = page.locator('.hero__actions a[data-whatsapp]');
-  if (await whatsapp.isVisible()) await whatsapp.click({ trial: true, timeout: 5000 });
-  await catalogLink.click({ timeout: 5000 });
-  await page.waitForFunction(() => Math.abs(document.querySelector('#bebidas').getBoundingClientRect().top) < innerHeight / 2, null, { timeout: 5000 });
+async function checkCopy() {
+  const { context, page } = await openPage(SCREENS[1], { permissions: ['clipboard-read', 'clipboard-write'] });
+  await page.click('[data-age="yes"]');
+  await page.click('[data-copy]');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${STORE.address.street}, ${STORE.address.city} - RS`);
+  assert.match(await page.locator('[data-copy]').textContent(), /copiado/);
+  await context.close();
 }
 
-/* Com o texto já apagado pela rolagem, o botão invisível não pode receber o toque. */
-async function checkFadedHero(page) {
-  await page.evaluate(() => {
-    const hero = document.querySelector('.hero');
-    scrollTo({ top: (hero.offsetHeight - innerHeight) * 0.4, behavior: 'instant' });
+async function checkCrewInvite() {
+  // Onde o aparelho não manda imagem: só o botão de baixar, e o arquivo tem o tamanho certo.
+  const desktop = await openPage(SCREENS[3]);
+  await desktop.context.addInitScript(() => { navigator.canShare = undefined; });
+  await desktop.page.reload();
+  await desktop.page.click('[data-age="yes"]');
+  assert.ok(!(await desktop.page.locator('#turma [value="share"]').isVisible()));
+  await desktop.page.click('#turma [value="download"]');
+  assert.ok(await desktop.page.locator('#turma [name="name"]').evaluate((field) => !field.validity.valid), 'sem nome não baixa');
+  await desktop.page.fill('#turma [name="name"]', 'Turma do Zé');
+  const [file] = await Promise.all([desktop.page.waitForEvent('download'), desktop.page.click('#turma [value="download"]')]);
+  const png = readFileSync(await file.path());
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350]);
+  assert.deepEqual(desktop.problems, []);
+  await desktop.context.close();
+
+  // No celular, vai a imagem com o convite; desistir não baixa nada.
+  const phone = await openPage(SCREENS[1]);
+  await phone.context.addInitScript(() => {
+    navigator.canShare = () => true;
+    navigator.share = async (data) => { window.shared = { type: data.files[0].type, size: data.files[0].size, text: data.text }; throw new DOMException('', 'AbortError'); };
   });
-  await page.waitForFunction(() => {
-    const content = document.querySelector('.hero__content');
-    return getComputedStyle(content).opacity === '0' && getComputedStyle(content.querySelector('.button')).pointerEvents === 'none';
-  }, null, { timeout: 5000 });
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero__content .button')).pointerEvents === 'auto', null, { timeout: 5000 });
+  await phone.page.reload();
+  await phone.page.click('[data-age="yes"]');
+  await phone.page.click('[data-crew-link]');
+  await phone.page.waitForFunction(() => Math.abs(document.querySelector('#turma').getBoundingClientRect().top) < 200);
+  await phone.page.fill('#turma [name="name"]', 'Os Guris');
+  await phone.page.selectOption('#turma [name="day"]', 'Sábado');
+  await phone.page.fill('#turma [name="time"]', '21:30');
+  assert.match(await phone.page.locator('#turma canvas').getAttribute('aria-label'), /Os Guris\. Sábado, 21h30/);
+  await phone.page.click('#turma [value="share"]');
+  const shared = await (await phone.page.waitForFunction(() => window.shared)).jsonValue();
+  assert.equal(shared.type, 'image/png');
+  assert.ok(shared.size > 20000);
+  assert.match(shared.text, /^Encontro marcado: Os Guris na Locomotiva\. Sábado, 21h30\./);
+  assert.equal(await phone.page.locator('#turma [role="status"]').textContent(), '');
+  await phone.context.close();
 }
 
 async function checkScreen(screen) {
@@ -62,81 +87,111 @@ async function checkScreen(screen) {
   await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
 
-  await checkFadedHero(page);
-  await checkHeroActions(page);
+  // "Como chegar" à vista na chegada, sem a barra de baixo por cima.
+  await page.evaluate(() => document.fonts.ready);
+  const go = await page.locator('.hero__go').boundingBox();
+  assert.ok(go.y + go.height < screen.height, 'como chegar fora da primeira tela');
+  await page.mouse.move(go.x + go.width / 2, go.y + go.height / 2);
+  assert.ok(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).matches('.hero__go'), [go.x + go.width / 2, go.y + go.height / 2]));
 
-  assert.equal(await page.locator('.product').count(), PRODUCTS.length);
+  // As 33 bebidas inteiras: a foto cabe no cartão, em altura e largura, e o cartão cabe na tela.
+  await page.evaluate(() => document.querySelectorAll('.drink img').forEach((image) => { image.loading = 'eager'; }));
+  await page.waitForFunction(() => [...document.querySelectorAll('.drink img')].every((image) => image.complete));
+  const drinksBox = await page.locator('.drink').evaluateAll((items) => items.map((item) => {
+    const card = item.querySelector('.drink__photo').getBoundingClientRect();
+    const image = item.querySelector('img').getBoundingClientRect();
+    return { id: item.dataset.drink, left: card.left, right: card.right, spare: card.width - image.width };
+  }));
+  assert.equal(drinksBox.length, 33);
+  drinksBox.forEach(({ id, left, right, spare }) => assert.ok(left >= 0 && right <= screen.width && spare >= 0, `bebida cortada: ${id}`));
 
-  // Todas as imagens carregam de verdade.
+  // Imagens carregadas, sem rolagem lateral, alvos de toque.
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
   await page.waitForFunction(() => [...document.images].every((image) => image.complete));
-  const broken = await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth && image.getAttribute('src') !== 'data:,').map((image) => image.src));
-  assert.deepEqual(broken, []);
-
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.equal(overflow, 0, 'rolagem lateral');
-
-  // Alvos de toque.
-  const small = await page.evaluate(() => [...document.querySelectorAll('button, a.button, .product__ask, .board a, .header a, .dock a')]
-    .filter((element) => element.checkVisibility() && element.getBoundingClientRect().height < 40)
-    .map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().height)}px`));
-  if (screen.touch) assert.deepEqual(small, []);
-
-  // Todo WhatsApp vai para a loja, com texto.
-  const links = await page.locator('a[href*="whatsapp.com"]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
-  assert.ok(links.length > PRODUCTS.length);
-  links.forEach((href) => { assert.ok(href.startsWith(`https://api.whatsapp.com/send?phone=${STORE.whatsapp}&text=`), href); assert.ok(messageOf(href).startsWith('Olá!')); });
-
-  // Busca, filtro e vagão.
-  await page.fill('.catalog__search input', 'ciroc');
-  assert.equal(await page.locator('.product').count(), 2);
-  await page.fill('.catalog__search input', '<b>xyz</b>');
-  assert.equal(await page.locator('.catalog__results b').count(), 0, 'busca não injeta HTML');
-  await page.evaluate(() => { location.hash = '#gins'; });
-  await page.waitForFunction(() => document.querySelectorAll('.product').length === 6);
-
-  // Lista: dois itens, ajuste de quantidade, mensagem e memória.
-  await page.locator('[data-add="beefeater"]').click();
-  await page.locator('[data-add="rocks"]').click();
-  await page.evaluate(() => [...document.querySelectorAll('[data-open-list]')].find((button) => button.checkVisibility()).click());
-  await page.locator('#ticket [data-id="beefeater"][data-step="1"]').click();
-  await page.fill('#ticket textarea', 'com gelo');
-  const message = messageOf(await page.locator('.ticket__send').getAttribute('href'));
-  assert.match(message, /2x Beefeater London Dry, 750 ml\n1x Rock’s, Gin seco, 1 L\n\nObservação: com gelo/);
-  await page.locator('#ticket [data-close]').click();
-  await page.reload();
-  assert.equal(await page.locator('[data-list-count]').first().textContent(), '3');
-  assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
-
-  // Galeria.
-  await page.locator('[data-photo]').first().click();
-  await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator('#lightbox figcaption').textContent(), '2 de 4');
-  await page.keyboard.press('Escape');
-
-  // Menu do celular.
-  const toggle = page.locator('.header__toggle');
-  if (screen.width < 960) {
-    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    await toggle.click();
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
-    await page.locator('.header__nav a[href="#contato"]').click();
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth).map((image) => image.src)), []);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'rolagem lateral');
+  if (screen.touch) {
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('button, .button, .top a, .tabs a, .footer a, .place__facts a')]
+      .filter((element) => element.checkVisibility({ visibilityProperty: true }) && element.getBoundingClientRect().height < 43)
+      .map((element) => element.textContent)), []);
   }
 
+  // Link com número vai para a loja; link sem número é convite. Todos levam texto.
+  const links = await page.locator('a[href*="whatsapp.com"]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
+  const drinks = await page.locator('.drink a').evaluateAll((anchors) => anchors.map((anchor) => [anchor.querySelector('b').textContent, anchor.href]));
+  drinks.forEach(([name, href]) => assert.ok(messageOf(href).includes(name.split(' ')[0]), `mensagem sem o nome: ${name}`));
+  links.forEach((href) => {
+    const phone = new URL(href).searchParams.get('phone');
+    assert.ok(messageOf(href));
+    assert.ok(phone === null || phone === STORE.whatsapp, href);
+  });
+
+  // Os atalhos levam à parte certa, sem o topo por cima do título.
+  for (const [link, title] of [['.tiles a[href="#gin"]', '#gin-titulo'], [screen.width <= 896 ? '.tabs a[href="#onde"]' : '.strip a[href="#onde"]', '#onde-titulo']]) {
+    await page.click(link);
+    const covered = await page.evaluate((selector) => document.querySelector(selector).getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom, title);
+    assert.ok(covered >= 0, `${title} atrás do topo: ${Math.round(covered)}px`);
+  }
+
+  // Mapa: nada do Google antes do toque.
+  assert.equal(await page.locator('.map iframe').count(), 0);
+  await page.route('https://www.google.com/**', (route) => route.fulfill({ contentType: 'text/html', body: 'mapa' }));
+  await page.locator('.map__load').click();
+  await page.frameLocator('.map iframe').locator('text=mapa').waitFor({ timeout: 5000 });
+
+  await page.reload();
+  assert.ok(!(await page.locator('#age-gate').evaluate((dialog) => dialog.open)), 'idade não pergunta de novo');
   assert.deepEqual(problems, []);
   await context.close();
-  return screen.name;
 }
 
-async function checkReducedMotion() {
-  const { context, page, problems } = await openPage(SCREENS[3], { reducedMotion: 'reduce' });
-  assert.ok(await page.locator('.hero').evaluate((hero) => hero.classList.contains('is-static')));
+async function checkSearch() {
+  const { context, page, problems } = await openPage(SCREENS[1]);
   await page.click('[data-age="yes"]');
-  await checkHeroActions(page);
+  await page.fill('#busca', 'ciroc');
+  assert.equal(await page.locator('.drink:visible').count(), 2);
+  assert.equal(await page.locator('.menu__result').textContent(), '2 bebidas encontradas');
+  await page.fill('#busca', 'heineken <b>');
+  assert.equal(await page.locator('.drink:visible').count(), 0);
+  assert.match(messageOf(await page.locator('.menu__ask').getAttribute('href')), /Vocês têm heineken <b> hoje/);
+  // Um atalho de categoria desfaz a busca.
+  await page.click('.tabs a[href="#cardapio"]');
+  assert.equal(await page.locator('.drink:visible').count(), 33);
+  assert.equal(await page.inputValue('#busca'), '');
   assert.deepEqual(problems, []);
   await context.close();
-  return 'Movimento reduzido';
+}
+
+async function checkList() {
+  const { context, page, problems } = await openPage(SCREENS[1]);
+  await page.click('[data-age="yes"]');
+  await page.click('.tabs [data-open-list]');
+  assert.ok(await page.locator('[data-list-empty]').isVisible());
+  assert.ok(!(await page.locator('[data-list-send]').isVisible()));
+  await page.click('[data-close-list]');
+  for (const id of ['polar-latao', 'polar-latao', 'licor-43']) await page.click(`[data-drink="${id}"] > .drink__add`);
+  await page.click('[data-drink="smirnoff"] .drink__kit .drink__add');
+  assert.equal(await page.locator('.tabs [data-count]').textContent(), '4');
+  await page.reload(); // continua depois de recarregar
+  await page.click('.tabs [data-open-list]');
+  const message = async () => messageOf(await page.locator('[data-list-send]').getAttribute('href'));
+  assert.match(await message(), /2x Cerveja Polar, latão: R\$ 12,00\n1x Licor 43, original: R\$ 145,00\n1x Vodka Smirnoff.*no kit com Baly e gelo: R\$ 75,00\nTotal no site: R\$ 232,00/);
+  assert.match(await page.locator('[data-list-total]').textContent(), /232,00/);
+  await page.click('[data-id="licor-43"] [data-step="-1"]');
+  assert.ok(!(await message()).includes('Licor'));
+  await page.click('[data-list-clear]');
+  assert.ok(await page.locator('[data-list-empty]').isVisible());
+  assert.deepEqual(problems, []);
+  await context.close();
+}
+
+async function checkWithoutScript() {
+  const { context, page } = await openPage(SCREENS[1], { javaScriptEnabled: false });
+  assert.equal(await page.locator('.drink a:visible').count(), 33, 'cardápio sem JavaScript');
+  assert.ok(await page.locator('.hero__go').isVisible());
+  // Nada que dependa de JavaScript pode aparecer sem funcionar.
+  assert.equal(await page.locator('.js-only:visible, .drink__add:visible').count(), 0);
+  await context.close();
 }
 
 async function checkNotFound() {
@@ -146,13 +201,19 @@ async function checkNotFound() {
   await page.click('text=Voltar ao início');
   assert.equal(page.url(), url);
   await page.close();
-  return 'Página 404';
 }
 
-const checks = [...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]), ['Movimento reduzido', checkReducedMotion], ['Página 404', checkNotFound]];
+const queue = [
+  ...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]),
+  ['Copiar endereço', checkCopy],
+  ['Convite da turma', checkCrewInvite],
+  ['Busca', checkSearch],
+  ['Lista', checkList],
+  ['Sem JavaScript', checkWithoutScript],
+  ['Página 404', checkNotFound],
+].filter(([name]) => name.includes(process.argv[2] ?? ''));
 let failed = 0;
 // Dois por vez: mais do que isso disputa processador e gera falha falsa.
-const queue = [...checks];
 await Promise.all([1, 2].map(async () => {
   while (queue.length) {
     const [name, run] = queue.shift();

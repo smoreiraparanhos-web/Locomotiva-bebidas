@@ -4,7 +4,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { PRODUCTS } from '../data/products.js';
 import { STORE } from '../data/store.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -14,8 +13,9 @@ const walk = (folder) => readdirSync(join(ROOT, folder), { withFileTypes: true, 
 const html = read('index.html');
 
 test('todo arquivo citado no HTML existe', () => {
-  const paths = [...html.matchAll(/(?:src|srcset|href)="((?:assets|css|js)\/[^"#]+)"/g)].map((match) => match[1]);
-  assert.ok(paths.length > 40);
+  const paths = [...html.matchAll(/(?:src|srcset|href)="((?:assets|css|js)\/[^"#]+)"/g)]
+    .flatMap((match) => match[1].split(',').map((candidate) => candidate.trim().split(' ')[0]));
+  assert.ok(paths.length > 15);
   paths.forEach((path) => assert.ok(existsSync(join(ROOT, path)), path));
 });
 
@@ -26,29 +26,20 @@ test('todo url() do CSS e todo import do JS existe', () => {
     .forEach(([, path]) => assert.ok(existsSync(resolve(dirname(file), path)), `${file}: ${path}`)));
 });
 
-test('todo produto tem foto, e toda foto tem produto', () => {
-  const expected = PRODUCTS.map(({ id, category }) => join(ROOT, `assets/images/products/${category}/${id}.webp`)).sort();
-  assert.deepEqual(walk('assets/images/products').sort(), expected);
-});
-
 test('os 35 originais estão preservados', () => {
   assert.equal(walk('assets/originals').filter((file) => file.endsWith('.png')).length, 35);
 });
 
-test('todos os quadros da abertura existem', () => {
-  const source = read('js/modules/hero-sequence.js');
-  [...source.matchAll(/folder: '(\w+)', count: (\d+)/g)].forEach(([, folder, count]) => {
-    for (let i = 0; i < Number(count); i += 1) {
-      assert.ok(existsSync(join(ROOT, `assets/images/hero/${folder}/${String(i).padStart(2, '0')}.webp`)), `${folder} ${i}`);
-    }
+test('toda foto publicada é usada', () => {
+  const used = html + walk('css').map((file) => readFileSync(file, 'utf8')).join('');
+  ['photos', 'bebidas', 'copos'].flatMap((folder) => walk(`assets/images/${folder}`)).forEach((file) => {
+    const name = file.split('/').pop();
+    assert.ok(used.includes(name), `${name} não é usada`);
   });
 });
 
 test('todo link interno aponta para um id que existe', () => {
-  const generated = new Set(PRODUCTS.map(({ category }) => category)); // abertos pelo catálogo
-  [...html.matchAll(/href="#([^"]+)"/g)].forEach(([, id]) => {
-    assert.ok(html.includes(`id="${id}"`) || generated.has(id), `#${id}`);
-  });
+  [...html.matchAll(/href="#([^"]+)"/g)].forEach(([, id]) => assert.ok(html.includes(`id="${id}"`), `#${id}`));
 });
 
 test('telefone e endereço são iguais no HTML, no JSON-LD e em store.js', () => {
@@ -82,4 +73,16 @@ test('imagens do site continuam leves', () => {
 test('o hash da CSP corresponde ao script do head', () => {
   const [, inline] = html.match(/<script>(.*?)<\/script>/s);
   assert.ok(html.includes(`'sha256-${createHash('sha256').update(inline).digest('base64')}'`));
+});
+
+test('o preço escrito é o mesmo que a lista soma, e o kit custa mais que a garrafa', () => {
+  const cards = [...html.matchAll(/<li class="drink".*?<\/li>/gs)].map(([card]) => card);
+  assert.equal(cards.length, 33);
+  cards.forEach((card) => {
+    const prices = [...card.matchAll(/<data[^>]*value="([\d.]+)">[^R]*R\$ ([\d,]+)/g)];
+    prices.forEach(([, value, shown]) => assert.equal(Number(value).toFixed(2).replace('.', ','), shown, card));
+    if (prices.length === 2) assert.ok(Number(prices[1][1]) > Number(prices[0][1]), card);
+    // A mensagem da bebida cita o preço do cartão, ou pergunta quando não há.
+    assert.ok(card.includes(prices.length ? `No site está por R$ ${prices[0][2]}.` : 'Qual é o preço?'), card);
+  });
 });

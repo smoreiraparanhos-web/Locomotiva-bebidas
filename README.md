@@ -1,8 +1,8 @@
 # Locomotiva Bebidas
 
-Site da Locomotiva Bebidas, comércio de bebidas e conveniência na Av. Emancipação, 417, em Eldorado do Sul (RS).
+Site da Locomotiva Bebidas, bar com sinuca e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS).
 
-O objetivo é um só: a pessoa encontra o rótulo, junta o que quer em uma lista e consulta valor e disponibilidade pelo WhatsApp.
+A proposta: **um cardápio de bar em forma de aplicativo.** Quem abre vê o que a casa serve, pergunta pelo WhatsApp e acha o caminho.
 
 **Tecnologia:** HTML, CSS e JavaScript em módulos nativos. Sem framework, sem dependências e sem etapa de build. O arquivo que você edita é o que o visitante recebe.
 
@@ -18,23 +18,23 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ## Tarefas comuns
 
-### Mudar ou incluir um preço
+### Incluir ou tirar uma bebida
 
-Em `data/products.js`, ache o produto e troque `price: null` pelo valor, com ponto:
+No `index.html`, cada bebida é um `<li class="drink">`. Copie um inteiro e troque: `data-drink` (código único), `data-item` (como aparece na lista e na mensagem), `data-whatsapp` (pergunta ao tocar na bebida), a foto, o nome, o detalhe e o `aria-label` do botão. A busca e a lista encontram a bebida nova sozinhas. Para a foto, rode `python tools/assets/product_photos.py <pasta>` com o WebP transparente de 480 × 720: ele apara, salva em `assets/images/bebidas/` e acerta o tamanho no HTML.
 
-```js
-product({ id: 'polar-latao', name: 'Polar', detail: 'Latão', price: 7.5, ... })
+### Mudar um preço
+
+No `<li>` da bebida, o preço aparece em três lugares: no `value` (o número que a lista soma, com ponto), no texto (o que a pessoa lê, com vírgula) e na mensagem do WhatsApp:
+
+```html
+<data class="drink__price" value="9.5">R$ 9,50</data>
 ```
 
-Produto sem `price` aparece como "Valor sob consulta". Para uma promoção, some `promo: 'Leve 3, pague 2'`.
+O kit fica em `drink__kit`, do mesmo jeito. `npm test` acusa se os três não baterem. Ao mudar preços, atualize também o mês em "Preços de dezembro de 2026".
 
-Os preços escritos nas artes do Instagram **não** foram usados: os stories têm de 1 a 2 anos.
+### Trocar as fotos
 
-### Incluir um produto
-
-1. Salve a foto em `assets/images/products/<categoria>/<id>.webp`: 480 × 720 px, fundo transparente, base do produto encostada embaixo.
-2. Copie uma linha de `data/products.js` e troque os dados. `volume` só quando estiver no rótulo.
-3. Rode `npm test`. Ele acusa foto faltando, id repetido ou categoria errada.
+Coloque o arquivo em `assets/images/photos/` e troque o nome no `index.html`. `npm test` acusa foto faltando ou sem uso.
 
 ### Divulgar uma campanha ou evento
 
@@ -49,19 +49,20 @@ Em `data/store.js` e no `index.html`. Se um dos dois ficar para trás, `npm test
 ```
 index.html            conteúdo e SEO
 404.html              página de erro do GitHub Pages
-data/                 o que muda no dia a dia: loja, produtos, categorias, campanhas
+privacidade.html      o que o site guarda
+data/                 loja e campanhas
 css/base/             tokens de design, fontes e regras gerais
-css/components/       botão, cabeçalho, card de produto, janelas
-css/sections/         uma folha por seção da página
+css/components/       botões, cartão de bebida, lista, barra do celular e janela de idade
+css/sections/         topo, abertura, cardápio, sinuca e narguilé, convite, localização e páginas avulsas
 js/main.js            liga os módulos
 js/modules/           um comportamento por arquivo
-js/services/          mensagens e links de WhatsApp
+js/services/          links de WhatsApp
 js/utils/             funções de apoio
 assets/images/        imagens usadas no site
 assets/originals/     as 35 fotos originais, intocadas
-tools/                servidor local, recorte das fotos e cena 3D
+tools/                servidor local, recorte das fotos e copos em 3D
 tests/                testes automáticos
-docs/                 arquitetura, design system, biblioteca de imagens, publicação, auditoria e testes
+docs/                 arquitetura, design system, imagens, publicação, auditoria e testes
 archive/              versão anterior (destilaria fictícia), fora do Google
 ```
 
@@ -75,7 +76,7 @@ O agente `.claude/agents/locomotiva.md` conhece as regras do projeto. Os prompts
 npm test
 ```
 
-Confere dados, caminhos, SEO e regras da lista em menos de um segundo.
+Confere caminhos, links e SEO em menos de um segundo.
 
 ```bash
 npm run test:browser

@@ -1,38 +1,16 @@
-import { PRODUCTS } from '../data/products.js';
 import { initAgeGate } from './modules/age-gate.js';
 import { initCampaigns } from './modules/campaigns.js';
-import { initCatalog } from './modules/catalog.js';
-import { initDepartures } from './modules/departures.js';
-import { initGallery } from './modules/gallery.js';
-import { initHeader } from './modules/header.js';
-import { initHeroSequence } from './modules/hero-sequence.js';
-import { createListStore } from './modules/list-store.js';
-import { initNightfall } from './modules/nightfall.js';
-import { initOrderList } from './modules/order-list.js';
-import { initParallax } from './modules/parallax.js';
-import { initReveal } from './modules/reveal.js';
-import { initTrain } from './modules/train.js';
+import { initCopyAddress } from './modules/copy-address.js';
+import { initCrewInvite } from './modules/crew-invite.js';
+import { initDrinkList } from './modules/drink-list.js';
+import { initMap } from './modules/map.js';
+import { initSearch } from './modules/search.js';
 import { initWhatsappLinks } from './modules/whatsapp-links.js';
 
-const list = initOrderList(createListStore(PRODUCTS));
-
-/* Um módulo com defeito não pode levar os outros junto: a venda pelo WhatsApp vem primeiro. */
-[
-  initWhatsappLinks,
-  initAgeGate,
-  initHeader,
-  () => initCatalog({ onRender: list.paint }),
-  initCampaigns,
-  initTrain,
-  initGallery,
-  initHeroSequence,
-  initNightfall,
-  initDepartures,
-  initParallax,
-  initReveal,
-].forEach((init) => {
+/* Um módulo com defeito não pode levar os outros junto. */
+[initWhatsappLinks, initAgeGate, initSearch, initDrinkList, initCampaigns, initCopyAddress, initCrewInvite, initMap].forEach((init) => {
   try { init(); } catch (error) { console.error(error); }
 });
 
-/* Avisa o script do <head>: sem este sinal, ele revela o que espera animação. */
+/* Avisa o script do <head>: sem este sinal, a página volta ao modo sem JavaScript. */
 document.documentElement.dataset.ready = 'true';

@@ -1,5 +1,50 @@
 # Mudanças
 
+## 8.1.0
+
+- Fotos de produto nítidas nas bebidas (origem de cada uma em `docs/FONTES-FOTOS.md`).
+- Preço em 29 bebidas e kit com energético Baly e gelo em 12; as quatro sem preço continuam com a pergunta.
+- A lista soma o valor e a mensagem do WhatsApp leva o preço de cada item.
+- Brahma Duplo Malte de 1 L no cardápio.
+
+## 8.0.0 (dezembro de 2026)
+
+Cardápio de bar em forma de aplicativo, a partir da referência enviada pelo dono.
+
+- Visual preto, com copos em 3D e letra condensada em branco e dourado.
+- Topo com endereço e busca, atalhos por categoria e barra de baixo no celular.
+- Botão + em cada bebida; a lista vira uma mensagem só no WhatsApp.
+- O rótulo da turma vira o convite da turma, no visual novo.
+
+## 7.0.0 (dezembro de 2026)
+
+O site vira o rótulo da Locomotiva, visual escolhido pelo dono entre três caminhos.
+
+- Emblema em SVG na abertura, entre duas garrafas.
+- Cardápio com as 32 fotos em fila e a lista de nomes.
+- Sinuca e narguilé em seção própria.
+- Endereço com o 417 em destaque, rota a pé, de ônibus, de carro e pelo Waze, e convite com a localização.
+- Rótulo da turma: nome, dia e hora viram uma imagem para mandar no grupo.
+- Cada bebida abre o WhatsApp da loja com a pergunta pronta.
+
+## 6.0.0 (dezembro de 2026)
+
+Eldorado tem onde beber: cardápio e localização no centro do site.
+
+- Abertura com garrafas reais em luz de cinema, em imagem parada.
+- Cardápio com 32 bebidas; cada categoria troca a cor da página e tem link próprio.
+- Rota no Google Maps e no Waze, e botão para copiar o endereço.
+- Saem a sinuca 3D, a comanda e todas as animações.
+
+## 5.0.0 (dezembro de 2026)
+
+Bar raiz: o site ganha a matéria do lugar, para público adulto.
+
+- Mesa de sinuca em 3D na abertura, com versão simples para aparelho sem placa de vídeo.
+- Comanda da noite, que vira imagem para mandar no grupo.
+- Fotos reais das cervejas em faixa contínua, placa de rua com o número 417.
+- Saem o visual colorido, o letreiro de neon e o balcão recortado.
+
 ## 2.0.0 (dezembro de 2026)
 
 O site passa a representar a loja real de Eldorado do Sul.

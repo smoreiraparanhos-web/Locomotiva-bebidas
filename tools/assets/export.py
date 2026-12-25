@@ -7,11 +7,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from catalog_sources import GALLERY, HEIGHTS, SOURCES
-from cutout import open_area
+from catalog_sources import HEIGHTS, SOURCES
 
 IMAGES = Path(__file__).parents[2] / 'assets/images'
-CANVAS = (480, 720)
+# Altura única para todos: a página iguala as alturas e a proporção entre as bebidas se mantém.
+FRAME = 720
 
 # Vidro transparente em fundo escuro confunde o modelo: nestes, o contorno foi traçado à mão.
 # 'replace' usa só o traçado; 'add' soma o traçado à máscara do modelo.
@@ -45,26 +45,17 @@ def refine(product_id, image):
 
 
 def export_products(cutouts):
-    for product_id, (source, _, shape) in SOURCES.items():
+    for product_id, (_, _, shape) in SOURCES.items():
         image = refine(product_id, Image.open(cutouts / f'{product_id}.png').convert('RGBA'))
         height = HEIGHTS[shape]
         width = round(image.width * height / image.height)
         image = image.resize((width, height), Image.Resampling.LANCZOS)
-        canvas = Image.new('RGBA', CANVAS)
-        canvas.paste(image, ((CANVAS[0] - width) // 2, CANVAS[1] - height))
-        target = IMAGES / 'products' / source.split('/')[0] / f'{product_id}.webp'
+        canvas = Image.new('RGBA', (width + 2, FRAME))
+        canvas.paste(image, (1, FRAME - height))
+        target = IMAGES / 'bebidas' / f'{product_id}.webp'
         target.parent.mkdir(parents=True, exist_ok=True)
         canvas.save(target, quality=84, method=6, alpha_quality=90)
 
 
-def export_gallery():
-    (IMAGES / 'gallery').mkdir(parents=True, exist_ok=True)
-    for name, (source, area) in GALLERY.items():
-        image = open_area(source, area)
-        image.save(IMAGES / 'gallery' / f'{name}.webp', quality=84, method=6)
-        print(name, image.size)
-
-
 if __name__ == '__main__':
     export_products(Path(sys.argv[1]))
-    export_gallery()

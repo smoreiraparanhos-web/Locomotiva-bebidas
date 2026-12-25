@@ -3,49 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gtDVyD3ORdoL0ORnTMm5mMgwCtDJ+hOnVI1k8ENTXtk='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Locomotiva Bebidas | Loja de bebidas em Eldorado do Sul</title>
-<meta name="description" content="Cerveja, whisky, vodka, gin, licor e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS). Veja os rótulos e consulte valor e disponibilidade pelo WhatsApp.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gtDVyD3ORdoL0ORnTMm5mMgwCtDJ+hOnVI1k8ENTXtk='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
+<title>Locomotiva Bebidas | Bar em Eldorado do Sul</title>
+<meta name="description" content="Bar em Eldorado do Sul (RS): cervejas, whisky, vodka, gin, licor, sinuca e narguilé na Av. Emancipação, 417. Veja o cardápio e como chegar.">
 <link rel="canonical" href="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/">
-<meta name="theme-color" content="#10100f">
+<meta name="theme-color" content="#080706">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Locomotiva Bebidas">
 <meta property="og:title" content="Locomotiva Bebidas, lugar de gente feliz">
-<meta property="og:description" content="Loja de bebidas na Av. Emancipação, 417, em Eldorado do Sul. Consulte pelo WhatsApp.">
+<meta property="og:description" content="Cerveja, destilado, sinuca e narguilé na Av. Emancipação, 417.">
 <meta property="og:url" content="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/">
 <meta property="og:image" content="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/assets/images/branding/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Locomotiva a vapor preta com farol aceso e o texto Lugar de gente feliz">
+<meta property="og:image:alt" content="Copos de cerveja, whisky e gin sobre balcão preto, com o nome da Locomotiva, bar em Eldorado do Sul.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-cut12.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/base/tokens.css">
 <link rel="stylesheet" href="css/base/base.css">
 <link rel="stylesheet" href="css/components/button.css">
-<link rel="stylesheet" href="css/components/header.css">
-<link rel="stylesheet" href="css/components/product.css">
-<link rel="stylesheet" href="css/components/dialogs.css">
+<link rel="stylesheet" href="css/components/drink.css">
+<link rel="stylesheet" href="css/components/list.css">
+<link rel="stylesheet" href="css/components/tabs.css">
+<link rel="stylesheet" href="css/components/age-gate.css">
+<link rel="stylesheet" href="css/sections/header.css">
 <link rel="stylesheet" href="css/sections/hero.css">
-<link rel="stylesheet" href="css/sections/about.css">
-<link rel="stylesheet" href="css/sections/train.css">
-<link rel="stylesheet" href="css/sections/catalog.css">
-<link rel="stylesheet" href="css/sections/gallery.css">
+<link rel="stylesheet" href="css/sections/menu.css">
+<link rel="stylesheet" href="css/sections/house.css">
+<link rel="stylesheet" href="css/sections/crew.css">
 <link rel="stylesheet" href="css/sections/place.css">
-<link rel="stylesheet" href="css/sections/contact.css">
 <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!document.documentElement.dataset.ready)document.documentElement.classList.remove('js')},4000);</script>
 <script type="module" src="js/main.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LiquorStore",
+  "@type": ["BarOrPub", "LiquorStore"],
   "@id": "https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/#loja",
   "name": "Locomotiva Bebidas",
   "slogan": "Lugar de gente feliz",
-  "description": "Comércio de bebidas e conveniência em Eldorado do Sul: cervejas, whiskies, vodkas, gins, licores e narguilé.",
+  "description": "Bar e loja de bebidas em Eldorado do Sul, com sinuca e narguilé.",
   "url": "https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/",
   "image": "https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/assets/images/branding/share.jpg",
   "telephone": "+5551980443213",
@@ -56,6 +55,7 @@
     "addressRegion": "RS",
     "addressCountry": "BR"
   },
+  "hasMenu": "https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/#cardapio",
   "hasMap": "https://www.google.com/maps/search/?api=1&query=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS",
   "sameAs": ["https://www.instagram.com/locomotivabebidas/"]
 }
@@ -65,265 +65,323 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
-  <symbol id="icon-front" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="25" r="15"/><path d="M12 41h24M19 10V5h10v5"/></g><circle cx="24" cy="25" r="6.4" fill="var(--amber)"/><g fill="currentColor"><circle cx="24" cy="13.8" r="1.3"/><circle cx="24" cy="36.2" r="1.3"/><circle cx="12.8" cy="25" r="1.3"/><circle cx="35.2" cy="25" r="1.3"/></g></symbol>
   <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
-  <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
-  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
-  <symbol id="icon-search" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3.2a1.9 1.9 0 0 0 0 3.6V17H3v-3.2a1.9 1.9 0 0 0 0-3.6ZM14.5 7.5v9" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></g></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="icon-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g></symbol>
+  <symbol id="icon-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.200L5 8Z"/><path d="M8.5 10.500V7a3.5 3.5 0 0 1 7 0v3.5"/></g></symbol>
+  <symbol id="icon-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 16h-9L6 4Z"/><path d="M6.7 10.500h10.6"/></g></symbol>
+  <symbol id="icon-crew" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.500c.4-3.7 2.7-5.8 6-5.800s5.6 2.1 6 5.8"/><path d="M15.5 5.600a3.2 3.2 0 0 1 0 5.800M17.5 14.200c2 .8 3.2 2.6 3.5 5.3"/></g></symbol>
 </svg>
 
-<header class="header" data-theme="dark">
-  <div class="header__bar">
-    <a class="wordmark" href="#inicio" aria-label="Locomotiva Bebidas, início"><svg aria-hidden="true"><use href="#icon-front"/></svg>Locomotiva</a>
-    <nav class="header__nav" id="menu" aria-label="Principal">
-      <a href="#a-locomotiva">A Locomotiva</a>
-      <a href="#bebidas">Bebidas</a>
-      <a href="#narguiles">Narguilé</a>
-      <a href="#eldorado-do-sul">Onde fica</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <div class="header__actions">
-      <button class="list-button" type="button" data-open-list><svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg>Minha lista <span class="badge" data-list-count hidden></span></button>
-      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="header__toggle-text">Menu</span></button>
-    </div>
+<header class="top" id="inicio">
+  <div class="wrap top__row">
+    <a class="top__brand" href="#inicio" aria-label="Locomotiva, voltar ao início">Locomotiva</a>
+    <a class="top__address" href="#onde"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span><small>Onde fica</small>Av. Emancipação, 417</span></a>
+    <form class="search js-only" role="search">
+      <label for="busca"><span class="visually-hidden">Buscar uma bebida</span><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></label>
+      <input id="busca" type="search" placeholder="Buscar bebida" autocomplete="off" enterkeyhint="search">
+    </form>
+    <button class="top__list js-only" type="button" data-open-list><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Lista <b class="count" data-count hidden></b></button>
   </div>
+  <nav class="strip" aria-label="Seções"><div class="wrap"><a href="#cervejas">Cervejas</a><a href="#whisky">Whisky</a><a href="#vodka">Vodka</a><a href="#gin">Gin</a><a href="#licor">Licor</a><a href="#casa">Sinuca e narguilé</a><a href="#onde">Como chegar</a></div></nav>
 </header>
 
 <main id="conteudo">
-  <section class="hero" id="inicio" data-header="dark" aria-labelledby="titulo">
-    <div class="hero__stage">
-      <div class="hero__scene">
-        <picture class="hero__poster">
-          <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/hero/poster-mobile.webp" width="900" height="1600">
-          <img src="assets/images/hero/poster-desktop.webp" width="1600" height="900" fetchpriority="high" alt="Locomotiva a vapor preta com frisos de latão, farol aceso e o número 417, envolta em vapor.">
-        </picture>
-        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1>Lugar de <em>gente feliz</em></h1>
+        <p>Cerveja, destilado, sinuca e narguilé no Centro de Eldorado do Sul.</p>
+        <div class="hero__actions"><a class="button button--gold" href="#cardapio">Ver o cardápio</a><a class="button button--line hero__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a></div>
       </div>
-      <div class="hero__shade"></div>
-      <div class="hero__content">
-        <h1 class="hero__title" id="titulo"><span class="hero__line"><span style="--i:0">Lugar</span></span> <span class="hero__line"><span style="--i:1">de gente</span></span> <span class="hero__line"><span style="--i:2">feliz</span></span></h1>
-        <p class="hero__lead">Cerveja, whisky, vodka, gin, licor e narguilé na Avenida Emancipação, em Eldorado do Sul.</p>
-        <div class="hero__actions">
-          <a class="button button--light" href="#bebidas">Ver as bebidas</a>
-          <a class="button button--outline" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas e quero fazer uma consulta."><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Chamar no WhatsApp</a>
-        </div>
-      </div>
-      <p class="hero__next" aria-hidden="true"><small>Próxima parada</small>Avenida Emancipação, 417</p>
-      <div class="hero__flare"></div>
+      <img class="hero__glasses" src="assets/images/copos/abertura.webp" srcset="assets/images/copos/abertura-800.webp 800w, assets/images/copos/abertura.webp 1200w" sizes="(max-width: 56rem) 100vw, 56vw" width="1200" height="1050" fetchpriority="high" alt="Dois copos de cerveja, um copo de whisky com gelo e uma taça de gin sobre um balcão preto.">
     </div>
   </section>
 
-  <section class="about" id="a-locomotiva" data-header="light" aria-labelledby="sobre-titulo">
-    <h2 class="visually-hidden" id="sobre-titulo">Toda locomotiva puxa alguma coisa. A nossa puxa a noite.</h2>
-    <div class="nightfall">
-      <div class="nightfall__stage">
-        <div class="nightfall__day" aria-hidden="true"><p class="nightfall__text"><span>Toda locomotiva</span> <span>puxa alguma</span> <span>coisa.</span></p></div>
-        <div class="nightfall__rim"></div>
-        <div class="nightfall__night" data-header="dark">
-          <img class="nightfall__ambient" src="assets/images/gallery/sinuca-ambiente.webp" width="240" height="301" loading="lazy" alt="">
-          <img class="nightfall__photo" src="assets/images/gallery/sinuca-polar.webp" width="468" height="586" loading="lazy" alt="Latão de cerveja Polar na borda da mesa de sinuca, com as bolas ao fundo.">
-          <p class="nightfall__text" aria-hidden="true"><span>A nossa</span> <span>puxa</span> <span>a noite.</span></p>
-        </div>
-      </div>
-    </div>
-    <div class="container about__grid">
-      <blockquote class="about__quote"><p>Estamos de pé graças aos nossos clientes!</p><cite>Do nosso perfil no Instagram, <a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">@locomotivabebidas</a></cite></blockquote>
-      <div class="about__text">
-        <p class="lead">A Locomotiva Bebidas é um comércio de bebidas e conveniência em Eldorado do Sul. Tem a cerveja do churrasco, o whisky do brinde e o narguilé de quem não está com pressa.</p>
-        <p class="lead">No site você vê os rótulos. O valor e o que tem hoje, a gente responde no WhatsApp.</p>
-      </div>
+  <section class="menu" id="cardapio" aria-labelledby="cardapio-titulo">
+    <ul class="wrap tiles" aria-label="Categorias">
+      <li><a href="#cervejas"><img src="assets/images/bebidas/original-litro.webp" width="188" height="720" alt=""><span>Cervejas</span></a></li>
+      <li><a href="#whisky"><img src="assets/images/bebidas/black-label.webp" width="155" height="720" alt=""><span>Whisky</span></a></li>
+      <li><a href="#vodka"><img src="assets/images/bebidas/smirnoff.webp" width="160" height="720" alt=""><span>Vodka</span></a></li>
+      <li><a href="#gin"><img src="assets/images/bebidas/tanqueray-london-dry.webp" width="218" height="720" alt=""><span>Gin</span></a></li>
+      <li><a href="#licor"><img src="assets/images/bebidas/licor-43.webp" width="186" height="720" alt=""><span>Licor</span></a></li>
+    </ul>
+    <div class="wrap">
+      <div class="menu__head"><h2 id="cardapio-titulo">Cardápio</h2><div class="menu__notes"><p>Toque na bebida para perguntar no WhatsApp se tem hoje.<span class="js-only"> Para enviar várias de uma vez, toque no +.</span></p><p><strong>Kit:</strong> a garrafa com energético Baly e gelo.</p><p>Preços de dezembro de 2026. A loja confirma o valor na resposta.</p></div></div>
+      <p class="menu__result" role="status"></p>
+      <a class="button button--line menu__ask" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar no WhatsApp</a>
+      <section class="shelf shelf--cerveja" id="cervejas" aria-labelledby="cervejas-titulo">
+        <div class="shelf__head"><h3 id="cervejas-titulo">Cervejas</h3><img src="assets/images/copos/cerveja.webp" width="900" height="1040" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="polar-litro" data-item="Cerveja Polar, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Polar hoje? No site está por R$ 9,00."><i class="drink__photo" style="--zoom: 0.98"><img src="assets/images/bebidas/polar-litro.webp" width="189" height="720" loading="lazy" alt=""></i><b>Polar</b><small>Garrafa 1 L</small><data class="drink__price" value="9">R$ 9,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Polar, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="original-litro" data-item="Cerveja Original, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Antarctica Original hoje? No site está por R$ 9,00."><i class="drink__photo" style="--zoom: 0.98"><img src="assets/images/bebidas/original-litro.webp" width="188" height="720" loading="lazy" alt=""></i><b>Original</b><small>Garrafa 1 L</small><data class="drink__price" value="9">R$ 9,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Original, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="brahma-litro" data-item="Cerveja Brahma Chopp, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Brahma Chopp hoje? No site está por R$ 9,50."><i class="drink__photo" style="--zoom: 0.98"><img src="assets/images/bebidas/brahma-litro.webp" width="199" height="720" loading="lazy" alt=""></i><b>Brahma Chopp</b><small>Garrafa 1 L</small><data class="drink__price" value="9.5">R$ 9,50</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Brahma Chopp, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="brahma-duplo-malte-litro" data-item="Cerveja Brahma Duplo Malte, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Brahma Duplo Malte hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 0.98"><img src="assets/images/bebidas/brahma-duplo-malte-litro.webp" width="186" height="720" loading="lazy" alt=""></i><b>Brahma Duplo Malte</b><small>Garrafa 1 L</small><span class="drink__price drink__price--ask">Pergunte o preço</span></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Brahma Duplo Malte, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="budweiser-litro" data-item="Cerveja Budweiser, garrafa 990 ml">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 990 ml da cerveja Budweiser hoje? No site está por R$ 9,00."><i class="drink__photo" style="--zoom: 0.98"><img src="assets/images/bebidas/budweiser-litro.webp" width="187" height="720" loading="lazy" alt=""></i><b>Budweiser</b><small>Garrafa 990 ml</small><data class="drink__price" value="9">R$ 9,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Budweiser, garrafa 990 ml na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="polar-latao" data-item="Cerveja Polar, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Polar hoje? No site está por R$ 6,00."><i class="drink__photo" style="--zoom: 1.50"><img src="assets/images/bebidas/polar-latao.webp" width="184" height="720" loading="lazy" alt=""></i><b>Polar</b><small>Latão</small><data class="drink__price" value="6">R$ 6,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Polar, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="original-latao" data-item="Cerveja Original, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Antarctica Original hoje? No site está por R$ 7,50."><i class="drink__photo" style="--zoom: 1.50"><img src="assets/images/bebidas/original-latao.webp" width="177" height="720" loading="lazy" alt=""></i><b>Original</b><small>Latão</small><data class="drink__price" value="7.5">R$ 7,50</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Original, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="brahma-latao" data-item="Cerveja Brahma Chopp, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Brahma Chopp hoje? No site está por R$ 7,00."><i class="drink__photo" style="--zoom: 1.50"><img src="assets/images/bebidas/brahma-latao.webp" width="191" height="720" loading="lazy" alt=""></i><b>Brahma Chopp</b><small>Latão</small><data class="drink__price" value="7">R$ 7,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Brahma Chopp, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="budweiser-latao" data-item="Cerveja Budweiser, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Budweiser hoje? No site está por R$ 7,00."><i class="drink__photo" style="--zoom: 1.50"><img src="assets/images/bebidas/budweiser-latao.webp" width="183" height="720" loading="lazy" alt=""></i><b>Budweiser</b><small>Latão</small><data class="drink__price" value="7">R$ 7,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Budweiser, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="skol-latao" data-item="Cerveja Skol, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Skol hoje? No site está por R$ 5,00."><i class="drink__photo" style="--zoom: 1.50"><img src="assets/images/bebidas/skol-latao.webp" width="182" height="720" loading="lazy" alt=""></i><b>Skol</b><small>Latão</small><data class="drink__price" value="5">R$ 5,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Skol, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="schin-latao" data-item="Cerveja Schin, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Schin hoje? No site está por R$ 6,00."><i class="drink__photo" style="--zoom: 1.50"><img src="assets/images/bebidas/schin-latao.webp" width="180" height="720" loading="lazy" alt=""></i><b>Schin</b><small>Latão</small><data class="drink__price" value="6">R$ 6,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Schin, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="stella-artois" data-item="Cerveja Stella Artois, long neck">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da cerveja Stella Artois hoje? No site está por R$ 7,50."><i class="drink__photo" style="--zoom: 1.18"><img src="assets/images/bebidas/stella-artois.webp" width="152" height="720" loading="lazy" alt=""></i><b>Stella Artois</b><small>Long neck</small><data class="drink__price" value="7.5">R$ 7,50</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Stella Artois, long neck na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="sol" data-item="Cerveja Sol, long neck">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da cerveja Sol hoje? No site está por R$ 6,00."><i class="drink__photo" style="--zoom: 1.18"><img src="assets/images/bebidas/sol.webp" width="143" height="720" loading="lazy" alt=""></i><b>Sol</b><small>Long neck</small><data class="drink__price" value="6">R$ 6,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Sol, long neck na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="corona-cero" data-item="Cerveja Corona Cero, long neck, sem álcool">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da Corona Cero hoje? No site está por R$ 8,50."><i class="drink__photo" style="--zoom: 1.18"><img src="assets/images/bebidas/corona-cero.webp" width="134" height="720" loading="lazy" alt=""></i><b>Corona Cero</b><small>Long neck, sem álcool</small><data class="drink__price" value="8.5">R$ 8,50</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Corona Cero, long neck, sem álcool na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+        </ul>
+      </section>
+      <section class="shelf shelf--whisky" id="whisky" aria-labelledby="whisky-titulo">
+        <div class="shelf__head"><h3 id="whisky-titulo">Whisky</h3><img src="assets/images/copos/whisky.webp" width="900" height="900" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="black-label" data-item="Whisky Black Label, Johnnie Walker 12 anos">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Johnnie Walker Black Label 12 anos hoje? No site está por R$ 200,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/black-label.webp" width="155" height="720" loading="lazy" alt=""></i><b>Black Label</b><small>Johnnie Walker 12 anos</small><data class="drink__price" value="200">R$ 200,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Black Label, Johnnie Walker 12 anos na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="230">Kit Baly e gelo <b>R$ 230,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Whisky Black Label, Johnnie Walker 12 anos, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="ballantines-12" data-item="Whisky Ballantine’s, 12 anos">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Ballantine’s 12 anos hoje? No site está por R$ 165,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/ballantines-12.webp" width="190" height="720" loading="lazy" alt=""></i><b>Ballantine’s</b><small>12 anos</small><data class="drink__price" value="165">R$ 165,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Ballantine’s, 12 anos na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="185">Kit Baly e gelo <b>R$ 185,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Whisky Ballantine’s, 12 anos, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="buchanans-12" data-item="Whisky Buchanan’s DeLuxe, 12 anos">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Buchanan’s DeLuxe 12 anos hoje? No site está por R$ 200,00."><i class="drink__photo" style="--zoom: 1.27"><img src="assets/images/bebidas/buchanans-12.webp" width="254" height="720" loading="lazy" alt=""></i><b>Buchanan’s DeLuxe</b><small>12 anos</small><data class="drink__price" value="200">R$ 200,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Buchanan’s DeLuxe, 12 anos na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="230">Kit Baly e gelo <b>R$ 230,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Whisky Buchanan’s DeLuxe, 12 anos, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="passport-selection" data-item="Whisky Passport Selection, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Passport Selection hoje? No site está por R$ 70,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/passport-selection.webp" width="183" height="720" loading="lazy" alt=""></i><b>Passport Selection</b><small>Garrafa 1 L</small><data class="drink__price" value="70">R$ 70,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Passport Selection, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="85">Kit Baly e gelo <b>R$ 85,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Whisky Passport Selection, garrafa 1 L, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="natu-nobilis" data-item="Whisky Natu Nobilis, aperitivo de whisky">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Natu Nobilis hoje? No site está por R$ 50,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/natu-nobilis.webp" width="225" height="720" loading="lazy" alt=""></i><b>Natu Nobilis</b><small>Aperitivo de whisky</small><data class="drink__price" value="50">R$ 50,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Natu Nobilis, aperitivo de whisky na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="75">Kit Baly e gelo <b>R$ 75,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Whisky Natu Nobilis, aperitivo de whisky, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+        </ul>
+      </section>
+      <section class="shelf shelf--vodka" id="vodka" aria-labelledby="vodka-titulo">
+        <div class="shelf__head"><h3 id="vodka-titulo">Vodka</h3><img src="assets/images/copos/vodka.webp" width="860" height="720" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="smirnoff" data-item="Vodka Smirnoff, Nº 21">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Smirnoff Nº 21 hoje? No site está por R$ 55,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/smirnoff.webp" width="160" height="720" loading="lazy" alt=""></i><b>Smirnoff</b><small>Nº 21</small><data class="drink__price" value="55">R$ 55,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Smirnoff, Nº 21 na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="75">Kit Baly e gelo <b>R$ 75,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Vodka Smirnoff, Nº 21, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="ciroc-snap-frost" data-item="Vodka Cîroc, Snap Frost">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Cîroc Snap Frost hoje? No site está por R$ 170,00."><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/ciroc-snap-frost.webp" width="148" height="720" loading="lazy" alt=""></i><b>Cîroc</b><small>Snap Frost</small><data class="drink__price" value="170">R$ 170,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Cîroc, Snap Frost na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="ciroc-red-berry" data-item="Vodka Cîroc, Red Berry">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Cîroc Red Berry hoje? No site está por R$ 150,00."><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/ciroc-red-berry.webp" width="141" height="720" loading="lazy" alt=""></i><b>Cîroc</b><small>Red Berry</small><data class="drink__price" value="150">R$ 150,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Cîroc, Red Berry na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="skyy-infusions-cherry" data-item="Vodka Skyy Infusions, cereja">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Skyy Infusions sabor cereja hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/skyy-infusions-cherry.webp" width="147" height="720" loading="lazy" alt=""></i><b>Skyy Infusions</b><small>Cereja</small><span class="drink__price drink__price--ask">Pergunte o preço</span></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Skyy Infusions, cereja na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="intencion-vodka" data-item="Vodka Intencion, garrafa branca">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Intencion hoje? No site está por R$ 25,00."><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/intencion-vodka.webp" width="175" height="720" loading="lazy" alt=""></i><b>Intencion</b><small>Garrafa branca</small><data class="drink__price" value="25">R$ 25,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Intencion, garrafa branca na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="50">Kit Baly e gelo <b>R$ 50,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Vodka Intencion, garrafa branca, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="natasha" data-item="Vodka Natasha, garrafa 900 ml">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Natasha hoje? No site está por R$ 25,00."><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/natasha.webp" width="147" height="720" loading="lazy" alt=""></i><b>Natasha</b><small>Garrafa 900 ml</small><data class="drink__price" value="25">R$ 25,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Natasha, garrafa 900 ml na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="50">Kit Baly e gelo <b>R$ 50,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Vodka Natasha, garrafa 900 ml, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+        </ul>
+      </section>
+      <section class="shelf shelf--gin" id="gin" aria-labelledby="gin-titulo">
+        <div class="shelf__head"><h3 id="gin-titulo">Gin</h3><img src="assets/images/copos/gin.webp" width="860" height="1000" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="tanqueray-london-dry" data-item="Gin Tanqueray, London Dry">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Tanqueray London Dry hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/tanqueray-london-dry.webp" width="218" height="720" loading="lazy" alt=""></i><b>Tanqueray</b><small>London Dry</small><span class="drink__price drink__price--ask">Pergunte o preço</span></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Tanqueray, London Dry na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="tanqueray-malacca" data-item="Gin Tanqueray, Malacca">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Tanqueray Malacca hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/tanqueray-malacca.webp" width="206" height="720" loading="lazy" alt=""></i><b>Tanqueray</b><small>Malacca</small><span class="drink__price drink__price--ask">Pergunte o preço</span></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Tanqueray, Malacca na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="beefeater" data-item="Gin Beefeater, London Dry, 750 ml">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Beefeater hoje? No site está por R$ 155,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/beefeater.webp" width="153" height="720" loading="lazy" alt=""></i><b>Beefeater</b><small>London Dry, 750 ml</small><data class="drink__price" value="155">R$ 155,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Beefeater, London Dry, 750 ml na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="175">Kit Baly e gelo <b>R$ 175,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Gin Beefeater, London Dry, 750 ml, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="rocks" data-item="Gin Rock’s, Gin seco, 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin seco Rock’s hoje? No site está por R$ 55,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/rocks.webp" width="214" height="720" loading="lazy" alt=""></i><b>Rock’s</b><small>Gin seco, 1 L</small><data class="drink__price" value="55">R$ 55,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Rock’s, Gin seco, 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="65">Kit Baly e gelo <b>R$ 65,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Gin Rock’s, Gin seco, 1 L, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="intencion-london-dry" data-item="Gin Intencion, London Dry">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Intencion London Dry hoje? No site está por R$ 35,00."><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/intencion-london-dry.webp" width="176" height="720" loading="lazy" alt=""></i><b>Intencion</b><small>London Dry</small><data class="drink__price" value="35">R$ 35,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Intencion, London Dry na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="50">Kit Baly e gelo <b>R$ 50,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Gin Intencion, London Dry, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+          <li class="drink" data-drink="intencion-melancia" data-item="Gin Intencion, melancia">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Intencion sabor melancia hoje? No site está por R$ 35,00."><i class="drink__photo" style="--zoom: 1.07"><img src="assets/images/bebidas/intencion-melancia.webp" width="186" height="720" loading="lazy" alt=""></i><b>Intencion</b><small>Melancia</small><data class="drink__price" value="35">R$ 35,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Intencion, melancia na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+            <div class="drink__kit"><data value="50">Kit Baly e gelo <b>R$ 50,00</b></data><button class="drink__add js-only" type="button" aria-label="Colocar Gin Intencion, melancia, no kit com Baly e gelo, na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          </li>
+        </ul>
+      </section>
+      <section class="shelf shelf--licor" id="licor" aria-labelledby="licor-titulo">
+        <div class="shelf__head"><h3 id="licor-titulo">Licor</h3><img src="assets/images/copos/licor.webp" width="860" height="1000" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="licor-43" data-item="Licor 43, original">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Licor 43 Original hoje? No site está por R$ 145,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/licor-43.webp" width="186" height="720" loading="lazy" alt=""></i><b>Licor 43</b><small>Original</small><data class="drink__price" value="145">R$ 145,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Licor 43, original na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="ballena" data-item="Licor Ballena, morango e tequila">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Ballena hoje? No site está por R$ 185,00."><i class="drink__photo" style="--zoom: 1.12"><img src="assets/images/bebidas/ballena.webp" width="214" height="720" loading="lazy" alt=""></i><b>Ballena</b><small>Morango e tequila</small><data class="drink__price" value="185">R$ 185,00</data></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Licor Ballena, morango e tequila na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+        </ul>
+      </section>
     </div>
   </section>
 
-  <section class="train" id="vagoes" data-header="light" aria-labelledby="vagoes-titulo">
-    <div class="train__stage">
-      <div class="container train__intro">
-        <h2 class="title" id="vagoes-titulo">Escolha o seu vagão</h2>
-        <p class="lead">Cada um leva uma categoria. Abra e veja a carga.</p>
-      </div>
-      <div class="train__viewport">
-        <div class="train__track">
-          <div class="engine" aria-hidden="true">
-            <img src="assets/images/train/locomotiva.webp" width="1635" height="742" loading="lazy" alt="">
-            <img class="wheel wheel--small" style="--x:2.1;--d:.72" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.7;--d:1.44" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:6.4;--d:1.44" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:8.1;--d:1.44" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-          </div>
-          <a class="wagon" href="#cervejas" data-wagon="cervejas">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-cervejas.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Cervejas<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#whiskies" data-wagon="whiskies">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-whiskies.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Whiskies<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#vodkas" data-wagon="vodkas">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-vodkas.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Vodkas<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#gins" data-wagon="gins">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-gins.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Gins<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#licores" data-wagon="licores">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-licores.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Licores<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-          <a class="wagon" href="#narguiles" data-wagon="narguiles">
-            <span class="wagon__cargo"></span>
-            <img class="wagon__body" src="assets/images/train/vagao-narguiles.webp" width="930" height="308" loading="lazy" alt="">
-            <img class="wheel" style="--x:0.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:1.85;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:4.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <img class="wheel" style="--x:5.35;--d:.84" src="assets/images/train/roda.webp" width="150" height="150" loading="lazy" alt="">
-            <span class="wagon__label">Narguilés<svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="catalog" id="bebidas" data-header="light" aria-labelledby="bebidas-titulo">
-    <div class="container catalog__head">
-      <h2 class="title" id="bebidas-titulo" data-reveal>Bebidas em Eldorado do Sul, rótulo por rótulo</h2>
-      <p class="lead">As fotos são da loja. Valor e estoque mudam, então consulte antes de sair de casa. Quer mais de um? Toque no + e mande tudo em uma mensagem só.</p>
-    </div>
-    <div class="catalog__bar">
-      <div class="container catalog__controls">
-        <div class="catalog__tabs" role="group" aria-label="Filtrar por categoria"></div>
-        <label class="catalog__search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span class="visually-hidden">Buscar bebida</span><input type="search" placeholder="Buscar bebida" autocomplete="off" enterkeyhint="search"></label>
-      </div>
-    </div>
-    <p class="visually-hidden catalog__status" role="status"></p>
-    <div class="container catalog__results"></div>
-    <noscript><p class="container">Para ver o catálogo, ative o JavaScript ou <a href="https://wa.me/5551980443213">chame no WhatsApp</a>.</p></noscript>
-  </section>
-
-  <section class="campaigns" data-header="light" aria-labelledby="campanhas-titulo" hidden>
-    <div class="container"><h2 class="title" id="campanhas-titulo">Na programação</h2><ul class="campaigns__list"></ul></div>
-  </section>
-
-  <section class="gallery" id="narguiles" data-header="dark" aria-labelledby="narguiles-titulo">
-    <div class="container gallery__grid">
-      <div class="gallery__text">
-        <h2 class="title" id="narguiles-titulo" data-reveal>Sinuca, neon e narguilé</h2>
-        <p class="lead">Para quem vem sem hora de ir embora. Pergunte pela sessão de narguilé antes de chegar.</p>
-        <a class="button button--light" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem sessão de narguilé hoje? Qual o valor?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar pela sessão</a>
+  <section class="house" id="casa" aria-labelledby="casa-titulo">
+    <div class="wrap house__grid">
+      <div class="house__text">
+        <h2 id="casa-titulo">Sinuca <em>e narguilé</em></h2>
+        <p>Reúna a turma para uma partida ou combine a sessão de narguilé pelo WhatsApp. Se preferir, compre a bebida e leve para casa.</p>
+        <a class="button button--gold" data-crew-link href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Convidar a turma</a>
+        <a class="button button--line" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Vocês têm sessão de narguilé hoje? Como funciona?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Combinar o narguilé</a>
         <small>Narguilé faz mal à saúde. Proibido para menores de 18 anos.</small>
       </div>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/narguile-vermelho.webp" width="469" height="727" loading="lazy" alt="Narguilé vermelho com mangueira laranja sobre a mesa, com o telão aceso ao fundo."></button>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/narguile-roxo.webp" width="483" height="716" loading="lazy" alt="Narguilé de vidro sob luz roxa."></button>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/sinuca-skol.webp" width="490" height="561" loading="lazy" alt="Latão de Skol na borda verde da mesa de sinuca."></button>
-      <button class="gallery__photo" type="button" data-photo data-parallax><img src="assets/images/gallery/neon-ballantines.webp" width="431" height="411" loading="lazy" alt="Garrafa de Ballantine’s iluminada por luz roxa e verde."></button>
+      <img src="assets/images/photos/mesa-brahma.webp" width="466" height="572" loading="lazy" alt="Latão de Brahma na borda da mesa de sinuca, com as bolas pintadas na parede ao fundo.">
+      <img src="assets/images/photos/narguile-vermelho.webp" width="455" height="735" loading="lazy" alt="Narguilé vermelho na mesa do salão, com o telão aceso ao fundo.">
     </div>
   </section>
 
-  <section class="place" id="eldorado-do-sul" data-header="dark" aria-labelledby="lugar-titulo">
-    <div class="container">
-      <div class="sign"><h2 id="lugar-titulo">Eldorado do Sul</h2></div>
-      <div class="sign__post" aria-hidden="true"><i></i><i></i></div>
+  <section class="campaigns" aria-labelledby="campanhas-titulo" hidden>
+    <div class="wrap"><h2 id="campanhas-titulo">Programação</h2><ul class="campaigns__list"></ul></div>
+  </section>
+
+  <section class="crew" id="turma" aria-labelledby="turma-titulo" hidden>
+    <div class="wrap crew__grid">
+      <div class="crew__intro">
+        <h2 id="turma-titulo">Faça o convite <em>da turma</em></h2>
+        <p class="crew__lead">Escreva o nome da turma e escolha o dia e a hora. O site cria a imagem do convite para você enviar no grupo ou postar.</p>
+        <form novalidate>
+          <label class="wide">Nome da turma<input name="name" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Ex.: Turma do Zé"></label>
+          <label>Dia<select name="day"><option>Hoje</option><option>Amanhã</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select></label>
+          <label>Hora<input name="time" type="time" value="20:00"></label>
+          <div class="crew__actions wide">
+            <button class="button button--gold" value="share">Enviar no grupo</button>
+            <button class="button button--line" value="download">Baixar a imagem</button>
+          </div>
+          <p class="crew__note wide" role="status"></p>
+          <p class="crew__note wide">O convite não reserva mesa. Antes de marcar, <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Quero ir com a turma. Em que dias e horários vocês abrem?">confirme se a Locomotiva estará aberta</a>.</p>
+        </form>
+      </div>
+      <canvas role="img" aria-label="Prévia do convite"></canvas>
+    </div>
+  </section>
+
+  <section class="place" id="onde" aria-labelledby="onde-titulo">
+    <div class="wrap">
+      <h2 id="onde-titulo">Av. Emancipação, <em>417</em> <span>Centro, Eldorado do Sul, RS</span></h2>
       <div class="place__grid">
-        <address class="place__address">Av. Emancipação, 417<br>Eldorado do Sul, RS</address>
-        <div class="place__facts">
-          <p>Eldorado do Sul fica na Região Metropolitana, vizinha de Guaíba e de Porto Alegre.</p>
-          <p><strong>Horário:</strong> confirme pelo WhatsApp <a class="nowrap" href="tel:+5551980443213">(51) 98044-3213</a>.</p>
+        <div class="place__routes">
+          <h3>Escolha como chegar</h3>
+          <div class="place__actions">
+            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">A pé</a>
+            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">De ônibus</a>
+            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">De carro</a>
+            <a class="button button--line" href="https://waze.com/ul?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
+          </div>
+          <p>A rota começa no lugar onde você está. Se for beber, não dirija: volte de carona, de ônibus ou por aplicativo.</p>
         </div>
-        <div class="place__actions">
-          <a class="button button--light" href="https://www.google.com/maps/search/?api=1&amp;query=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Abrir no mapa</a>
-        </div>
+        <dl class="place__facts">
+          <div><dt>Endereço</dt><dd>Av. Emancipação, 417, Centro <button type="button" data-copy hidden><span aria-live="polite">Copiar o endereço</span></button></dd></div>
+          <div><dt>Horário</dt><dd><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Vocês estão abertos hoje? Até que horas?">Pergunte se está aberto hoje</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva.">(51) 98044-3213</a></dd></div>
+          <div><dt>Convite</dt><dd><a href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva? Av. Emancipação, 417, Centro, Eldorado do Sul. Como chegar: https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Emancipacao+417+Eldorado+do+Sul+RS">Enviar a localização no grupo</a></dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contato" data-header="dark" aria-labelledby="contato-titulo">
-    <div class="container contact__grid">
-      <div class="contact__intro">
-        <h2 class="title" id="contato-titulo" data-reveal>Pergunte antes de sair</h2>
-        <p class="lead">Toque em uma pergunta e a conversa abre com ela escrita.</p>
-        <a class="button button--outline" href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Ver o Instagram</a>
-      </div>
-      <div class="contact__board"><ul class="board">
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Está aberto agora?">Está aberto agora?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem cerveja gelada?">Tem cerveja gelada?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Entrega no meu endereço?">Entrega no meu endereço?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Monta kit com gelo e energético?">Monta kit com gelo e energético?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas. Tem narguilé hoje?">Tem narguilé hoje?<svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-      </ul></div>
+      <div class="map" data-map="https://www.google.com/maps?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;z=16&amp;hl=pt-BR&amp;output=embed"><button class="map__load" type="button"><b>Ver no mapa</b><span>O Google Maps abre aqui na página</span></button></div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="container footer__grid">
-    <a class="wordmark" href="#inicio" aria-label="Locomotiva Bebidas, voltar ao início"><svg aria-hidden="true"><use href="#icon-front"/></svg>Locomotiva</a>
-    <ul>
-      <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas.">WhatsApp (51) 98044-3213</a></li>
-      <li><a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Instagram @locomotivabebidas</a></li>
-    </ul>
-    <div class="footer__legal">
-      <p>Venda proibida para menores de 18 anos. Beba com moderação. Se beber, não dirija.</p>
-      <p>As marcas mostradas pertencem aos seus fabricantes. <a href="privacidade.html">Privacidade</a></p>
-    </div>
+  <div class="wrap">
+    <strong>Locomotiva Bebidas</strong>
+    <div class="footer__links"><a href="https://www.instagram.com/locomotivabebidas/" target="_blank" rel="noopener noreferrer">Instagram @locomotivabebidas</a><a href="privacidade.html">Privacidade</a></div>
+    <p>Venda proibida para menores de 18 anos. Beba com moderação. Se beber, não dirija. As marcas mostradas pertencem aos seus fabricantes.</p>
   </div>
 </footer>
 
-<nav class="dock" aria-label="Atalhos">
-  <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva Bebidas e quero fazer uma consulta."><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>WhatsApp</a>
-  <button type="button" data-open-list><svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg>Lista <span class="badge" data-list-count hidden></span></button>
+<nav class="tabs" aria-label="Atalhos">
+  <a href="#cardapio"><svg class="icon" aria-hidden="true"><use href="#icon-glass"/></svg>Cardápio</a>
+  <a href="#casa"><svg class="icon" aria-hidden="true"><use href="#icon-crew"/></svg>Sinuca</a>
+  <a href="#onde"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Onde fica</a>
+  <button class="js-only" type="button" data-open-list><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Lista<b class="count" data-count hidden></b></button>
 </nav>
 
-<p class="visually-hidden" id="list-status" role="status"></p>
-
-<dialog class="ticket" id="ticket" aria-labelledby="ticket-titulo">
-  <div class="ticket__head"><h2 id="ticket-titulo">Minha lista</h2><button class="dialog__close" type="button" data-close>Fechar</button></div>
-  <div class="ticket__scroll">
-    <ul class="ticket__items"></ul>
-    <div class="ticket__empty"><p class="lead">Sua lista está vazia. Toque no + de cada bebida para juntar tudo em uma mensagem.</p><a class="button button--dark" href="#bebidas" data-close-link>Ver as bebidas</a></div>
+<dialog class="list" id="lista" aria-labelledby="lista-titulo">
+  <div class="list__head"><h2 id="lista-titulo">Sua lista</h2><button type="button" data-close-list aria-label="Fechar a lista"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+  <p data-list-empty>A lista está vazia. Toque no + de uma bebida para colocar aqui.</p>
+  <ul data-list-items></ul>
+  <div class="list__foot" data-list-foot hidden>
+    <p class="list__total" data-list-total></p>
+    <p>A Locomotiva confirma o valor e diz o que tem hoje.</p>
+    <a class="button button--gold" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-list-send><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Enviar no WhatsApp</a>
+    <button class="list__clear" type="button" data-list-clear>Esvaziar a lista</button>
   </div>
-  <div class="ticket__form" hidden>
-    <label>Observação<textarea rows="2" maxlength="300"></textarea></label>
-    <a class="button button--dark ticket__send" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Consultar no WhatsApp</a>
-    <p>Isto é uma consulta, não uma compra. A loja responde com valor e disponibilidade.</p>
-    <button class="dialog__close" type="button" data-clear>Esvaziar a lista</button>
-  </div>
-</dialog>
-
-<dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
-  <figure><img src="data:," alt=""><div class="lightbox__bar"><button type="button" data-move="-1">Anterior</button><figcaption></figcaption><button type="button" data-move="1">Próxima</button><button type="button">Fechar</button></div></figure>
 </dialog>
 
 <dialog class="age-gate" id="age-gate" aria-labelledby="idade-titulo">
   <h2 id="idade-titulo">Você tem 18 anos ou mais?</h2>
   <div data-age-question>
     <p>Este site mostra bebidas alcoólicas e narguilé.</p>
-    <div class="age-gate__actions"><button class="button button--dark" type="button" data-age="yes">Tenho 18 ou mais</button><button class="button button--outline" type="button" data-age="no">Não tenho</button></div>
+    <div class="age-gate__actions"><button class="button button--gold" type="button" data-age="yes">Sim, tenho</button><button class="button button--line" type="button" data-age="no">Não tenho</button></div>
   </div>
   <p data-age-denied hidden>Este site é só para maiores de 18 anos. Obrigado pela visita.</p>
 </dialog>

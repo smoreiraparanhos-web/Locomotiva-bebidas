@@ -6,5 +6,5 @@ export const STORE = {
   whatsapp: '5551980443213',
   phoneDisplay: '(51) 98044-3213',
   instagram: 'https://www.instagram.com/locomotivabebidas/',
-  address: { street: 'Av. Emancipação, 417', city: 'Eldorado do Sul', state: 'RS' },
+  address: { street: 'Av. Emancipação, 417', district: 'Centro', city: 'Eldorado do Sul', state: 'RS' },
 };
