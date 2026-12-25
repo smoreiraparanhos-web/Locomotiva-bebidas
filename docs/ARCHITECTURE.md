@@ -18,6 +18,7 @@ Os módulos de tela exportam uma função `init…`. O `main.js` chama cada um i
 As bebidas ficam no `index.html`, uma por `<li class="drink">`. Estão no HTML, não em um arquivo de dados, para o Google ler os nomes e a página funcionar sem script.
 
 - **Busca** (`search.js`): esconde o que não combina com o texto. `search-text.js` tira acento e maiúscula, então "ciroc" encontra "Cîroc". Quando nada combina, oferece perguntar no WhatsApp.
+- **Garrafa que serve** (`pour.js`): 60 quadros em WebP desenhados em um `canvas`; a rolagem escolhe o quadro. Baixa só depois da primeira rolagem. Com "reduzir movimento", economia de dados ou sem JavaScript, fica a imagem final.
 - **Lista** (`drink-list.js`): guarda no navegador só o código e a quantidade. Nome e preço vêm sempre do HTML (`<data value>`), e o kit é uma opção à parte (`codigo+kit`); se a bebida sair do cardápio, sai da lista. `drink-list-text.js` monta a mensagem única.
 
 ## O convite da turma

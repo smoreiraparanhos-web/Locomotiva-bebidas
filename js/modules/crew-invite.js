@@ -1,4 +1,4 @@
-import { qs } from '../utils/dom.js';
+import { qs, qsa } from '../utils/dom.js';
 import { SIZE, drawInvite, loadInviteAssets } from './crew-invite-image.js';
 import { inviteText, whenText } from './crew-invite-text.js';
 
@@ -36,10 +36,11 @@ export function initCrewInvite() {
   canvas.height = SIZE.height;
   section.hidden = false;
   // Com o convite em imagem no ar, "Convidar a turma" leva até ele; sem JavaScript, o link manda o convite em texto.
-  const crewLink = qs('[data-crew-link]');
-  crewLink.href = '#turma';
-  crewLink.removeAttribute('target');
-  qs('.icon', crewLink).remove();
+  qsa('[data-crew-link]').forEach((link) => {
+    link.href = '#turma';
+    link.removeAttribute('target');
+    qs('.icon', link).remove();
+  });
   draw();
   // Os copos só são baixados quando a pessoa chega perto do convite.
   new IntersectionObserver(([entry], observer) => {

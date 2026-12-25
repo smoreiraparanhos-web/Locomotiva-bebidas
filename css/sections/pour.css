@@ -1,0 +1,30 @@
+/* A garrafa abre e serve conforme a página rola. O palco gruda na tela; a altura extra é o tempo da cena. */
+.pour { --bar: 7.3rem; --stage: calc(100svh - var(--bar)); }
+.pour.is-live { height: calc(var(--stage) + 170vh); }
+/* O fundo no palco é o que faz o preto dos quadros sumir: o "lighten" só enxerga o que está nele. */
+.pour__stage { background: var(--black); display: grid; align-items: center; min-height: var(--stage); }
+.is-live .pour__stage { position: sticky; top: var(--bar); height: var(--stage); }
+.pour__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); align-items: center; height: 100%; }
+.pour__text { display: grid; justify-items: start; gap: 1.1rem; }
+.pour__text em { display: block; }
+.pour__text p { max-width: 24em; font-size: 1.25rem; line-height: 1.4; }
+.pour__text small { color: var(--muted); font-size: .9375rem; }
+.pour__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.pour__scene { position: relative; justify-self: center; height: min(100%, 52rem); aspect-ratio: 600 / 900; mix-blend-mode: lighten; }
+.pour__scene > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pour__scene canvas { display: none; }
+.is-live .pour__scene canvas { display: block; }
+.is-live .pour__scene img { display: none; }
+@media (max-width: 56rem) {
+  .pour { --bar: 3.7rem; --stage: calc(100svh - var(--bar) - 4.75rem); }
+  .pour__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .5rem; padding-top: 1.5rem; }
+  .pour__text { gap: .7rem; }
+  .pour__text h2 { font-size: clamp(2.7rem, 13vw, 6rem); }
+  .pour__text p { font-size: 1.0625rem; }
+  .pour__actions { width: 100%; }
+  .pour__actions .button { flex: 1; padding-inline: .5rem; }
+  .pour__scene { height: 100%; min-height: 0; max-width: 100%; }
+  .pour:not(.is-live) .pour__scene { height: 24rem; }
+}
+/* Tela baixa: a cena vale mais que o texto de apoio, que se repete na localização. */
+@media (max-width: 56rem) and (max-height: 46rem) { .pour__grid { padding-top: 1rem; } .pour__text p { display: none; } .pour__text h2 { font-size: 2.6rem; } }

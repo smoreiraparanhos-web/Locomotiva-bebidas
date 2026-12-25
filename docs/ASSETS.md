@@ -22,8 +22,9 @@ Não havia arte de campanha separada no ZIP. Por isso não existe pasta de campa
 
 | Pasta | Conteúdo | Formato |
 |---|---|---|
-| `photos/` | Mesa de sinuca e narguilés: cortes das originais, sem filtro nem ampliação | WebP |
+| `photos/` | Mesa de sinuca, narguilé, doses no balcão e kit (as duas últimas enviadas pelo dono, em `originals/loja/`): cortes das originais, sem filtro nem ampliação | WebP |
 | `bebidas/` | 32 recortes de 720 px de altura, sem sobra lateral, base embaixo | WebP com transparência |
+| `servir/` | 60 quadros da garrafa que abre e enche o copo: garrafa em foto, copo e cerveja em 3D | WebP 600 × 900 |
 | `copos/` | Copos em 3D, criados para o site; não são fotos da loja | WebP |
 | `branding/` | Imagem de compartilhamento | JPG 1200 × 630 |
 
@@ -40,6 +41,8 @@ Os recortes das bebidas saem de `cutout.py` e `export.py`.
 Copos (precisa de Python e `pip install bpy pillow numpy`; cada cena leva alguns minutos):
 
 ```bash
+python tools/assets/servir.py 0,1,2 60 660 920 20 pasta   # quadros da cena
+python tools/assets/servir_export.py pasta
 python tools/assets/copos.py cerveja 900 1040 120 pasta/cerveja.png
 ```
 
