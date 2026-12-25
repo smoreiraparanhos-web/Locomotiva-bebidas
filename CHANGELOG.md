@@ -1,5 +1,10 @@
 # Mudanças
 
+## 8.3.1
+
+- Cena da garrafa mais fluida: 96 quadros em vez de 60, giro mais lento, bolhas contínuas e movimento que persegue o dedo.
+- A lista abre deslizando e os botões respondem ao toque.
+
 ## 8.3.0
 
 - A garrafa abre e enche o copo conforme a página rola.
