@@ -30,7 +30,7 @@ No `<li>` da bebida, o preço aparece em três lugares: no `value` (o número qu
 <data class="drink__price" value="9.5">R$ 9,50</data>
 ```
 
-O kit fica em `drink__kit`, do mesmo jeito. `npm test` acusa se os três não baterem. Ao mudar preços, atualize também o mês em "Preços de dezembro de 2026".
+O kit fica em `drink__kit`, do mesmo jeito. `npm test` acusa se os três não baterem. Quando a loja confirmar a tabela, troque o aviso "Preços publicados no Instagram da loja" pelo mês da confirmação.
 
 ### Trocar as fotos
 
