@@ -1,5 +1,9 @@
 # Mudanças
 
+## 8.3.2
+
+- Cena da garrafa mais suave no computador: os degraus da roda do mouse viram um movimento só.
+
 ## 8.3.1
 
 - Cena da garrafa mais fluida: 96 quadros em vez de 60, giro mais lento, bolhas contínuas e movimento que persegue o dedo.

@@ -13,28 +13,46 @@ export function initPour() {
 
   const ctx = canvas.getContext('2d');
   const black = getComputedStyle(stage).backgroundColor;
+  // A roda do mouse anda em degraus. No computador, o alvo também é suavizado e os quadros vizinhos se
+  // misturam, para os degraus virarem um movimento só. No toque, o dedo já é contínuo.
+  const wheel = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let position = 0;
+  let aim = 0;
   let drawn = -1;
   let last = 0;
   let running = false;
 
-  const paint = ({ index, bitmap }) => {
-    if (!bitmap || index === drawn) return;
-    // O "lighten" some com o preto do quadro. Feito aqui, custa menos do que misturar a cada rolagem no CSS.
+  const paint = (place) => {
+    const base = wheel ? Math.floor(place) : Math.round(place);
+    const { index, bitmap } = frames.at(base);
+    if (!bitmap) return;
+    // Só mistura com o vizinho certo; se ele ainda não chegou, vale o quadro inteiro.
+    const next = wheel && index === base && place > base ? frames.at(base, base + 1) : null;
+    const blend = next?.index === base + 1 ? place - base : 0;
+    if (index + blend === drawn) return;
     ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    if (blend) {
+      ctx.globalAlpha = blend;
+      ctx.drawImage(next.bitmap, 0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = 1;
+    }
+    // O "lighten" troca o preto do quadro pelo da página. Feito aqui, custa menos do que misturar no CSS.
+    ctx.globalCompositeOperation = 'lighten';
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.globalCompositeOperation = 'lighten';
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    drawn = index;
+    drawn = index + blend;
   };
   const tick = (now) => {
     const box = section.getBoundingClientRect();
-    const target = sceneProgress(box, stage.getBoundingClientRect()) * (FRAME_COUNT - 1);
+    // Parada, a cena fica sempre em um quadro inteiro, sem mistura.
+    const target = Math.round(sceneProgress(box, stage.getBoundingClientRect()) * (FRAME_COUNT - 1));
     const visible = box.bottom > 0 && box.top < innerHeight;
-    position = visible ? follow(position, target, Math.min(50, now - last)) : target;
+    const elapsed = Math.min(50, now - last);
+    aim = visible && wheel ? follow(aim, target, elapsed) : target;
+    position = visible ? follow(position, aim, elapsed) : target;
     last = now;
-    paint(frames.at(Math.round(position)));
+    paint(position);
     running = position !== target;
     if (running) requestAnimationFrame(tick);
   };
