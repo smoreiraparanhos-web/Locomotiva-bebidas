@@ -94,7 +94,7 @@ async function checkScreen(screen) {
   await page.mouse.move(go.x + go.width / 2, go.y + go.height / 2);
   assert.ok(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).matches('.hero__go'), [go.x + go.width / 2, go.y + go.height / 2]));
 
-  // As 32 bebidas inteiras: a foto cabe no cartão, em altura e largura, e o cartão cabe na tela.
+  // As 33 bebidas inteiras: a foto cabe no cartão, em altura e largura, e o cartão cabe na tela.
   await page.evaluate(() => document.querySelectorAll('.drink img').forEach((image) => { image.loading = 'eager'; }));
   await page.waitForFunction(() => [...document.querySelectorAll('.drink img')].every((image) => image.complete));
   const drinksBox = await page.locator('.drink').evaluateAll((items) => items.map((item) => {
@@ -102,7 +102,7 @@ async function checkScreen(screen) {
     const image = item.querySelector('img').getBoundingClientRect();
     return { id: item.dataset.drink, left: card.left, right: card.right, spare: card.width - image.width };
   }));
-  assert.equal(drinksBox.length, 32);
+  assert.equal(drinksBox.length, 33);
   drinksBox.forEach(({ id, left, right, spare }) => assert.ok(left >= 0 && right <= screen.width && spare >= 0, `bebida cortada: ${id}`));
 
   // Imagens carregadas, sem rolagem lateral, alvos de toque.
@@ -156,7 +156,7 @@ async function checkSearch() {
   assert.match(messageOf(await page.locator('.menu__ask').getAttribute('href')), /Vocês têm heineken <b> hoje/);
   // Um atalho de categoria desfaz a busca.
   await page.click('.tabs a[href="#cardapio"]');
-  assert.equal(await page.locator('.drink:visible').count(), 32);
+  assert.equal(await page.locator('.drink:visible').count(), 33);
   assert.equal(await page.inputValue('#busca'), '');
   assert.deepEqual(problems, []);
   await context.close();
@@ -169,12 +169,14 @@ async function checkList() {
   assert.ok(await page.locator('[data-list-empty]').isVisible());
   assert.ok(!(await page.locator('[data-list-send]').isVisible()));
   await page.click('[data-close-list]');
-  for (const id of ['polar-latao', 'polar-latao', 'licor-43']) await page.click(`[data-drink="${id}"] .drink__add`);
-  assert.equal(await page.locator('.tabs [data-count]').textContent(), '3');
+  for (const id of ['polar-latao', 'polar-latao', 'licor-43']) await page.click(`[data-drink="${id}"] > .drink__add`);
+  await page.click('[data-drink="smirnoff"] .drink__kit .drink__add');
+  assert.equal(await page.locator('.tabs [data-count]').textContent(), '4');
   await page.reload(); // continua depois de recarregar
   await page.click('.tabs [data-open-list]');
   const message = async () => messageOf(await page.locator('[data-list-send]').getAttribute('href'));
-  assert.match(await message(), /2x Cerveja Polar, latão\n1x Licor 43, original\n/);
+  assert.match(await message(), /2x Cerveja Polar, latão: R\$ 12,00\n1x Licor 43, original: R\$ 145,00\n1x Vodka Smirnoff.*no kit com Baly e gelo: R\$ 75,00\nTotal no site: R\$ 232,00/);
+  assert.match(await page.locator('[data-list-total]').textContent(), /232,00/);
   await page.click('[data-id="licor-43"] [data-step="-1"]');
   assert.ok(!(await message()).includes('Licor'));
   await page.click('[data-list-clear]');
@@ -185,7 +187,7 @@ async function checkList() {
 
 async function checkWithoutScript() {
   const { context, page } = await openPage(SCREENS[1], { javaScriptEnabled: false });
-  assert.equal(await page.locator('.drink a:visible').count(), 32, 'cardápio sem JavaScript');
+  assert.equal(await page.locator('.drink a:visible').count(), 33, 'cardápio sem JavaScript');
   assert.ok(await page.locator('.hero__go').isVisible());
   // Nada que dependa de JavaScript pode aparecer sem funcionar.
   assert.equal(await page.locator('.js-only:visible, .drink__add:visible').count(), 0);

@@ -3,7 +3,8 @@
 .tiles a:hover { background: var(--gold); color: var(--black); }
 .tiles img { width: auto; height: 5.6rem; }
 .menu__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding-top: var(--section); }
-.menu__head p { max-width: 30em; color: var(--muted); }
+.menu__notes { display: grid; gap: .35rem; max-width: 34em; color: var(--muted); }
+.menu__notes strong { color: var(--white); }
 .menu__result:not(:empty) { margin-top: 1.5rem; font-size: 1.25rem; }
 .menu__ask { margin-top: 1rem; }
 

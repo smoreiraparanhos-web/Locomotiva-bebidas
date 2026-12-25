@@ -20,11 +20,17 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ### Incluir ou tirar uma bebida
 
-No `index.html`, cada bebida é um `<li class="drink">`. Copie um inteiro e troque: `data-drink` (código único), `data-item` (como aparece na lista e na mensagem), `data-whatsapp` (pergunta ao tocar na bebida), a foto, o nome, o detalhe e o `aria-label` do botão. A busca e a lista encontram a bebida nova sozinhas. A foto é um WebP transparente de 720 px de altura em `assets/images/bebidas/`.
+No `index.html`, cada bebida é um `<li class="drink">`. Copie um inteiro e troque: `data-drink` (código único), `data-item` (como aparece na lista e na mensagem), `data-whatsapp` (pergunta ao tocar na bebida), a foto, o nome, o detalhe e o `aria-label` do botão. A busca e a lista encontram a bebida nova sozinhas. Para a foto, rode `python tools/assets/product_photos.py <pasta>` com o WebP transparente de 480 × 720: ele apara, salva em `assets/images/bebidas/` e acerta o tamanho no HTML.
 
-### Colocar preço
+### Mudar um preço
 
-Escreva no detalhe da bebida: `<small>Garrafa 1 L · R$ 0,00</small>`.
+No `<li>` da bebida, o preço aparece em três lugares: no `value` (o número que a lista soma, com ponto), no texto (o que a pessoa lê, com vírgula) e na mensagem do WhatsApp:
+
+```html
+<data class="drink__price" value="9.5">R$ 9,50</data>
+```
+
+O kit fica em `drink__kit`, do mesmo jeito. `npm test` acusa se os três não baterem. Ao mudar preços, atualize também o mês em "Preços de dezembro de 2026".
 
 ### Trocar as fotos
 

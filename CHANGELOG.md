@@ -1,5 +1,12 @@
 # Mudanças
 
+## 8.1.0
+
+- Fotos de produto nítidas nas bebidas (origem de cada uma em `docs/FONTES-FOTOS.md`).
+- Preço em 29 bebidas e kit com energético Baly e gelo em 12; as quatro sem preço continuam com a pergunta.
+- A lista soma o valor e a mensagem do WhatsApp leva o preço de cada item.
+- Brahma Duplo Malte de 1 L no cardápio.
+
 ## 8.0.0 (dezembro de 2026)
 
 Cardápio de bar em forma de aplicativo, a partir da referência enviada pelo dono.

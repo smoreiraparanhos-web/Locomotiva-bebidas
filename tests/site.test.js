@@ -74,3 +74,15 @@ test('o hash da CSP corresponde ao script do head', () => {
   const [, inline] = html.match(/<script>(.*?)<\/script>/s);
   assert.ok(html.includes(`'sha256-${createHash('sha256').update(inline).digest('base64')}'`));
 });
+
+test('o preço escrito é o mesmo que a lista soma, e o kit custa mais que a garrafa', () => {
+  const cards = [...html.matchAll(/<li class="drink".*?<\/li>/gs)].map(([card]) => card);
+  assert.equal(cards.length, 33);
+  cards.forEach((card) => {
+    const prices = [...card.matchAll(/<data[^>]*value="([\d.]+)">[^R]*R\$ ([\d,]+)/g)];
+    prices.forEach(([, value, shown]) => assert.equal(Number(value).toFixed(2).replace('.', ','), shown, card));
+    if (prices.length === 2) assert.ok(Number(prices[1][1]) > Number(prices[0][1]), card);
+    // A mensagem da bebida cita o preço do cartão, ou pergunta quando não há.
+    assert.ok(card.includes(prices.length ? `No site está por R$ ${prices[0][2]}.` : 'Qual é o preço?'), card);
+  });
+});

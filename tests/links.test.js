@@ -39,8 +39,9 @@ test('convite da turma: hora por extenso e convite com endereço e rota', () => 
 });
 
 test('lista vira uma mensagem só, com quantidade e pergunta', () => {
-  const text = listMessage([{ amount: 2, label: 'Cerveja Polar, latão' }, { amount: 1, label: 'Gin Beefeater, London Dry, 750 ml' }]);
-  assert.deepEqual(text.split('\n').slice(1), ['2x Cerveja Polar, latão', '1x Gin Beefeater, London Dry, 750 ml', 'O que vocês têm hoje e qual é o preço?']);
+  const text = listMessage([{ amount: 2, label: 'Cerveja Polar, latão', price: 6 }, { amount: 1, label: 'Gin Tanqueray, London Dry', price: null }]);
+  assert.deepEqual(text.split('\n').slice(1), ['2x Cerveja Polar, latão: R$ 12,00', '1x Gin Tanqueray, London Dry: sem preço no site', 'Soma do que tem preço: R$ 12,00', 'Vocês têm tudo hoje? Qual é o preço do que está sem valor?']);
+  assert.match(listMessage([{ amount: 3, label: 'Cerveja Sol', price: 6 }]), /Total no site: R\$ 18,00\nVocês têm tudo hoje\?$/);
 });
 
 test('busca ignora acento, maiúscula e apóstrofo, e exige todas as palavras', () => {

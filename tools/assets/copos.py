@@ -218,6 +218,26 @@ def citrus(loc, r, rot, kind='lima'):
     ob = lathe('rodela', prof, m, loc, shape=lambda a, q, z, i: q * (1 + .012 * math.sin(3 * a + 1) + .008 * math.sin(5 * a))); ob.rotation_euler = rot
     return ob
 
+def bottle(name, loc, height, glow=.62):
+    """Foto real do produto em pé na cena: some onde é transparente e reflete no balcão."""
+    from pathlib import Path
+    im = bpy.data.images.load(str(Path(__file__).resolve().parents[2] / 'assets/images/bebidas' / f'{name}.webp'))
+    w, h = im.size; full = h; px = np_alpha_top(im); k = height / px; half = w * k / 2
+    m, n, out = material(name); tx = n.nodes.new('ShaderNodeTexImage'); tx.image = im; tx.extension = 'CLIP'
+    e = n.nodes.new('ShaderNodeEmission'); e.inputs['Strength'].default_value = glow; t = n.nodes.new('ShaderNodeBsdfTransparent'); mix = n.nodes.new('ShaderNodeMixShader')
+    n.links.new(tx.outputs['Color'], e.inputs['Color']); n.links.new(tx.outputs['Alpha'], mix.inputs['Fac'])
+    n.links.new(t.outputs[0], mix.inputs[1]); n.links.new(e.outputs[0], mix.inputs[2]); n.links.new(mix.outputs[0], out.inputs['Surface'])
+    me = bpy.data.meshes.new(name); me.from_pydata([(-half, 0, 0), (half, 0, 0), (half, 0, full * k), (-half, 0, full * k)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(); [setattr(uv.data[i], 'uv', c) for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]
+    me.materials.append(m); ob = bpy.data.objects.new(name, me); ob.location = loc; sc.collection.objects.link(ob); ob.visible_shadow = False
+    return ob
+
+def np_alpha_top(im):
+    """Altura real da garrafa na foto, em pixels."""
+    import numpy as np
+    w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a)
+    return int(np.nonzero(a.reshape(h, w, 4)[..., 3].max(axis=1) > .1)[0].max()) + 1
+
 # ---------- luz e câmera
 def light(loc, target, size, power, color=(1, 1, 1), camera=False):
     d = bpy.data.lights.new('luz', 'AREA'); d.shape = 'RECTANGLE'; d.size, d.size_y = size; d.energy = power; d.color = color
@@ -287,33 +307,39 @@ def shot(loc, color, density, level=.8):
     drops(rad, .1, .58, 220, loc)
 
 if scene_name == 'whisky':
-    tumbler((-.30, -.2, 0), AMBER, .50, 6, 3); tumbler((.62, .8, 0), AMBER, .42, 6, 0, k=.95)
-    plate(-.30, -.2, .74, .10, .56, 9, WARM); plate(.62, .8, .70, .10, .5, 9, WARM)
+    bottle('black-label', (.50, .7, 0), 1.75)
+    tumbler((-.30, -.2, 0), AMBER, .50, 6, 3)
+    plate(-.30, -.2, .74, .10, .56, 9, WARM)
     ice((.42, -.75, .11), .24, (0, 0, .6)); studio()
-    camera((0, -5.2, 1.0), (.08, 0, .56), 78, (-.28, -.6, .5), 2.8)
+    camera((0, -5.6, 1.05), (.10, 0, .78), 78, (-.28, -.6, .5), 2.8)
 elif scene_name == 'cerveja':
+    bottle('polar-litro', (.98, 1.0, 0), 2.35)
     beer((-.38, .3, 0), WEIZEN, GOLD, 2.8); beer((.40, -.25, 0), PINT, (.96, .71, .05), 4.2)
     plate(-.38, .3, .5, .12, 1.55, 12, WARM); plate(.40, -.25, .6, .12, 1.12, 11, WARM); studio(front=1.6)
-    camera((0, -6.2, 1.2), (.02, 0, .90), 92, (.3, -.55, .8), 4)
+    camera((.25, -6.8, 1.25), (.27, 0, 1.0), 86, (.3, -.55, .8), 4)
 elif scene_name == 'gin':
+    bottle('tanqueray-london-dry', (-.62, 1.0, 0), 1.85)
     balloon((.05, 0, 0), CLEAR, .4); citrus((-.58, -.45, .168), .17, (math.pi / 2 - .1, 0, .45)); citrus((-.36, -.62, .02), .17, (0, 0, .4))
     plate(.05, 0, .55, .66, 1.05, 3, (.90, 1, .84)); studio(front=1.4)
-    camera((0, -6, 1.15), (-.08, 0, .76), 98, (0, -.3, .9), 4)
+    camera((0, -6.2, 1.15), (-.10, 0, .86), 92, (0, -.3, .9), 4)
 elif scene_name == 'vodka':
+    bottle('smirnoff', (-.30, 1.1, 0), 1.45); bottle('ciroc-snap-frost', (.32, 1.2, 0), 1.55)
     for x, y in ((-.55, .25), (0, -.15), (.55, .3)): shot((x, y, 0), CLEAR, .3); plate(x, y, .20, .16, .44, 5, COOL)
-    for x, y, z, k, a in ((-.95, -.35, .13, .28, .3), (.36, -.65, .11, .24, .9), (.95, -.2, .14, .30, 1.4), (-.36, -.75, .09, .19, .2)): ice((x, y, z), k, (0, 0, a))
-    studio(); camera((0, -4.6, .95), (0, 0, .30), 92, (0, -.3, .4), 3)
+    for x, y, z, k, a in ((.36, -.65, .11, .24, .9), (-.36, -.75, .09, .19, .2)): ice((x, y, z), k, (0, 0, a))
+    studio(); camera((0, -5.2, 1.0), (0, 0, .62), 84, (0, -.3, .4), 3)
 elif scene_name == 'licor':
+    bottle('licor-43', (.02, 1.0, 0), 1.75)
     balloon((-.32, -.1, 0), PINK, 5, cubes=0, garnish=None, level=.72, spl=CORDIAL); balloon((.40, .25, 0), AMBER, 6, cubes=0, garnish='laranja', level=.70, spl=MARTINI)
     plate(-.32, -.1, .24, .62, .98, 4, (1, .8, .75)); plate(.40, .25, .42, .80, 1.02, 6, WARM); studio(front=1.3)
-    camera((0, -5.6, 1.05), (.04, 0, .70), 100, (-.2, -.2, .8), 3.5)
+    camera((0, -6.0, 1.1), (.04, 0, .80), 94, (-.2, -.2, .8), 3.5)
 elif scene_name == 'fruta':
     citrus((-.25, 0, .2), .2, (math.pi / 2 - .1, 0, .3)); citrus((.25, 0, .2), .2, (math.pi / 2 - .1, 0, -.3), 'laranja'); studio(); camera((0, -3, .4), (0, 0, .2), 90)
 elif scene_name == 'abertura':
+    bottle('polar-litro', (-.26, 1.4, 0), 2.35); bottle('black-label', (.50, 1.5, 0), 1.95); bottle('tanqueray-london-dry', (1.10, 1.4, 0), 1.85)
     beer((-.62, .35, 0), WEIZEN, GOLD, 2.8); beer((.02, -.1, 0), PINT, (.96, .71, .05), 4.2); tumbler((.78, -.35, 0), AMBER, .50, 6, 3); balloon((1.42, .55, 0), CLEAR, .4)
     plate(-.62, .35, .5, .12, 1.55, 12, WARM); plate(.02, -.1, .6, .12, 1.12, 11, WARM); plate(.78, -.35, .74, .10, .56, 9, WARM); plate(1.42, .55, .55, .66, 1.05, 3, (.90, 1, .84))
     ice((.38, -.95, .10), .22, (0, 0, .5))
-    studio(.4, 2.9, 1.7); camera((.4, -7.6, 1.25), (.4, 0, .80), 84, (.4, -.4, .8), 4)
+    studio(.4, 2.9, 1.7); camera((.4, -8.2, 1.3), (.4, 0, 1.0), 82, (.4, -.4, .8), 4)
 
 r = sc.render; r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = SAMPLES; c.use_adaptive_sampling = True; c.adaptive_threshold = .02
 c.max_bounces = 24; c.transmission_bounces = 24; c.glossy_bounces = 8; c.volume_bounces = 1; c.transparent_max_bounces = 16

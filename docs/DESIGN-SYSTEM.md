@@ -32,7 +32,7 @@ A cor vem das bebidas. A interface só tem o dourado.
 - `.tabs`: barra de baixo do celular.
 - Copos: imagem com fundo preto e `mix-blend-mode: lighten`, então só o copo aparece sobre a página.
 
-As fotos dos destilados foram feitas sob luz roxa. O CSS reduz a saturação e clareia; a foto original continua intocada.
+As fotos das bebidas são recortes de catálogo com fundo transparente, sem filtro de cor. A origem de cada uma está em `docs/FONTES-FOTOS.md`.
 
 ## Textos
 
