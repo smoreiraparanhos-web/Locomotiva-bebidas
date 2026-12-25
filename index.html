@@ -31,7 +31,9 @@
 <link rel="stylesheet" href="css/components/age-gate.css">
 <link rel="stylesheet" href="css/sections/header.css">
 <link rel="stylesheet" href="css/sections/hero.css">
+<link rel="stylesheet" href="css/sections/pour.css">
 <link rel="stylesheet" href="css/sections/menu.css">
+<link rel="stylesheet" href="css/sections/counter.css">
 <link rel="stylesheet" href="css/sections/house.css">
 <link rel="stylesheet" href="css/sections/crew.css">
 <link rel="stylesheet" href="css/sections/place.css">
@@ -106,6 +108,20 @@
         <div class="hero__actions"><a class="button button--gold" href="#cardapio">Ver o cardápio</a><a class="button button--line hero__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a></div>
       </div>
       <img class="hero__glasses" src="assets/images/copos/abertura.webp" srcset="assets/images/copos/abertura-800.webp 800w, assets/images/copos/abertura.webp 1120w" sizes="(max-width: 56rem) 100vw, 56vw" width="1120" height="1120" fetchpriority="high" alt="Garrafas de Polar, Black Label e Tanqueray atrás de dois copos de cerveja, um de whisky com gelo e uma taça de gin, sobre um balcão preto.">
+    </div>
+  </section>
+
+  <section class="pour" aria-labelledby="servida-titulo">
+    <div class="pour__stage">
+      <div class="wrap pour__grid">
+        <div class="pour__text">
+          <h2 id="servida-titulo">A cerveja está servida. <em>Só falta você.</em></h2>
+          <p>Sente com a turma, jogue uma sinuca e fique à vontade.</p>
+          <div class="pour__actions"><a class="button button--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a><a class="button button--line" data-crew-link href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Convidar a turma</a></div>
+          <small>Se beber, não dirija.</small>
+        </div>
+        <div class="pour__scene"><img src="assets/images/servir/59.webp" width="600" height="900" loading="lazy" alt="Copo de cerveja cheio, com espuma, ao lado de uma garrafa de Polar aberta."><canvas width="600" height="900" role="img" aria-label="A tampa da garrafa de Polar salta, e a cerveja enche o copo conforme a página rola."></canvas></div>
+      </div>
     </div>
   </section>
 
@@ -286,6 +302,28 @@
           </li>
         </ul>
       </section>
+    </div>
+  </section>
+
+  <section class="counter" id="balcao" aria-label="Doses e kits">
+    <div class="wrap counter__grid">
+      <article class="counter__doses">
+        <img src="assets/images/photos/doses-balcao.webp" width="510" height="756" loading="lazy" alt="Dosadores no balcão da Locomotiva, com garrafas de Absolut, Jack Daniel’s, Jack Daniel’s Honey, Fireball e Red Label.">
+        <div class="counter__text">
+          <h2>Doses <em>no balcão</em></h2>
+          <p>Dose de Jack Daniel’s, Jack Daniel’s Honey, Fireball, Red Label ou Absolut de framboesa, servida na hora.</p>
+          <a class="button button--line" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi as doses no site da Locomotiva. Quais vocês têm hoje e qual é o preço da dose?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar o preço da dose</a>
+        </div>
+      </article>
+      <article class="counter__kit">
+        <img src="assets/images/photos/kit-baly.webp" width="609" height="806" loading="lazy" alt="Garrafa de Red Label e energético Baly na borda da mesa de sinuca da Locomotiva.">
+        <div class="counter__text">
+          <h2>Kit com <em>Baly e gelo</em></h2>
+          <p>Escolha a garrafa e receba junto o energético Baly e o gelo, para dividir com a turma.</p>
+          <p class="counter__price">Kits a partir de <span data-kit-from>R$ 50,00</span></p>
+          <a class="button button--gold" href="#whisky">Escolher a garrafa</a>
+        </div>
+      </article>
     </div>
   </section>
 

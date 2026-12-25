@@ -1,5 +1,10 @@
 # Mudanças
 
+## 8.3.0
+
+- A garrafa abre e enche o copo conforme a página rola.
+- Doses no balcão e kit com Baly e gelo, com fotos da própria loja.
+
 ## 8.2.0
 
 - Horário de cada dia na localização e nos dados que o Google lê.

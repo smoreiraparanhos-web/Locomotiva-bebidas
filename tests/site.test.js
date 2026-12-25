@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { STORE } from '../data/store.js';
+import { FRAME_COUNT } from '../js/modules/pour-frames.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
@@ -93,4 +94,16 @@ test('o preço escrito é o mesmo que a lista soma, e o kit custa mais que a gar
     // A mensagem da bebida cita o preço do cartão, ou pergunta quando não há.
     assert.ok(card.includes(prices.length ? `No site está por R$ ${prices[0][2]}.` : 'Qual é o preço?'), card);
   });
+});
+
+test('"kits a partir de" é mesmo o menor preço de kit', () => {
+  const kits = [...html.matchAll(/class="drink__kit"><data value="([\d.]+)"/g)].map(([, value]) => Number(value));
+  const shown = html.match(/data-kit-from>R\$ ([\d,]+)</)[1];
+  assert.equal(Math.min(...kits).toFixed(2).replace('.', ','), shown);
+});
+
+test('a cena da garrafa tem todos os quadros e cabe em 1,2 MB', () => {
+  const frames = walk('assets/images/servir');
+  assert.equal(frames.length, FRAME_COUNT);
+  assert.ok(frames.reduce((sum, file) => sum + statSync(file).size, 0) < 1_200_000);
 });

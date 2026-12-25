@@ -64,7 +64,7 @@ async function checkCrewInvite() {
   });
   await phone.page.reload();
   await phone.page.click('[data-age="yes"]');
-  await phone.page.click('[data-crew-link]');
+  await phone.page.locator('#casa [data-crew-link]').click();
   await phone.page.waitForFunction(() => Math.abs(document.querySelector('#turma').getBoundingClientRect().top) < 200);
   await phone.page.fill('#turma [name="name"]', 'Os Guris');
   await phone.page.selectOption('#turma [name="day"]', 'Sábado');
@@ -147,6 +147,33 @@ async function checkScreen(screen) {
   await context.close();
 }
 
+async function checkPour() {
+  const { context, page, problems } = await openPage(SCREENS[1]);
+  await page.click('[data-age="yes"]');
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').filter(({ name }) => name.includes('/servir/')).length) <= 1, true, 'a cena baixou antes da hora'); // só a imagem final do HTML
+  const goTo = (part) => page.evaluate((value) => {
+    const section = document.querySelector('.pour');
+    const stage = document.querySelector('.pour__stage');
+    scrollTo(0, section.offsetTop - parseFloat(getComputedStyle(stage).top) + (section.offsetHeight - stage.offsetHeight) * value);
+  }, part);
+  const picture = () => page.locator('.pour canvas').evaluate((canvas) => canvas.toDataURL('image/webp', .3));
+  await goTo(0);
+  await page.waitForFunction(() => performance.getEntriesByType('resource').filter(({ name }) => name.includes('/servir/')).length === 60);
+  await page.waitForTimeout(300);
+  const seen = [];
+  for (const part of [0, .5, 1, 0]) { await goTo(part); await page.waitForTimeout(150); seen.push(await picture()); }
+  assert.equal(new Set(seen).size, 3, 'a cena não acompanha a rolagem');
+  assert.equal(seen[0], seen[3], 'a cena não volta');
+  assert.deepEqual(problems, []);
+  await context.close();
+
+  // Menos movimento: só a imagem final, sem altura extra.
+  const calm = await openPage(SCREENS[1], { reducedMotion: 'reduce' });
+  assert.equal(await calm.page.locator('.pour.is-live').count(), 0);
+  assert.ok(await calm.page.locator('.pour img').evaluate((image) => image.getBoundingClientRect().height > 200));
+  await calm.context.close();
+}
+
 async function checkSearch() {
   const { context, page, problems } = await openPage(SCREENS[1]);
   await page.click('[data-age="yes"]');
@@ -209,6 +236,7 @@ const queue = [
   ...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]),
   ['Copiar endereço', checkCopy],
   ['Convite da turma', checkCrewInvite],
+  ['Garrafa que serve', checkPour],
   ['Busca', checkSearch],
   ['Lista', checkList],
   ['Sem JavaScript', checkWithoutScript],

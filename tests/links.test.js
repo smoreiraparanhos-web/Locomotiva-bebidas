@@ -5,6 +5,7 @@ import { activeCampaigns } from '../js/modules/campaign-schedule.js';
 import { inviteText, whenText } from '../js/modules/crew-invite-text.js';
 import { listMessage } from '../js/modules/drink-list-text.js';
 import { openingStatus } from '../js/modules/opening-status.js';
+import { loadOrder, nearestLoaded, sceneProgress } from '../js/modules/pour-frames.js';
 import { matches } from '../js/modules/search-text.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
 
@@ -62,4 +63,16 @@ test('aberto ou fechado respeita a madrugada, a virada do dia e o feriado', () =
   assert.equal(at('2027-01-11T00:00:00-03:00'), 'fechado, abre hoje às 13h');
   assert.equal(at('2027-01-12T02:00:00Z'), 'aberto, até a meia-noite'); // 23h de segunda, em outro fuso
   assert.equal(openingStatus(STORE.hours, new Date('2026-12-25T15:00:00-03:00')).holiday, true);
+});
+
+test('a rolagem escolhe o quadro da cena, mesmo com quadros ainda chegando', () => {
+  const at = (sectionTop, stageTop) => sceneProgress({ top: sectionTop, height: 2600 }, { top: stageTop, height: 600 });
+  assert.equal(at(300, 300), 0);
+  assert.equal(at(-900, 100), .5);
+  assert.equal(at(-2400, -400), 1);
+  const order = loadOrder(60);
+  assert.deepEqual([...order].sort((a, b) => a - b), Array.from({ length: 60 }, (_, index) => index));
+  assert.deepEqual(order.slice(0, 3), [0, 8, 16]);
+  assert.equal(nearestLoaded([0, 8, 16], 13), 16);
+  assert.equal(nearestLoaded([], 13), -1);
 });
