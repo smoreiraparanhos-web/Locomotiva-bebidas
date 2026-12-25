@@ -1,5 +1,10 @@
 # Mudanças
 
+## 8.1.1
+
+- As garrafas entram nas cenas da abertura, das categorias e do convite, ao lado dos copos.
+- O reflexo termina em preto, sem linha de corte.
+
 ## 8.1.0
 
 - Fotos de produto nítidas nas bebidas (origem de cada uma em `docs/FONTES-FOTOS.md`).

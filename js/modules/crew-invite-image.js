@@ -30,8 +30,8 @@ export function drawInvite(canvas, { name, when }) {
   if (glasses.naturalWidth) {
     // "lighten" deixa passar só os copos: o preto da imagem some no preto do fundo.
     ctx.globalCompositeOperation = 'lighten';
-    const w = 760;
-    ctx.drawImage(glasses, width - w + 10, 535, w, w * glasses.naturalHeight / glasses.naturalWidth);
+    const w = 650;
+    ctx.drawImage(glasses, width - w - 20, 520, w, w * glasses.naturalHeight / glasses.naturalWidth);
     ctx.globalCompositeOperation = 'source-over';
   }
 

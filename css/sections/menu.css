@@ -15,7 +15,7 @@
 .shelf__head h3 { position: relative; z-index: 1; font-size: clamp(4.5rem, 9.5vw, 9.5rem); line-height: .8; color: var(--gold); }
 @media (min-width: 56.01rem) { .shelf__head { position: sticky; top: 9rem; } }
 .shelf__head { mix-blend-mode: lighten; } /* some o preto da imagem no preto da página */
-.shelf__head img { margin-top: -1rem; }
+.shelf__head img { margin-top: .75rem; }
 .shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.8rem 1.1rem; }
 
 /* Durante a busca, só as bebidas encontradas. */
@@ -29,8 +29,8 @@
   .shelf, .shelf:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-top: 2.5rem; }
   .shelf:nth-of-type(even) .shelf__head { order: 0; }
   /* No celular o nome da categoria e o copo dividem a mesma faixa. */
-  .shelf__head { display: grid; grid-template-columns: 1fr minmax(0, 46%); align-items: end; }
-  .shelf__head h3 { font-size: clamp(3.6rem, 17.5vw, 9rem); margin-right: -3rem; }
+  .shelf__head { display: grid; grid-template-columns: 1fr minmax(0, 42%); align-items: end; }
+  .shelf__head h3 { font-size: clamp(3.4rem, 16vw, 9rem); margin-right: -3rem; }
   .shelf__head img { max-height: 13rem; width: 100%; object-fit: contain; object-position: right bottom; margin: 0; }
   .menu.is-searching .shelf__head { display: block; }
   .shelf__list { grid-template-columns: repeat(auto-fill, minmax(6.1rem, 1fr)); gap: 1.5rem .7rem; }
