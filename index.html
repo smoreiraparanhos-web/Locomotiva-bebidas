@@ -55,6 +55,13 @@
     "addressRegion": "RS",
     "addressCountry": "BR"
   },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "10:00", "closes": "00:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "13:00", "closes": "00:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "13:00", "closes": "02:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "14:00", "closes": "04:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "18:00", "closes": "04:00" }
+  ],
   "hasMenu": "https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/#cardapio",
   "hasMap": "https://www.google.com/maps/search/?api=1&query=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS",
   "sameAs": ["https://www.instagram.com/locomotivabebidas/"]
@@ -95,6 +102,7 @@
       <div class="hero__text">
         <h1>Lugar de <em>gente feliz</em></h1>
         <p>Cerveja, destilado, sinuca e narguilé no Centro de Eldorado do Sul.</p>
+        <a class="hero__status" href="#horario"><span data-open-status>Aberto todos os dias</span></a>
         <div class="hero__actions"><a class="button button--gold" href="#cardapio">Ver o cardápio</a><a class="button button--line hero__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a></div>
       </div>
       <img class="hero__glasses" src="assets/images/copos/abertura.webp" srcset="assets/images/copos/abertura-800.webp 800w, assets/images/copos/abertura.webp 1120w" sizes="(max-width: 56rem) 100vw, 56vw" width="1120" height="1120" fetchpriority="high" alt="Garrafas de Polar, Black Label e Tanqueray atrás de dois copos de cerveja, um de whisky com gelo e uma taça de gin, sobre um balcão preto.">
@@ -324,22 +332,37 @@
     <div class="wrap">
       <h2 id="onde-titulo">Av. Emancipação, <em>417</em> <span>Centro, Eldorado do Sul, RS</span></h2>
       <div class="place__grid">
-        <div class="place__routes">
-          <h3>Escolha como chegar</h3>
-          <div class="place__actions">
-            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">A pé</a>
-            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">De ônibus</a>
-            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">De carro</a>
-            <a class="button button--line" href="https://waze.com/ul?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
-          </div>
-          <p>A rota começa no lugar onde você está. Se for beber, não dirija: volte de carona, de ônibus ou por aplicativo.</p>
+        <div class="hours" id="horario">
+          <h3>Horário</h3>
+          <table>
+            <caption class="visually-hidden">Horário de funcionamento por dia da semana</caption>
+            <tbody>
+              <tr data-days="1"><th scope="row">Segunda</th><td>13h à meia-noite</td></tr>
+              <tr data-days="2 3 4"><th scope="row">Terça a quinta</th><td>13h às 2h</td></tr>
+              <tr data-days="5"><th scope="row">Sexta</th><td>14h às 4h</td></tr>
+              <tr data-days="6"><th scope="row">Sábado</th><td>18h às 4h</td></tr>
+              <tr data-days="0"><th scope="row">Domingo</th><td>10h à meia-noite</td></tr>
+            </tbody>
+          </table>
+          <p>Em feriado, o horário pode mudar. <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Vocês abrem no feriado? Em qual horário?">Confirme no WhatsApp</a>.</p>
         </div>
-        <dl class="place__facts">
-          <div><dt>Endereço</dt><dd>Av. Emancipação, 417, Centro <button type="button" data-copy hidden><span aria-live="polite">Copiar o endereço</span></button></dd></div>
-          <div><dt>Horário</dt><dd><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Vocês estão abertos hoje? Até que horas?">Pergunte se está aberto hoje</a></dd></div>
-          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva.">(51) 98044-3213</a></dd></div>
-          <div><dt>Convite</dt><dd><a href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva? Av. Emancipação, 417, Centro, Eldorado do Sul. Como chegar: https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Emancipacao+417+Eldorado+do+Sul+RS">Enviar a localização no grupo</a></dd></div>
-        </dl>
+        <div>
+          <div class="place__routes">
+            <h3>Escolha como chegar</h3>
+            <div class="place__actions">
+              <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">A pé</a>
+              <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">De ônibus</a>
+              <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">De carro</a>
+              <a class="button button--line" href="https://waze.com/ul?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
+            </div>
+            <p>A rota começa no lugar onde você está. Se for beber, não dirija: volte de carona, de ônibus ou por aplicativo.</p>
+          </div>
+          <dl class="place__facts">
+            <div><dt>Endereço</dt><dd>Av. Emancipação, 417, Centro <button type="button" data-copy hidden><span aria-live="polite">Copiar o endereço</span></button></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vim pelo site da Locomotiva.">(51) 98044-3213</a></dd></div>
+            <div><dt>Convite</dt><dd><a href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva? Av. Emancipação, 417, Centro, Eldorado do Sul. Como chegar: https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Emancipacao+417+Eldorado+do+Sul+RS">Enviar a localização no grupo</a></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="map" data-map="https://www.google.com/maps?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;z=16&amp;hl=pt-BR&amp;output=embed"><button class="map__load" type="button"><b>Ver no mapa</b><span>O Google Maps abre aqui na página</span></button></div>
     </div>

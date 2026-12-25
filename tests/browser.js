@@ -87,6 +87,8 @@ async function checkScreen(screen) {
   await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
 
+  assert.match(await page.locator('[data-open-status]').textContent(), /^(Aberto agora, até|Fechado agora, abre|Feriado:)/);
+
   // "Como chegar" à vista na chegada, sem a barra de baixo por cima.
   await page.evaluate(() => document.fonts.ready);
   const go = await page.locator('.hero__go').boundingBox();

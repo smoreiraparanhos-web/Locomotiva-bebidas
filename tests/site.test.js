@@ -49,6 +49,14 @@ test('telefone e endereço são iguais no HTML, no JSON-LD e em store.js', () =>
   assert.equal(business.telephone, `+${STORE.whatsapp}`);
   assert.equal(business.address.streetAddress, STORE.address.street);
   assert.equal(business.address.addressLocality, STORE.address.city);
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const spoken = (clock) => (clock === '00:00' ? 'à meia-noite' : `às ${Number(clock.slice(0, 2))}h`);
+  STORE.hours.forEach(({ opens, closes }, day) => {
+    const listed = business.openingHoursSpecification.filter(({ dayOfWeek }) => dayOfWeek.includes(names[day]));
+    assert.deepEqual(listed.map((item) => [item.opens, item.closes]), [[opens, closes]], names[day]);
+    const [, shown] = html.match(new RegExp(`data-days="[^"]*${day}[^"]*">.*?<td>(.*?)</td>`));
+    assert.equal(shown, `${Number(opens.slice(0, 2))}h ${spoken(closes)}`, names[day]);
+  });
   assert.deepEqual(business.sameAs, [STORE.instagram]);
   assert.ok(html.includes(STORE.address.street) && html.includes(STORE.phoneDisplay));
 });

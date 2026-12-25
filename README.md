@@ -40,9 +40,9 @@ Coloque o arquivo em `assets/images/photos/` e troque o nome no `index.html`. `n
 
 Preencha `data/campaigns.js` (há um exemplo no arquivo). A seção aparece no início do prazo e some no fim, sozinha.
 
-### Trocar telefone ou endereço
+### Trocar telefone, endereço ou horário
 
-Em `data/store.js` e no `index.html`. Se um dos dois ficar para trás, `npm test` avisa.
+Em `data/store.js` e no `index.html` (o horário aparece na tabela e no JSON-LD). Se um dos dois ficar para trás, `npm test` avisa.
 
 ## Estrutura
 

@@ -1,5 +1,10 @@
 # Mudanças
 
+## 8.2.0
+
+- Horário de cada dia na localização e nos dados que o Google lê.
+- A abertura diz se está aberto agora, até que horas ou quando abre; em feriado nacional, pede para confirmar.
+
 ## 8.1.1
 
 - As garrafas entram nas cenas da abertura, das categorias e do convite, ao lado dos copos.

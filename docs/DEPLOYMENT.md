@@ -22,4 +22,4 @@ O site ajuda, mas na busca local quem decide é o Perfil da Empresa. Em ordem de
 2. **Avaliações**: pedir a clientes de verdade, com o link do perfil. Só depois faz sentido mostrar avaliações no site.
 3. **Search Console**: cadastrar o endereço e enviar `sitemap.xml` à mão (por causa da subpasta).
 4. **Instagram**: pôr o endereço do site na bio.
-5. **Horário no site**: quando confirmado, incluir em `index.html` (seção "Eldorado do Sul") e no JSON-LD, como `openingHoursSpecification`.
+5. **Horário no site**: ao mudar, atualizar `data/store.js`, a tabela e o JSON-LD do `index.html`, e a ficha no Google. `npm test` acusa se os três primeiros não baterem.

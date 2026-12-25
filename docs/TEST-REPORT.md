@@ -40,7 +40,7 @@ Meta do Google para o LCP: até 2,5 s.
 ## Checklist de entrega: depende da loja
 
 - [ ] Preço de Tanqueray London Dry, Tanqueray Malacca e Skyy cereja
-- [ ] Horário de funcionamento
+- [x] Horário de funcionamento (ficha da loja no Google, 25/12/2026)
 - [ ] Fotos do salão, da sinuca, da fachada e da turma, com autorização
 - [ ] Como funciona a sinuca e a sessão de narguilé
 - [ ] Arquivo oficial do logotipo

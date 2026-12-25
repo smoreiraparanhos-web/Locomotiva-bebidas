@@ -3,14 +3,20 @@
 .hero h1 { font-size: clamp(5rem, 9.8vw, 10.5rem); line-height: .8; }
 .hero h1 em { display: block; }
 .hero p { max-width: 22em; margin-top: 1.8rem; font-size: 1.25rem; line-height: 1.4; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+/* Aberto ou fechado: a bolinha acompanha o texto, que já diz tudo sozinho. */
+.hero__status { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .8rem; font-weight: 600; text-decoration: none; }
+.hero__status::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: var(--gold); }
+.hero__status:has([data-open-status='open'])::before { background: #4fc26b; }
+.hero__status:hover { text-decoration: underline; text-underline-offset: .2em; }
 /* O preto da imagem some no preto da página: só os copos ficam. */
 .hero__glasses { max-height: 38rem; object-fit: contain; mix-blend-mode: lighten; }
 @media (max-width: 56rem) {
   .hero__grid { grid-template-columns: minmax(0, 1fr); padding-top: 1.75rem; }
   .hero h1 { font-size: clamp(4rem, 21.8vw, 11rem); }
   .hero p { margin-top: 1rem; font-size: 1.125rem; }
-  .hero__actions { margin-top: 1.2rem; }
+  .hero__status { margin-top: .4rem; }
+  .hero__actions { margin-top: .4rem; }
   .hero__actions .button { flex: 1; padding-inline: .75rem; }
   .hero__glasses { margin: 1.2rem auto 0; }
 }
