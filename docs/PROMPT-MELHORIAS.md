@@ -14,7 +14,6 @@ Quem visita: maior de 18 anos, de Eldorado do Sul, no celular, saindo do
 serviço e decidindo com a turma aonde ir.
 
 Pontos de partida. Confira se ainda valem:
-- O horário não aparece no site.
 - Não há foto do salão, da fachada nem da turma.
 - Não há medição de cliques em "Como chegar" e "Convidar a turma".
 
@@ -40,7 +39,6 @@ Abra um pull request com as telas de antes e depois. Não faça merge.
 
 Isto destrava mais resultado do que qualquer efeito visual:
 
-- Horário de cada dia da semana.
 - Fotos do salão, da sinuca, do neon, da fachada e da turma, com autorização.
 - Como funciona a sinuca e a sessão de narguilé: valor, espera, reserva.
 - Eventos e jogos no telão, para a seção "Na programação".

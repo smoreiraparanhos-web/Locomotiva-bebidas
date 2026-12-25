@@ -4,6 +4,7 @@ import { STORE } from '../data/store.js';
 import { activeCampaigns } from '../js/modules/campaign-schedule.js';
 import { inviteText, whenText } from '../js/modules/crew-invite-text.js';
 import { listMessage } from '../js/modules/drink-list-text.js';
+import { openingStatus } from '../js/modules/opening-status.js';
 import { matches } from '../js/modules/search-text.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
 
@@ -49,4 +50,16 @@ test('busca ignora acento, maiúscula e apóstrofo, e exige todas as palavras', 
   assert.ok(matches('POLAR latao', 'Cervejas Cerveja Polar, latão'));
   assert.ok(matches('ballantines', 'Whisky Ballantine’s, 12 anos'));
   assert.ok(!matches('polar gin', 'Cervejas Cerveja Polar, latão'));
+});
+
+test('aberto ou fechado respeita a madrugada, a virada do dia e o feriado', () => {
+  const at = (date) => { const { open, detail } = openingStatus(STORE.hours, new Date(date)); return `${open ? 'aberto' : 'fechado'}, ${detail}`; };
+  assert.equal(at('2027-01-08T13:59:00-03:00'), 'fechado, abre hoje às 14h'); // sexta
+  assert.equal(at('2027-01-08T14:00:00-03:00'), 'aberto, até as 4h');
+  assert.equal(at('2027-01-09T03:59:00-03:00'), 'aberto, até as 4h'); // madrugada de sábado ainda é a sexta
+  assert.equal(at('2027-01-09T04:00:00-03:00'), 'fechado, abre hoje às 18h');
+  assert.equal(at('2027-01-10T23:59:00-03:00'), 'aberto, até a meia-noite'); // domingo
+  assert.equal(at('2027-01-11T00:00:00-03:00'), 'fechado, abre hoje às 13h');
+  assert.equal(at('2027-01-12T02:00:00Z'), 'aberto, até a meia-noite'); // 23h de segunda, em outro fuso
+  assert.equal(openingStatus(STORE.hours, new Date('2026-12-25T15:00:00-03:00')).holiday, true);
 });

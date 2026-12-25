@@ -25,3 +25,13 @@
 .footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .footer p { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; }
 @media (max-width: 56rem) { .footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); } .footer .wrap { grid-template-columns: 1fr; } }
+
+/* Horário: o dia de hoje fica em dourado. */
+.hours table { width: 100%; margin-top: .6rem; border-collapse: collapse; }
+.hours tr { border-bottom: 1px solid var(--line); }
+.hours th, .hours td { padding-block: .7rem; font: 750 clamp(1.7rem, 2.5vw, 2.2rem)/1 var(--title); text-align: left; text-transform: uppercase; }
+.hours td { text-align: right; text-transform: none; font-variant-numeric: tabular-nums; }
+.hours .is-today { color: var(--gold); }
+.hours p { margin-top: 1rem; color: var(--muted); }
+.hours a { color: var(--white); text-decoration: underline; text-underline-offset: .2em; }
+.place__facts { margin-top: 1.4rem; }
