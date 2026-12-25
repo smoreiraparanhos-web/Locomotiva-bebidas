@@ -112,7 +112,8 @@ def render(index):
             for s in range(seg): bm.faces.new((a[s], a[(s + 1) % seg], b[(s + 1) % seg], b[s]))
         bm.faces.new(rings[0]); bm.faces.new(rings[-1])
         env['add']('fio', bm, glass('fio', ior=1.34, absorb=env['GOLD'], density=5))
-        env['plate'](.05, 0, .34, 1.2, 2.35, 9, env['WARM'])
+        # Atrás da placa do copo: na mesma posição, o Cycles alternava qual aparece e a cerveja manchava.
+        env['plate'](.05, .12, .34, 1.2, 2.35, 9, env['WARM'])
 
     env['plate'](0, 0, .5, .12, 1.55, 1.6 + 10.4 * fill, env['WARM']); env['studio'](.3, 2.5, 1.5)
     env['camera']((.98, -11.5, 2.2), (.98, 0, 2.0), 86, (.1, -.3, 1.2), 5.6)
