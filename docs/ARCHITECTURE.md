@@ -15,17 +15,20 @@ Os módulos de tela exportam uma função `init…`. O `main.js` chama cada um i
 
 ## O cardápio
 
-As bebidas ficam no `index.html`: a fila de fotos (`.lineup`) e a lista de nomes (`.list`) de cada tipo. Estão no HTML, não em um arquivo de dados, para o Google ler os nomes e a página não depender de script.
+As bebidas ficam no `index.html`, uma por `<li class="drink">`. Estão no HTML, não em um arquivo de dados, para o Google ler os nomes e a página funcionar sem script.
 
-## O emblema
+- **Busca** (`search.js`): esconde o que não combina com o texto. `search-text.js` tira acento e maiúscula, então "ciroc" encontra "Cîroc". Quando nada combina, oferece perguntar no WhatsApp.
+- **Lista** (`drink-list.js`): guarda no navegador só o código e a quantidade. O nome vem sempre do HTML; se a bebida sair do cardápio, sai da lista. `drink-list-text.js` monta a mensagem única.
 
-É um SVG dentro do HTML. O texto em curva usa `<textPath>`, então continua sendo texto: fica nítido em qualquer tela e muda sem refazer imagem.
+## O convite da turma
 
-## O rótulo da turma
+Três arquivos, um trabalho cada: `crew-invite-text.js` monta os textos, `crew-invite-image.js` desenha a imagem em um canvas de 1080 × 1350 e `crew-invite.js` liga o formulário ao envio. Nada vai para servidor.
 
-Três arquivos, um trabalho cada: `crew-label-text.js` monta os textos, `crew-label-image.js` desenha a imagem em um canvas de 1080 × 1350 e `crew-label.js` liga o formulário ao envio. Nada vai para servidor.
+O envio usa a Web Share API com arquivo. Onde o aparelho não aceita, o botão "Enviar no grupo" some e fica "Baixar a imagem". Sem JavaScript, a seção não aparece e "Convidar a turma" manda um convite em texto.
 
-O canvas não escreve em curva; `curvedText` põe letra por letra sobre a elipse. O envio usa a Web Share API com arquivo. Onde o aparelho não aceita, o botão "Enviar no grupo" some e fica "Baixar a imagem". Sem JavaScript, a seção não aparece e "Convidar a turma" manda um convite em texto.
+## Os copos
+
+São imagens em 3D feitas com o Blender por `tools/assets/copos.py`: vidro, gelo e líquido são geometria, e a luz é calculada. O site recebe só o WebP pronto, sem 3D no navegador.
 
 ## Outras decisões
 
@@ -37,4 +40,4 @@ O canvas não escreve em curva; `curvedText` põe letra por letra sobre a elipse
 
 ## Segurança
 
-Texto vindo de `data/campaigns.js` passa por `escapeHtml`. A CSP só aceita scripts do próprio site; o pequeno script do `<head>` é liberado por hash, e `npm test` acusa se um mudar sem o outro. Não há chave, senha ou formulário que envie dados. O navegador guarda só a confirmação de idade.
+Texto vindo de `data/campaigns.js` passa por `escapeHtml`. A CSP só aceita scripts do próprio site; o pequeno script do `<head>` é liberado por hash, e `npm test` acusa se um mudar sem o outro. Não há chave, senha ou formulário que envie dados. O navegador guarda só a confirmação de idade e a lista de bebidas.

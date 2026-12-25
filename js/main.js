@@ -1,13 +1,14 @@
 import { initAgeGate } from './modules/age-gate.js';
 import { initCampaigns } from './modules/campaigns.js';
 import { initCopyAddress } from './modules/copy-address.js';
-import { initCrewLabel } from './modules/crew-label.js';
-import { initDock } from './modules/dock.js';
+import { initCrewInvite } from './modules/crew-invite.js';
+import { initDrinkList } from './modules/drink-list.js';
 import { initMap } from './modules/map.js';
+import { initSearch } from './modules/search.js';
 import { initWhatsappLinks } from './modules/whatsapp-links.js';
 
 /* Um módulo com defeito não pode levar os outros junto. */
-[initWhatsappLinks, initAgeGate, initDock, initCampaigns, initCopyAddress, initCrewLabel, initMap].forEach((init) => {
+[initWhatsappLinks, initAgeGate, initSearch, initDrinkList, initCampaigns, initCopyAddress, initCrewInvite, initMap].forEach((init) => {
   try { init(); } catch (error) { console.error(error); }
 });
 

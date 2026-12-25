@@ -1,5 +1,5 @@
 /* Percurso real em navegador: npm run test:browser (ou node tests/browser.js Tablet, para rodar só um)
-   Sobe o servidor local e confere, em cinco telas, erros, layout, cardápio, mapa e links. */
+   Sobe o servidor local e confere, em cinco telas, erros, layout, cardápio, busca, lista, mapa e links. */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -40,7 +40,7 @@ async function checkCopy() {
   await context.close();
 }
 
-async function checkCrewLabel() {
+async function checkCrewInvite() {
   // Onde o aparelho não manda imagem: só o botão de baixar, e o arquivo tem o tamanho certo.
   const desktop = await openPage(SCREENS[3]);
   await desktop.context.addInitScript(() => { navigator.canShare = undefined; });
@@ -87,16 +87,23 @@ async function checkScreen(screen) {
   await page.waitForFunction(() => document.querySelector('#age-gate').open);
   await page.click('[data-age="yes"]');
 
-  // "Como chegar" à vista na chegada.
+  // "Como chegar" à vista na chegada, sem a barra de baixo por cima.
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('.top__go').click({ trial: true, timeout: 5000 });
-  const right = await page.locator('.top__go').evaluate((button) => button.getBoundingClientRect().right);
-  assert.ok(right <= screen.width - 12, `botão do topo cortado: vai até ${Math.round(right)}px`);
+  const go = await page.locator('.hero__go').boundingBox();
+  assert.ok(go.y + go.height < screen.height, 'como chegar fora da primeira tela');
+  await page.mouse.move(go.x + go.width / 2, go.y + go.height / 2);
+  assert.ok(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).matches('.hero__go'), [go.x + go.width / 2, go.y + go.height / 2]));
 
-  // As 32 bebidas inteiras: nenhuma garrafa passa da lateral.
-  const bottles = await page.locator('.lineup li').evaluateAll((items) => items.map((item) => item.getBoundingClientRect()).map(({ left, right }) => [left, right]));
-  assert.equal(bottles.length, 32);
-  bottles.forEach(([left, right]) => assert.ok(left >= 0 && right <= screen.width, `garrafa cortada: ${Math.round(left)} a ${Math.round(right)}`));
+  // As 32 bebidas inteiras: a foto cabe no cartão, em altura e largura, e o cartão cabe na tela.
+  await page.evaluate(() => document.querySelectorAll('.drink img').forEach((image) => { image.loading = 'eager'; }));
+  await page.waitForFunction(() => [...document.querySelectorAll('.drink img')].every((image) => image.complete));
+  const drinksBox = await page.locator('.drink').evaluateAll((items) => items.map((item) => {
+    const card = item.querySelector('.drink__photo').getBoundingClientRect();
+    const image = item.querySelector('img').getBoundingClientRect();
+    return { id: item.dataset.drink, left: card.left, right: card.right, spare: card.width - image.width };
+  }));
+  assert.equal(drinksBox.length, 32);
+  drinksBox.forEach(({ id, left, right, spare }) => assert.ok(left >= 0 && right <= screen.width && spare >= 0, `bebida cortada: ${id}`));
 
   // Imagens carregadas, sem rolagem lateral, alvos de toque.
   await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => { image.loading = 'eager'; }));
@@ -104,29 +111,26 @@ async function checkScreen(screen) {
   assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth).map((image) => image.src)), []);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'rolagem lateral');
   if (screen.touch) {
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('button, .button, .top a, .footer a, .list a, .place__facts a')]
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('button, .button, .top a, .tabs a, .footer a, .place__facts a')]
       .filter((element) => element.checkVisibility({ visibilityProperty: true }) && element.getBoundingClientRect().height < 43)
       .map((element) => element.textContent)), []);
   }
 
   // Link com número vai para a loja; link sem número é convite. Todos levam texto.
   const links = await page.locator('a[href*="whatsapp.com"]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
-  const drinks = await page.locator('#cardapio .list a').evaluateAll((anchors) => anchors.map((anchor) => [anchor.querySelector('b').textContent, anchor.href]));
-  assert.equal(drinks.length, 25);
-  drinks.forEach(([name, href]) => assert.ok(messageOf(href).includes(name), `mensagem sem o nome: ${name}`));
-  assert.equal(await page.locator('.lineup a[href*="phone="]').count(), 32);
+  const drinks = await page.locator('.drink a').evaluateAll((anchors) => anchors.map((anchor) => [anchor.querySelector('b').textContent, anchor.href]));
+  drinks.forEach(([name, href]) => assert.ok(messageOf(href).includes(name.split(' ')[0]), `mensagem sem o nome: ${name}`));
   links.forEach((href) => {
     const phone = new URL(href).searchParams.get('phone');
     assert.ok(messageOf(href));
     assert.ok(phone === null || phone === STORE.whatsapp, href);
   });
 
-  // A barra do celular some na abertura e aparece no resto da página.
-  if (screen.width <= 800) {
-    await page.locator('#casa-titulo').evaluate((title) => title.scrollIntoView());
-    await page.locator('.dock a').first().click({ trial: true, timeout: 5000 });
-    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('.dock')).visibility === 'hidden');
+  // Os atalhos levam à parte certa, sem o topo por cima do título.
+  for (const [link, title] of [['.tiles a[href="#gin"]', '#gin-titulo'], [screen.width <= 896 ? '.tabs a[href="#onde"]' : '.strip a[href="#onde"]', '#onde-titulo']]) {
+    await page.click(link);
+    const covered = await page.evaluate((selector) => document.querySelector(selector).getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom, title);
+    assert.ok(covered >= 0, `${title} atrás do topo: ${Math.round(covered)}px`);
   }
 
   // Mapa: nada do Google antes do toque.
@@ -141,10 +145,50 @@ async function checkScreen(screen) {
   await context.close();
 }
 
+async function checkSearch() {
+  const { context, page, problems } = await openPage(SCREENS[1]);
+  await page.click('[data-age="yes"]');
+  await page.fill('#busca', 'ciroc');
+  assert.equal(await page.locator('.drink:visible').count(), 2);
+  assert.equal(await page.locator('.menu__result').textContent(), '2 bebidas encontradas');
+  await page.fill('#busca', 'heineken <b>');
+  assert.equal(await page.locator('.drink:visible').count(), 0);
+  assert.match(messageOf(await page.locator('.menu__ask').getAttribute('href')), /Vocês têm heineken <b> hoje/);
+  // Um atalho de categoria desfaz a busca.
+  await page.click('.tabs a[href="#cardapio"]');
+  assert.equal(await page.locator('.drink:visible').count(), 32);
+  assert.equal(await page.inputValue('#busca'), '');
+  assert.deepEqual(problems, []);
+  await context.close();
+}
+
+async function checkList() {
+  const { context, page, problems } = await openPage(SCREENS[1]);
+  await page.click('[data-age="yes"]');
+  await page.click('.tabs [data-open-list]');
+  assert.ok(await page.locator('[data-list-empty]').isVisible());
+  assert.ok(!(await page.locator('[data-list-send]').isVisible()));
+  await page.click('[data-close-list]');
+  for (const id of ['polar-latao', 'polar-latao', 'licor-43']) await page.click(`[data-drink="${id}"] .drink__add`);
+  assert.equal(await page.locator('.tabs [data-count]').textContent(), '3');
+  await page.reload(); // continua depois de recarregar
+  await page.click('.tabs [data-open-list]');
+  const message = async () => messageOf(await page.locator('[data-list-send]').getAttribute('href'));
+  assert.match(await message(), /2x Cerveja Polar, latão\n1x Licor 43, original\n/);
+  await page.click('[data-id="licor-43"] [data-step="-1"]');
+  assert.ok(!(await message()).includes('Licor'));
+  await page.click('[data-list-clear]');
+  assert.ok(await page.locator('[data-list-empty]').isVisible());
+  assert.deepEqual(problems, []);
+  await context.close();
+}
+
 async function checkWithoutScript() {
   const { context, page } = await openPage(SCREENS[1], { javaScriptEnabled: false });
-  assert.ok(await page.locator('.spirits').isVisible(), 'cardápio sem JavaScript');
-  assert.ok(await page.locator('.top__go').isVisible());
+  assert.equal(await page.locator('.drink a:visible').count(), 32, 'cardápio sem JavaScript');
+  assert.ok(await page.locator('.hero__go').isVisible());
+  // Nada que dependa de JavaScript pode aparecer sem funcionar.
+  assert.equal(await page.locator('.js-only:visible, .drink__add:visible').count(), 0);
   await context.close();
 }
 
@@ -160,7 +204,9 @@ async function checkNotFound() {
 const queue = [
   ...SCREENS.map((screen) => [screen.name, () => checkScreen(screen)]),
   ['Copiar endereço', checkCopy],
-  ['Rótulo da turma', checkCrewLabel],
+  ['Convite da turma', checkCrewInvite],
+  ['Busca', checkSearch],
+  ['Lista', checkList],
   ['Sem JavaScript', checkWithoutScript],
   ['Página 404', checkNotFound],
 ].filter(([name]) => name.includes(process.argv[2] ?? ''));

@@ -2,32 +2,37 @@
 
 ## Ideia central
 
-**O site é o rótulo da Locomotiva.** A abertura é o rótulo da frente, o cardápio é a lista da casa, a seção da sinuca e do narguilé usa o papel recortado do verso da garrafa. O público tem 18 anos ou mais.
+**Cardápio de bar em forma de aplicativo.** Preto de verdade, copos grandes com luz de estúdio e letra condensada em branco e dourado. A organização é a de um aplicativo de bebidas: endereço e busca no topo, atalhos por categoria, prateleiras e uma lista que vira mensagem. O público tem 18 anos ou mais.
 
-O emblema é um desenho feito para o site, não o logotipo oficial. Quando a loja mandar o arquivo do logotipo, ele deve substituir o emblema.
+A referência de uso é o aplicativo de entrega que o cliente já conhece. A marca, as cores e os desenhos dele não são copiados.
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--red` / `--red-deep` | `#b3151d` / `#860b13` | Fundo do rótulo |
-| `--paper` | `#f6e7c1` | Papel: cardápio, sinuca e narguilé, rótulo da turma, rodapé |
-| `--wine` | `#6e0910` | Tinta sobre o papel |
-| `--gold` | `#e6b54a` | Molduras, ação principal, número 417 |
-| `--bottle` | `#0d3323` | Vidro da garrafa: destilados |
-| `--ink` | `#3a2413` | Texto corrido sobre o papel |
+| `--black` | `#080706` | Fundo da página |
+| `--surface` | `#171411` | Cartões, campos, painéis |
+| `--line` | `#37302a` | Divisórias |
+| `--white` | `#f6f2ea` | Títulos e texto |
+| `--muted` | `#b8aea1` | Texto de apoio |
+| `--gold` | `#e8b33c` | Categorias, segunda parte dos títulos, ação principal, contador |
+
+A cor vem das bebidas. A interface só tem o dourado.
 
 ## Tipografia
 
-- **Pirata One**: nome, títulos e o número 417. Só em tamanho grande.
-- **Antonio**: caixa alta em nomes de bebidas, botões e textos do rótulo.
-- **Alegreya**: texto corrido.
+- **Sofia Sans Extra Condensed**, peso 750 a 900, caixa alta: títulos e nomes de bebidas.
+- **Sofia Sans**: todo o resto.
 
 ## Peças
 
-- `.frame`: moldura dupla dourada.
-- `.paper`: papel com os cantos recortados em curva (`mask`).
-- `.lineup`: bebidas em fila. Todo recorte tem 720 px de altura e nenhuma sobra lateral; `--h` define a altura da fila e as bebidas mantêm a proporção entre si.
+- `.drink`: tocar na bebida pergunta no WhatsApp; o + coloca na lista. `--zoom` aumenta latas e garrafas baixas, para não sumirem no cartão.
+- `.shelf`: o copo de um lado, as bebidas do outro; os lados se alternam no computador, e o copo acompanha a rolagem.
+- `.list`: painel na lateral no computador, folha que sobe da base no celular.
+- `.tabs`: barra de baixo do celular.
+- Copos: imagem com fundo preto e `mix-blend-mode: lighten`, então só o copo aparece sobre a página.
+
+As fotos dos destilados foram feitas sob luz roxa. O CSS reduz a saturação e clareia; a foto original continua intocada.
 
 ## Textos
 
@@ -42,4 +47,4 @@ Não há animação.
 
 ## Acessibilidade
 
-Alvos de 44 px, foco visível. O emblema é um SVG com descrição em texto; o nome da casa é lido como título da página.
+Alvos de 44 px, foco visível, contagem da busca anunciada para leitor de tela. O que depende de JavaScript usa `.js-only` e some sem ele.

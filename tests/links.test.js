@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { STORE } from '../data/store.js';
 import { activeCampaigns } from '../js/modules/campaign-schedule.js';
-import { inviteText, whenText } from '../js/modules/crew-label-text.js';
+import { inviteText, whenText } from '../js/modules/crew-invite-text.js';
+import { listMessage } from '../js/modules/drink-list-text.js';
+import { matches } from '../js/modules/search-text.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
 
 test('link aponta para o número da loja e preserva o texto', () => {
@@ -27,11 +29,23 @@ test('convite para amigos não leva número: quem envia escolhe o destino', () =
   assert.equal(link.searchParams.get('text'), 'Bora na Locomotiva hoje?');
 });
 
-test('rótulo da turma: hora por extenso e convite com endereço e rota', () => {
+test('convite da turma: hora por extenso e convite com endereço e rota', () => {
   assert.equal(whenText('Sexta', '20:00'), 'Sexta, 20h');
   assert.equal(whenText('Hoje', '09:30'), 'Hoje, 9h30');
   assert.equal(whenText('Hoje', ''), 'Hoje');
   const text = inviteText('Turma do Zé', 'Sexta, 20h');
   assert.ok(text.startsWith('Encontro marcado: Turma do Zé na Locomotiva. Sexta, 20h.'));
   assert.ok(text.includes(STORE.address.street) && text.includes('https://www.google.com/maps/dir/'));
+});
+
+test('lista vira uma mensagem só, com quantidade e pergunta', () => {
+  const text = listMessage([{ amount: 2, label: 'Cerveja Polar, latão' }, { amount: 1, label: 'Gin Beefeater, London Dry, 750 ml' }]);
+  assert.deepEqual(text.split('\n').slice(1), ['2x Cerveja Polar, latão', '1x Gin Beefeater, London Dry, 750 ml', 'O que vocês têm hoje e qual é o preço?']);
+});
+
+test('busca ignora acento, maiúscula e apóstrofo, e exige todas as palavras', () => {
+  assert.ok(matches('ciroc', 'Vodka Vodka Cîroc, Snap Frost'));
+  assert.ok(matches('POLAR latao', 'Cervejas Cerveja Polar, latão'));
+  assert.ok(matches('ballantines', 'Whisky Ballantine’s, 12 anos'));
+  assert.ok(!matches('polar gin', 'Cervejas Cerveja Polar, latão'));
 });

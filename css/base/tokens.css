@@ -1,18 +1,17 @@
 /* Design tokens. Ver docs/DESIGN-SYSTEM.md */
 :root {
-  --red: #b3151d;
-  --red-deep: #860b13;
-  --wine: #6e0910;         /* tinta sobre o papel */
-  --gold: #e6b54a;
-  --paper: #f6e7c1;
-  --bottle: #0d3323;       /* vidro da garrafa */
-  --ink: #3a2413;
+  --black: #080706;
+  --surface: #171411;      /* prateleira, campos, painéis */
+  --line: #37302a;
+  --white: #f6f2ea;
+  --muted: #b8aea1;
+  --gold: #e8b33c;
 
-  --name: 'Pirata One', 'Old English Text MT', serif;
-  --caps: 'Antonio', 'Arial Narrow', sans-serif;
-  --text: 'Alegreya', Georgia, serif;
+  --title: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --text: 'Sofia Sans', system-ui, sans-serif;
 
-  --gutter: clamp(1.25rem, 5vw, 6rem);
-  --section: clamp(4rem, 7.5vw, 7.5rem);
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --section: clamp(4rem, 8vw, 8rem);
+  --radius: .5rem;
 }
-/* Ponto de quebra: 50rem. */
+/* Ponto de quebra: 56rem. */

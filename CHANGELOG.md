@@ -1,5 +1,14 @@
 # Mudanças
 
+## 8.0.0 (dezembro de 2026)
+
+Cardápio de bar em forma de aplicativo, a partir da referência enviada pelo dono.
+
+- Visual preto, com copos em 3D e letra condensada em branco e dourado.
+- Topo com endereço e busca, atalhos por categoria e barra de baixo no celular.
+- Botão + em cada bebida; a lista vira uma mensagem só no WhatsApp.
+- O rótulo da turma vira o convite da turma, no visual novo.
+
 ## 7.0.0 (dezembro de 2026)
 
 O site vira o rótulo da Locomotiva, visual escolhido pelo dono entre três caminhos.

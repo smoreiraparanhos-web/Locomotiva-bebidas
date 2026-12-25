@@ -1,6 +1,0 @@
-.age-gate { margin: auto; width: min(100% - 2rem, 27rem); padding: 3rem 2rem 2.4rem; border: 0; background: var(--paper); color: var(--wine); text-align: center; }
-.age-gate::before { content: ''; position: absolute; inset: .6rem; border: 2px solid var(--wine); pointer-events: none; }
-.age-gate::backdrop { background: rgb(62 4 9 / .9); }
-.age-gate h2 { margin-bottom: .7rem; font-size: 3.8rem; }
-.age-gate__actions { position: relative; display: grid; gap: .6rem; margin-top: 1.5rem; }
-.age-gate .button--gold { background: var(--wine); color: var(--paper); }

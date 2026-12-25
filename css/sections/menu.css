@@ -1,40 +1,38 @@
-/* Cardápio: a lista da casa, no papel do rótulo. */
-.menu { padding: var(--section) 0 0; background: var(--paper); color: var(--wine); }
-.menu h2 { text-align: center; }
-.menu__hint { max-width: 30em; margin: 1rem auto 0; text-align: center; color: var(--ink); }
-.beers { --h: min(23.5rem, 25vw); --gap: min(.5rem, .5vw); margin-top: 2.4rem; border-bottom: 3px solid var(--wine); }
-.list { margin-top: 1.4rem; }
-.list li { border-bottom: 3px dotted color-mix(in srgb, var(--wine) 55%, transparent); }
-.list a { display: flex; align-items: baseline; gap: .8rem; min-height: 2.75rem; padding-top: .55rem; text-decoration: none; }
-.list a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-.list .icon { align-self: center; width: 1.25rem; height: 1.25rem; }
-.list b { white-space: nowrap; font: 700 1.75rem/1.35 var(--caps); letter-spacing: .02em; text-transform: uppercase; }
-.list span { margin-left: auto; text-align: right; color: var(--ink); }
-.list--beers { columns: 2; column-gap: 5rem; padding-bottom: 4.5rem; }
-.list--beers li { break-inside: avoid; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.4rem, 1.2vw, 1.1rem); }
+.tiles a { display: flex; align-items: center; gap: 1rem; height: 7rem; padding: 0 1rem; overflow: hidden; border-radius: var(--radius); background: var(--surface); font: 800 clamp(1.7rem, 2.6vw, 2.4rem)/1 var(--title); text-transform: uppercase; text-decoration: none; }
+.tiles a:hover { background: var(--gold); color: var(--black); }
+.tiles img { width: auto; height: 5.6rem; }
+.menu__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding-top: var(--section); }
+.menu__head p { max-width: 30em; color: var(--muted); }
+.menu__result:not(:empty) { margin-top: 1.5rem; font-size: 1.25rem; }
+.menu__ask { margin-top: 1rem; }
 
-.spirits { padding-block: calc(var(--section) * .8) var(--section); background: var(--bottle); color: var(--paper); }
-.spirits h3 { margin-top: 1.1rem; color: var(--gold); }
-.spirits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.6rem 3.5rem; margin-top: 2.6rem; }
-.spirits .lineup { --h: min(20rem, 21.5vw); margin-top: calc(var(--h) * -.13); border-bottom: 3px solid var(--gold); }
-.spirits .list { columns: 2; column-gap: 2rem; margin-top: .3rem; }
-.spirits .list li { break-inside: avoid; border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
-.spirits .list a { display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; padding-block: .45rem .35rem; }
-.spirits .list .icon { grid-area: 1 / 2 / span 2; color: var(--gold); }
-.spirits .list b { white-space: normal; display: block; font-size: 1.45rem; line-height: 1.2; }
-.spirits .list span { margin: 0; text-align: left; color: inherit; font-size: 1.125rem; }
-.menu__note { margin-top: 2.6rem; text-align: center; }
+/* Cada prateleira: a imagem grande do copo de um lado, as bebidas do outro. */
+.shelf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding-top: clamp(3rem, 6vw, 6rem); }
+.shelf:nth-of-type(even) .shelf__head { order: 1; }
+.shelf:nth-of-type(even) { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+.shelf__head h3 { position: relative; z-index: 1; font-size: clamp(4.5rem, 9.5vw, 9.5rem); line-height: .8; color: var(--gold); }
+@media (min-width: 56.01rem) { .shelf__head { position: sticky; top: 9rem; } }
+.shelf__head { mix-blend-mode: lighten; } /* some o preto da imagem no preto da página */
+.shelf__head img { margin-top: -1rem; }
+.shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.8rem 1.1rem; }
 
-@media (max-width: 50rem) {
-  /* No celular são três fileiras: garrafas, latões e long necks. A margem negativa
-     desconta o vazio acima das bebidas mais baixas. */
-  .beers { --h: 74vw; --gap: 1vw; margin-top: 1.2rem; }
-  .beers .can { --h: 51vw; margin-top: -16vw; }
-  .beers .neck { margin-top: -12vw; }
-  .list--beers { columns: 1; padding-bottom: 3.5rem; }
-  .list b { font-size: 1.55rem; }
-  .spirits__grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
-  .spirits .list { column-gap: 1.2rem; }
-  .spirits .list b { font-size: 1.3rem; }
-  .spirits .lineup { --h: 46vw; --gap: .4vw; }
+/* Durante a busca, só as bebidas encontradas. */
+.menu.is-searching .shelf { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; }
+.menu.is-searching .shelf__head { order: 0; }
+.menu.is-searching .shelf__head h3 { font-size: 2.6rem; }
+.menu.is-searching :is(.shelf__head img, .tiles) { display: none; }
+@media (max-width: 56rem) {
+  .tiles a { flex-direction: column; justify-content: center; gap: .5rem; height: 7.4rem; padding: 0; font-size: clamp(1.15rem, 5vw, 2rem); }
+  .tiles img { height: 4.4rem; }
+  .shelf, .shelf:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-top: 2.5rem; }
+  .shelf:nth-of-type(even) .shelf__head { order: 0; }
+  /* No celular o nome da categoria e o copo dividem a mesma faixa. */
+  .shelf__head { display: grid; grid-template-columns: 1fr minmax(0, 46%); align-items: end; }
+  .shelf__head h3 { font-size: clamp(3.6rem, 17.5vw, 9rem); margin-right: -3rem; }
+  .shelf__head img { max-height: 13rem; width: 100%; object-fit: contain; object-position: right bottom; margin: 0; }
+  .menu.is-searching .shelf__head { display: block; }
+  .shelf__list { grid-template-columns: repeat(auto-fill, minmax(6.1rem, 1fr)); gap: 1.5rem .7rem; }
+  .drink b { font-size: 1.3rem; }
+  .drink small { font-size: .875rem; }
 }

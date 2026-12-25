@@ -1,26 +1,16 @@
-/* Abertura: o rótulo da casa. */
-.hero { position: relative; overflow: clip; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: min(100svh, 68rem); padding: clamp(.5rem, 1.3vw, 1.1rem); background: radial-gradient(circle at 50% 45%, #cc2029, var(--red-deep)); }
-.top { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 1rem 2rem 0; font: 700 1.15rem/1 var(--caps); letter-spacing: .07em; text-transform: uppercase; }
-.top a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; white-space: nowrap; }
-.top a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.top nav { display: flex; gap: 2.2rem; }
-.hero__middle { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 1.6rem; padding: 0 1rem 2.6rem; }
-.hero h1 { width: min(100%, 60rem, 100svh); }
-.hero h1 svg { width: 100%; height: auto; }
-.hero h1 text { font-family: var(--caps); font-weight: 700; fill: var(--wine); text-anchor: middle; }
-.hero h1 .brand { font-family: var(--name); font-weight: 400; fill: var(--paper); }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
-.hero__bottle { position: absolute; bottom: -4rem; width: auto; height: clamp(27rem, 45vw, 54rem); max-width: none; }
-.hero__bottle--left { left: clamp(2rem, 7vw, 11rem); rotate: -4deg; }
-.hero__bottle--right { right: clamp(2rem, 7vw, 11rem); rotate: 4deg; }
-
-@media (max-width: 50rem), (max-aspect-ratio: 1/1) {
-  .hero { min-height: min(100svh, 70rem); grid-template-rows: auto auto 1fr; padding-bottom: 0; }
-  .top { padding: .9rem 1.1rem 0; font-size: 1.05rem; }
-  .top nav a:not(.top__go) { display: none; }
-  .hero__middle { padding: 1.2rem .35rem 0; gap: 1.3rem; }
-  .hero__actions { width: 100%; padding-inline: .9rem; flex-wrap: nowrap; }
-  .hero__actions .button { flex: 1; padding-inline: .6rem; white-space: nowrap; }
-  .hero__bottles { position: relative; z-index: 1; display: flex; justify-content: center; align-self: end; gap: 8vw; margin-top: 1rem; }
-  .hero__bottle { position: static; rotate: none; height: min(100vw, 50svh); margin-bottom: -4rem; }
+.hero { overflow: clip; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+.hero h1 { font-size: clamp(5rem, 9.8vw, 10.5rem); line-height: .8; }
+.hero h1 em { display: block; }
+.hero p { max-width: 22em; margin-top: 1.8rem; font-size: 1.25rem; line-height: 1.4; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+/* O preto da imagem some no preto da página: só os copos ficam. */
+.hero__glasses { max-height: 38rem; object-fit: contain; mix-blend-mode: lighten; }
+@media (max-width: 56rem) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); padding-top: 1.75rem; }
+  .hero h1 { font-size: clamp(4rem, 21.8vw, 11rem); }
+  .hero p { margin-top: 1rem; font-size: 1.125rem; }
+  .hero__actions { margin-top: 1.2rem; }
+  .hero__actions .button { flex: 1; padding-inline: .75rem; }
+  .hero__glasses { margin: 1.2rem auto 0; }
 }

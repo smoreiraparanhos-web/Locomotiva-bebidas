@@ -13,7 +13,8 @@ const walk = (folder) => readdirSync(join(ROOT, folder), { withFileTypes: true, 
 const html = read('index.html');
 
 test('todo arquivo citado no HTML existe', () => {
-  const paths = [...html.matchAll(/(?:src|srcset|href)="((?:assets|css|js)\/[^"#]+)"/g)].map((match) => match[1]);
+  const paths = [...html.matchAll(/(?:src|srcset|href)="((?:assets|css|js)\/[^"#]+)"/g)]
+    .flatMap((match) => match[1].split(',').map((candidate) => candidate.trim().split(' ')[0]));
   assert.ok(paths.length > 15);
   paths.forEach((path) => assert.ok(existsSync(join(ROOT, path)), path));
 });
@@ -31,7 +32,7 @@ test('os 35 originais estão preservados', () => {
 
 test('toda foto publicada é usada', () => {
   const used = html + walk('css').map((file) => readFileSync(file, 'utf8')).join('');
-  ['photos', 'bebidas'].flatMap((folder) => walk(`assets/images/${folder}`)).forEach((file) => {
+  ['photos', 'bebidas', 'copos'].flatMap((folder) => walk(`assets/images/${folder}`)).forEach((file) => {
     const name = file.split('/').pop();
     assert.ok(used.includes(name), `${name} não é usada`);
   });

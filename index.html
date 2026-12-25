@@ -7,7 +7,7 @@
 <title>Locomotiva Bebidas | Bar em Eldorado do Sul</title>
 <meta name="description" content="Bar em Eldorado do Sul (RS): cervejas, whisky, vodka, gin, licor, sinuca e narguilé na Av. Emancipação, 417. Veja o cardápio e como chegar.">
 <link rel="canonical" href="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/">
-<meta name="theme-color" content="#b3151d">
+<meta name="theme-color" content="#080706">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Locomotiva Bebidas">
@@ -17,17 +17,19 @@
 <meta property="og:image" content="https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/assets/images/branding/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rótulo vermelho e dourado da Locomotiva, bar em Eldorado do Sul, entre duas garrafas de cerveja.">
+<meta property="og:image:alt" content="Copos de cerveja, whisky e gin sobre balcão preto, com o nome da Locomotiva, bar em Eldorado do Sul.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/pirata-one-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/antonio-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/base/tokens.css">
 <link rel="stylesheet" href="css/base/base.css">
 <link rel="stylesheet" href="css/components/button.css">
-<link rel="stylesheet" href="css/components/label.css">
-<link rel="stylesheet" href="css/components/dialogs.css">
+<link rel="stylesheet" href="css/components/drink.css">
+<link rel="stylesheet" href="css/components/list.css">
+<link rel="stylesheet" href="css/components/tabs.css">
+<link rel="stylesheet" href="css/components/age-gate.css">
+<link rel="stylesheet" href="css/sections/header.css">
 <link rel="stylesheet" href="css/sections/hero.css">
 <link rel="stylesheet" href="css/sections/menu.css">
 <link rel="stylesheet" href="css/sections/house.css">
@@ -64,137 +66,220 @@
 
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
   <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></g></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="icon-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g></symbol>
+  <symbol id="icon-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.200L5 8Z"/><path d="M8.5 10.500V7a3.5 3.5 0 0 1 7 0v3.5"/></g></symbol>
+  <symbol id="icon-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 16h-9L6 4Z"/><path d="M6.7 10.500h10.6"/></g></symbol>
+  <symbol id="icon-crew" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.500c.4-3.7 2.7-5.8 6-5.800s5.6 2.1 6 5.8"/><path d="M15.5 5.600a3.2 3.2 0 0 1 0 5.800M17.5 14.200c2 .8 3.2 2.6 3.5 5.3"/></g></symbol>
 </svg>
 
+<header class="top" id="inicio">
+  <div class="wrap top__row">
+    <a class="top__brand" href="#inicio" aria-label="Locomotiva, voltar ao início">Locomotiva</a>
+    <a class="top__address" href="#onde"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span><small>Onde fica</small>Av. Emancipação, 417</span></a>
+    <form class="search js-only" role="search">
+      <label for="busca"><span class="visually-hidden">Buscar uma bebida</span><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></label>
+      <input id="busca" type="search" placeholder="Buscar bebida" autocomplete="off" enterkeyhint="search">
+    </form>
+    <button class="top__list js-only" type="button" data-open-list><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Lista <b class="count" data-count hidden></b></button>
+  </div>
+  <nav class="strip" aria-label="Seções"><div class="wrap"><a href="#cervejas">Cervejas</a><a href="#whisky">Whisky</a><a href="#vodka">Vodka</a><a href="#gin">Gin</a><a href="#licor">Licor</a><a href="#casa">Sinuca e narguilé</a><a href="#onde">Como chegar</a></div></nav>
+</header>
+
 <main id="conteudo">
-  <section class="hero frame" id="inicio">
-    <header class="top">
-      <a href="#cardapio">Cardápio</a>
-      <nav aria-label="Principal"><a href="#casa">Sinuca e narguilé</a><a href="#onde">Onde fica</a><a class="top__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a></nav>
-    </header>
-    <div class="hero__middle">
-      <h1>
-        <svg viewBox="0 0 1000 640" role="img" aria-label="Locomotiva Bebidas, bar em Eldorado do Sul. Lugar de gente feliz. Av. Emancipação, 417.">
-          <defs><path id="arco-cima" d="M106 330A394 236 0 0 1 894 330"/><path id="arco-baixo" d="M74 330A426 262 0 0 0 926 330"/></defs>
-          <ellipse cx="500" cy="330" rx="470" ry="300" fill="#e6b54a"/>
-          <ellipse cx="500" cy="330" rx="458" ry="288" fill="#f6e7c1"/>
-          <g fill="none" stroke="#6e0910"><ellipse cx="500" cy="330" rx="444" ry="274" stroke-width="3"/><ellipse cx="500" cy="330" rx="350" ry="200" stroke-width="2"/></g>
-          <text font-size="34" letter-spacing="6"><textPath href="#arco-cima" startOffset="50%">LUGAR DE GENTE FELIZ</textPath></text>
-          <text font-size="34" letter-spacing="5"><textPath href="#arco-baixo" startOffset="50%">AV. EMANCIPAÇÃO, 417</textPath></text>
-          <path d="M20 232 500 196 980 232V412L500 448 20 412Z" fill="#6e0910" stroke="#e6b54a" stroke-width="7"/>
-          <text class="brand" x="500" y="374" font-size="190">Locomotiva</text>
-          <text x="500" y="180" font-size="33" letter-spacing="10">BAR E BEBIDAS</text>
-          <text x="500" y="496" font-size="33" letter-spacing="8">ELDORADO DO SUL</text>
-        </svg>
-      </h1>
-      <div class="hero__actions">
-        <a class="button button--gold" href="#cardapio">Ver o cardápio</a>
-        <a class="button button--line" href="#onde">Ver onde fica</a>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1>Lugar de <em>gente feliz</em></h1>
+        <p>Cerveja, destilado, sinuca e narguilé no Centro de Eldorado do Sul.</p>
+        <div class="hero__actions"><a class="button button--gold" href="#cardapio">Ver o cardápio</a><a class="button button--line hero__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a></div>
       </div>
-    </div>
-    <div class="hero__bottles">
-      <img class="hero__bottle hero__bottle--left" src="assets/images/bebidas/polar-litro.webp" width="202" height="720" alt="">
-      <img class="hero__bottle hero__bottle--right" src="assets/images/bebidas/original-litro.webp" width="182" height="720" alt="">
+      <img class="hero__glasses" src="assets/images/copos/abertura.webp" srcset="assets/images/copos/abertura-800.webp 800w, assets/images/copos/abertura.webp 1200w" sizes="(max-width: 56rem) 100vw, 56vw" width="1200" height="1050" fetchpriority="high" alt="Dois copos de cerveja, um copo de whisky com gelo e uma taça de gin sobre um balcão preto.">
     </div>
   </section>
 
   <section class="menu" id="cardapio" aria-labelledby="cardapio-titulo">
+    <ul class="wrap tiles" aria-label="Categorias">
+      <li><a href="#cervejas"><img src="assets/images/bebidas/original-litro.webp" width="182" height="720" alt=""><span>Cervejas</span></a></li>
+      <li><a href="#whisky"><img src="assets/images/bebidas/black-label.webp" width="186" height="720" alt=""><span>Whisky</span></a></li>
+      <li><a href="#vodka"><img src="assets/images/bebidas/smirnoff.webp" width="182" height="720" alt=""><span>Vodka</span></a></li>
+      <li><a href="#gin"><img src="assets/images/bebidas/tanqueray-london-dry.webp" width="232" height="720" alt=""><span>Gin</span></a></li>
+      <li><a href="#licor"><img src="assets/images/bebidas/licor-43.webp" width="194" height="720" alt=""><span>Licor</span></a></li>
+    </ul>
     <div class="wrap">
-      <h2 id="cardapio-titulo">O que a casa serve</h2>
-      <p class="menu__hint">Toque em uma bebida para perguntar no WhatsApp se tem hoje e quanto custa.</p>
-      <h3 class="visually-hidden">Cervejas</h3>
-      <ul class="lineup beers">
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Polar hoje? Qual é o preço?"><img src="assets/images/bebidas/polar-litro.webp" width="202" height="720" loading="lazy" alt="Garrafa de 1 litro da cerveja Polar, com rótulo verde, vermelho e amarelo"></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Brahma Chopp hoje? Qual é o preço?"><img src="assets/images/bebidas/brahma-litro.webp" width="192" height="720" loading="lazy" alt="Garrafa de 1 litro da cerveja Brahma Chopp"></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Antarctica Original hoje? Qual é o preço?"><img src="assets/images/bebidas/original-litro.webp" width="182" height="720" loading="lazy" alt="Garrafa de 1 litro da cerveja Antarctica Original"></a></li>
-        <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 990 ml da cerveja Budweiser hoje? Qual é o preço?"><img src="assets/images/bebidas/budweiser-litro.webp" width="192" height="720" loading="lazy" alt="Garrafa de 990 ml da cerveja Budweiser"></a></li>
-        <li class="can"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Skol hoje? Qual é o preço?"><img src="assets/images/bebidas/skol-latao.webp" width="185" height="720" loading="lazy" alt="Latão amarelo da cerveja Skol"></a></li>
-        <li class="can"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Polar hoje? Qual é o preço?"><img src="assets/images/bebidas/polar-latao.webp" width="182" height="720" loading="lazy" alt="Latão da cerveja Polar, verde, vermelho e amarelo"></a></li>
-        <li class="can"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Schin hoje? Qual é o preço?"><img src="assets/images/bebidas/schin-latao.webp" width="187" height="720" loading="lazy" alt="Latão da cerveja Schin"></a></li>
-        <li class="can"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Brahma Chopp hoje? Qual é o preço?"><img src="assets/images/bebidas/brahma-latao.webp" width="178" height="720" loading="lazy" alt="Latão vermelho da cerveja Brahma Chopp"></a></li>
-        <li class="can"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Budweiser hoje? Qual é o preço?"><img src="assets/images/bebidas/budweiser-latao.webp" width="194" height="720" loading="lazy" alt="Latão branco e vermelho da cerveja Budweiser"></a></li>
-        <li class="can"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Antarctica Original hoje? Qual é o preço?"><img src="assets/images/bebidas/original-latao.webp" width="207" height="720" loading="lazy" alt="Latão da cerveja Antarctica Original"></a></li>
-        <li class="neck"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da cerveja Stella Artois hoje? Qual é o preço?"><img src="assets/images/bebidas/stella-artois.webp" width="159" height="720" loading="lazy" alt="Long neck verde da cerveja Stella Artois"></a></li>
-        <li class="neck"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da cerveja Sol hoje? Qual é o preço?"><img src="assets/images/bebidas/sol.webp" width="154" height="720" loading="lazy" alt="Long neck transparente da cerveja Sol"></a></li>
-        <li class="neck"><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da Corona Cero hoje? Qual é o preço?"><img src="assets/images/bebidas/corona-cero.webp" width="135" height="720" loading="lazy" alt="Long neck da Corona Cero, cerveja sem álcool"></a></li>
-      </ul>
-      <ul class="list list--beers">
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Polar hoje? Qual é o preço?"><b>Polar</b><span>garrafa e latão</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Brahma Chopp hoje? Qual é o preço?"><b>Brahma Chopp</b><span>garrafa e latão</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Original hoje? Qual é o preço?"><b>Original</b><span>garrafa e latão</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Budweiser hoje? Qual é o preço?"><b>Budweiser</b><span>garrafa e latão</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Skol hoje? Qual é o preço?"><b>Skol</b><span>latão</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Schin hoje? Qual é o preço?"><b>Schin</b><span>latão</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Stella Artois hoje? Qual é o preço?"><b>Stella Artois</b><span>long neck</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Sol hoje? Qual é o preço?"><b>Sol</b><span>long neck</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a cerveja Corona Cero hoje? Qual é o preço?"><b>Corona Cero</b><span>long neck, sem álcool</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
+      <div class="menu__head"><h2 id="cardapio-titulo">Cardápio</h2><p>Toque na bebida para perguntar o preço no WhatsApp.<span class="js-only"> Para perguntar sobre várias de uma vez, toque no +.</span></p></div>
+      <p class="menu__result" role="status"></p>
+      <a class="button button--line menu__ask" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar no WhatsApp</a>
+      <section class="shelf shelf--cerveja" id="cervejas" aria-labelledby="cervejas-titulo">
+        <div class="shelf__head"><h3 id="cervejas-titulo">Cervejas</h3><img src="assets/images/copos/cerveja.webp" width="900" height="1040" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="polar-litro" data-item="Cerveja Polar, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Polar hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/polar-litro.webp" width="202" height="720" loading="lazy" alt=""></i><b>Polar</b><small>Garrafa 1 L</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Polar, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="original-litro" data-item="Cerveja Original, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Antarctica Original hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/original-litro.webp" width="182" height="720" loading="lazy" alt=""></i><b>Original</b><small>Garrafa 1 L</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Original, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="brahma-litro" data-item="Cerveja Brahma Chopp, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 1 litro da cerveja Brahma Chopp hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/brahma-litro.webp" width="192" height="720" loading="lazy" alt=""></i><b>Brahma Chopp</b><small>Garrafa 1 L</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Brahma Chopp, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="budweiser-litro" data-item="Cerveja Budweiser, garrafa 990 ml">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de 990 ml da cerveja Budweiser hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/budweiser-litro.webp" width="192" height="720" loading="lazy" alt=""></i><b>Budweiser</b><small>Garrafa 990 ml</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Budweiser, garrafa 990 ml na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="polar-latao" data-item="Cerveja Polar, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Polar hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.41"><img src="assets/images/bebidas/polar-latao.webp" width="182" height="720" loading="lazy" alt=""></i><b>Polar</b><small>Latão</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Polar, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="original-latao" data-item="Cerveja Original, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Antarctica Original hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.41"><img src="assets/images/bebidas/original-latao.webp" width="207" height="720" loading="lazy" alt=""></i><b>Original</b><small>Latão</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Original, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="brahma-latao" data-item="Cerveja Brahma Chopp, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Brahma Chopp hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.41"><img src="assets/images/bebidas/brahma-latao.webp" width="178" height="720" loading="lazy" alt=""></i><b>Brahma Chopp</b><small>Latão</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Brahma Chopp, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="budweiser-latao" data-item="Cerveja Budweiser, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Budweiser hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.41"><img src="assets/images/bebidas/budweiser-latao.webp" width="194" height="720" loading="lazy" alt=""></i><b>Budweiser</b><small>Latão</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Budweiser, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="skol-latao" data-item="Cerveja Skol, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Skol hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.41"><img src="assets/images/bebidas/skol-latao.webp" width="185" height="720" loading="lazy" alt=""></i><b>Skol</b><small>Latão</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Skol, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="schin-latao" data-item="Cerveja Schin, latão">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o latão da cerveja Schin hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.41"><img src="assets/images/bebidas/schin-latao.webp" width="187" height="720" loading="lazy" alt=""></i><b>Schin</b><small>Latão</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Schin, latão na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="stella-artois" data-item="Cerveja Stella Artois, long neck">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da cerveja Stella Artois hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.11"><img src="assets/images/bebidas/stella-artois.webp" width="159" height="720" loading="lazy" alt=""></i><b>Stella Artois</b><small>Long neck</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Stella Artois, long neck na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="sol" data-item="Cerveja Sol, long neck">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da cerveja Sol hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.11"><img src="assets/images/bebidas/sol.webp" width="154" height="720" loading="lazy" alt=""></i><b>Sol</b><small>Long neck</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Sol, long neck na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="corona-cero" data-item="Cerveja Corona Cero, long neck, sem álcool">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a long neck da Corona Cero hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.11"><img src="assets/images/bebidas/corona-cero.webp" width="135" height="720" loading="lazy" alt=""></i><b>Corona Cero</b><small>Long neck, sem álcool</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Cerveja Corona Cero, long neck, sem álcool na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
         </ul>
-    </div>
-    <div class="spirits" id="destilados">
-      <div class="wrap">
-        <h2>Destilados e licores</h2>
-        <div class="spirits__grid">
-        <div>
-          <ul class="lineup"><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Johnnie Walker Black Label 12 anos hoje? Qual é o preço?"><img src="assets/images/bebidas/black-label.webp" width="186" height="720" loading="lazy" alt="Garrafa de whisky Johnnie Walker Black Label 12 anos"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Ballantine’s 12 anos hoje? Qual é o preço?"><img src="assets/images/bebidas/ballantines-12.webp" width="209" height="720" loading="lazy" alt="Garrafa de whisky Ballantine’s 12 anos, com rótulo azul-escuro"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Buchanan’s DeLuxe 12 anos hoje? Qual é o preço?"><img src="assets/images/bebidas/buchanans-12.webp" width="242" height="720" loading="lazy" alt="Garrafa de whisky Buchanan’s DeLuxe 12 anos"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Passport Selection hoje? Qual é o preço?"><img src="assets/images/bebidas/passport-selection.webp" width="194" height="720" loading="lazy" alt="Garrafa escura de whisky Passport Selection"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Natu Nobilis hoje? Qual é o preço?"><img src="assets/images/bebidas/natu-nobilis.webp" width="233" height="720" loading="lazy" alt="Garrafa de Natu Nobilis, aperitivo de whisky"></a></li></ul>
-          <h3>Whisky</h3>
-          <ul class="list">
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o whisky Black Label hoje? Qual é o preço?"><b>Black Label</b><span>Johnnie Walker, 12 anos</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o whisky Ballantine’s hoje? Qual é o preço?"><b>Ballantine’s</b><span>12 anos</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o whisky Buchanan’s DeLuxe hoje? Qual é o preço?"><b>Buchanan’s DeLuxe</b><span>12 anos</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o whisky Passport Selection hoje? Qual é o preço?"><b>Passport Selection</b><span>garrafa de 1 L</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o aperitivo Natu Nobilis hoje? Qual é o preço?"><b>Natu Nobilis</b><span>aperitivo de whisky</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
+      </section>
+      <section class="shelf shelf--whisky" id="whisky" aria-labelledby="whisky-titulo">
+        <div class="shelf__head"><h3 id="whisky-titulo">Whisky</h3><img src="assets/images/copos/whisky.webp" width="900" height="900" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="black-label" data-item="Whisky Black Label, Johnnie Walker 12 anos">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Johnnie Walker Black Label 12 anos hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/black-label.webp" width="186" height="720" loading="lazy" alt=""></i><b>Black Label</b><small>Johnnie Walker 12 anos</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Black Label, Johnnie Walker 12 anos na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="ballantines-12" data-item="Whisky Ballantine’s, 12 anos">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Ballantine’s 12 anos hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/ballantines-12.webp" width="209" height="720" loading="lazy" alt=""></i><b>Ballantine’s</b><small>12 anos</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Ballantine’s, 12 anos na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="buchanans-12" data-item="Whisky Buchanan’s DeLuxe, 12 anos">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Buchanan’s DeLuxe 12 anos hoje? Qual é o preço?"><i class="drink__photo" style="--zoom: 1.19"><img src="assets/images/bebidas/buchanans-12.webp" width="242" height="720" loading="lazy" alt=""></i><b>Buchanan’s DeLuxe</b><small>12 anos</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Buchanan’s DeLuxe, 12 anos na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="passport-selection" data-item="Whisky Passport Selection, garrafa 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de whisky Passport Selection hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/passport-selection.webp" width="194" height="720" loading="lazy" alt=""></i><b>Passport Selection</b><small>Garrafa 1 L</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Passport Selection, garrafa 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="natu-nobilis" data-item="Whisky Natu Nobilis, aperitivo de whisky">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Natu Nobilis hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/natu-nobilis.webp" width="233" height="720" loading="lazy" alt=""></i><b>Natu Nobilis</b><small>Aperitivo de whisky</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Whisky Natu Nobilis, aperitivo de whisky na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
         </ul>
-        </div>
-        <div>
-          <ul class="lineup"><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Smirnoff Nº 21 hoje? Qual é o preço?"><img src="assets/images/bebidas/smirnoff.webp" width="182" height="720" loading="lazy" alt="Garrafa de vodka Smirnoff Nº 21, com tampa vermelha"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Natasha hoje? Qual é o preço?"><img src="assets/images/bebidas/natasha.webp" width="165" height="720" loading="lazy" alt="Garrafa de vodka Natasha, com rótulo azul"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Intencion hoje? Qual é o preço?"><img src="assets/images/bebidas/intencion-vodka.webp" width="189" height="720" loading="lazy" alt="Garrafa branca de vodka Intencion"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Cîroc Snap Frost hoje? Qual é o preço?"><img src="assets/images/bebidas/ciroc-snap-frost.webp" width="146" height="720" loading="lazy" alt="Garrafa alta de vodka Cîroc Snap Frost"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Cîroc Red Berry hoje? Qual é o preço?"><img src="assets/images/bebidas/ciroc-red-berry.webp" width="168" height="720" loading="lazy" alt="Garrafa alta de vodka Cîroc Red Berry"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Skyy Infusions sabor cereja hoje? Qual é o preço?"><img src="assets/images/bebidas/skyy-infusions-cherry.webp" width="173" height="720" loading="lazy" alt="Garrafa de vodka Skyy Infusions sabor cereja"></a></li></ul>
-          <h3>Vodka</h3>
-          <ul class="list">
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a vodka Smirnoff hoje? Qual é o preço?"><b>Smirnoff</b><span>Nº 21</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a vodka Natasha hoje? Qual é o preço?"><b>Natasha</b><span>garrafa de 900 ml</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a vodka Intencion hoje? Qual é o preço?"><b>Intencion</b><span>garrafa branca</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a vodka Cîroc hoje? Qual é o preço?"><b>Cîroc</b><span>Snap Frost e Red Berry</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a vodka Skyy Infusions hoje? Qual é o preço?"><b>Skyy Infusions</b><span>sabor cereja</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
+      </section>
+      <section class="shelf shelf--vodka" id="vodka" aria-labelledby="vodka-titulo">
+        <div class="shelf__head"><h3 id="vodka-titulo">Vodka</h3><img src="assets/images/copos/vodka.webp" width="860" height="720" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="smirnoff" data-item="Vodka Smirnoff, Nº 21">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Smirnoff Nº 21 hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/smirnoff.webp" width="182" height="720" loading="lazy" alt=""></i><b>Smirnoff</b><small>Nº 21</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Smirnoff, Nº 21 na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="ciroc-snap-frost" data-item="Vodka Cîroc, Snap Frost">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Cîroc Snap Frost hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/ciroc-snap-frost.webp" width="146" height="720" loading="lazy" alt=""></i><b>Cîroc</b><small>Snap Frost</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Cîroc, Snap Frost na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="ciroc-red-berry" data-item="Vodka Cîroc, Red Berry">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Cîroc Red Berry hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/ciroc-red-berry.webp" width="168" height="720" loading="lazy" alt=""></i><b>Cîroc</b><small>Red Berry</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Cîroc, Red Berry na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="skyy-infusions-cherry" data-item="Vodka Skyy Infusions, cereja">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Skyy Infusions sabor cereja hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/skyy-infusions-cherry.webp" width="173" height="720" loading="lazy" alt=""></i><b>Skyy Infusions</b><small>Cereja</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Skyy Infusions, cereja na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="intencion-vodka" data-item="Vodka Intencion, garrafa branca">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Intencion hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/intencion-vodka.webp" width="189" height="720" loading="lazy" alt=""></i><b>Intencion</b><small>Garrafa branca</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Intencion, garrafa branca na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="natasha" data-item="Vodka Natasha, garrafa 900 ml">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de vodka Natasha hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/natasha.webp" width="165" height="720" loading="lazy" alt=""></i><b>Natasha</b><small>Garrafa 900 ml</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Vodka Natasha, garrafa 900 ml na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
         </ul>
-        </div>
-        <div>
-          <ul class="lineup"><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Tanqueray London Dry hoje? Qual é o preço?"><img src="assets/images/bebidas/tanqueray-london-dry.webp" width="232" height="720" loading="lazy" alt="Garrafa de gin Tanqueray London Dry"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Tanqueray Malacca hoje? Qual é o preço?"><img src="assets/images/bebidas/tanqueray-malacca.webp" width="242" height="720" loading="lazy" alt="Garrafa de gin Tanqueray Malacca"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Beefeater hoje? Qual é o preço?"><img src="assets/images/bebidas/beefeater.webp" width="174" height="720" loading="lazy" alt="Garrafa de gin Beefeater, com tampa vermelha"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin seco Rock’s hoje? Qual é o preço?"><img src="assets/images/bebidas/rocks.webp" width="225" height="720" loading="lazy" alt="Garrafa de gin seco Rock’s"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Intencion London Dry hoje? Qual é o preço?"><img src="assets/images/bebidas/intencion-london-dry.webp" width="216" height="720" loading="lazy" alt="Garrafa azul de gin Intencion London Dry"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Intencion sabor melancia hoje? Qual é o preço?"><img src="assets/images/bebidas/intencion-melancia.webp" width="211" height="720" loading="lazy" alt="Garrafa vermelha de gin Intencion sabor melancia"></a></li></ul>
-          <h3>Gin</h3>
-          <ul class="list">
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o gin Tanqueray hoje? Qual é o preço?"><b>Tanqueray</b><span>London Dry e Malacca</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o gin Beefeater hoje? Qual é o preço?"><b>Beefeater</b><span>London Dry, 750 ml</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o gin Rock’s hoje? Qual é o preço?"><b>Rock’s</b><span>gin seco, 1 L</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o gin Intencion hoje? Qual é o preço?"><b>Intencion</b><span>London Dry e melancia</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
+      </section>
+      <section class="shelf shelf--gin" id="gin" aria-labelledby="gin-titulo">
+        <div class="shelf__head"><h3 id="gin-titulo">Gin</h3><img src="assets/images/copos/gin.webp" width="860" height="1000" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="tanqueray-london-dry" data-item="Gin Tanqueray, London Dry">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Tanqueray London Dry hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/tanqueray-london-dry.webp" width="232" height="720" loading="lazy" alt=""></i><b>Tanqueray</b><small>London Dry</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Tanqueray, London Dry na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="tanqueray-malacca" data-item="Gin Tanqueray, Malacca">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Tanqueray Malacca hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/tanqueray-malacca.webp" width="242" height="720" loading="lazy" alt=""></i><b>Tanqueray</b><small>Malacca</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Tanqueray, Malacca na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="beefeater" data-item="Gin Beefeater, London Dry, 750 ml">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Beefeater hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/beefeater.webp" width="174" height="720" loading="lazy" alt=""></i><b>Beefeater</b><small>London Dry, 750 ml</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Beefeater, London Dry, 750 ml na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="rocks" data-item="Gin Rock’s, Gin seco, 1 L">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin seco Rock’s hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/rocks.webp" width="225" height="720" loading="lazy" alt=""></i><b>Rock’s</b><small>Gin seco, 1 L</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Rock’s, Gin seco, 1 L na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="intencion-london-dry" data-item="Gin Intencion, London Dry">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Intencion London Dry hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/intencion-london-dry.webp" width="216" height="720" loading="lazy" alt=""></i><b>Intencion</b><small>London Dry</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Intencion, London Dry na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="intencion-melancia" data-item="Gin Intencion, melancia">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de gin Intencion sabor melancia hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/intencion-melancia.webp" width="211" height="720" loading="lazy" alt=""></i><b>Intencion</b><small>Melancia</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Gin Intencion, melancia na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
         </ul>
-        </div>
-        <div>
-          <ul class="lineup"><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Licor 43 Original hoje? Qual é o preço?"><img src="assets/images/bebidas/licor-43.webp" width="194" height="720" loading="lazy" alt="Garrafa de Licor 43 Original"></a></li><li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" tabindex="-1" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Ballena hoje? Qual é o preço?"><img src="assets/images/bebidas/ballena.webp" width="229" height="720" loading="lazy" alt="Garrafa rosa de Ballena, licor de morango com tequila"></a></li></ul>
-          <h3>Licor</h3>
-          <ul class="list">
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o Licor 43 hoje? Qual é o preço?"><b>Licor 43</b><span>original</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
-          <li><a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm o licor Ballena hoje? Qual é o preço?"><b>Ballena</b><span>morango e tequila</span><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a></li>
+      </section>
+      <section class="shelf shelf--licor" id="licor" aria-labelledby="licor-titulo">
+        <div class="shelf__head"><h3 id="licor-titulo">Licor</h3><img src="assets/images/copos/licor.webp" width="860" height="1000" loading="lazy" alt=""></div>
+        <ul class="shelf__list">
+          <li class="drink" data-drink="licor-43" data-item="Licor 43, original">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Licor 43 Original hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/licor-43.webp" width="194" height="720" loading="lazy" alt=""></i><b>Licor 43</b><small>Original</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Licor 43, original na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
+          <li class="drink" data-drink="ballena" data-item="Licor Ballena, morango e tequila">
+            <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Vocês têm a garrafa de Ballena hoje? Qual é o preço?"><i class="drink__photo"><img src="assets/images/bebidas/ballena.webp" width="229" height="720" loading="lazy" alt=""></i><b>Ballena</b><small>Morango e tequila</small></a>
+            <button class="drink__add js-only" type="button" aria-label="Colocar Licor Ballena, morango e tequila na lista"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </li>
         </ul>
-        </div>
-        </div>
-        <p class="menu__note">Não encontrou a sua bebida? <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o cardápio no site da Locomotiva. Que outras bebidas vocês têm hoje?">Pergunte o que mais tem hoje</a>.</p>
-      </div>
+      </section>
     </div>
   </section>
 
   <section class="house" id="casa" aria-labelledby="casa-titulo">
     <div class="wrap house__grid">
-      <figure class="photo"><img src="assets/images/photos/mesa-brahma.webp" width="466" height="572" loading="lazy" alt="Latão de Brahma na borda da mesa de sinuca, com as bolas pintadas na parede ao fundo."><figcaption>Sinuca</figcaption></figure>
-      <div class="paper back">
-        <h2 id="casa-titulo">Sinuca e narguilé</h2>
-        <dl>
-          <div><dt>Sinuca</dt><dd>Reúna a turma para uma partida.</dd></div>
-          <div><dt>Narguilé</dt><dd>Combine a sessão pelo WhatsApp.</dd></div>
-          <div><dt>Para levar</dt><dd>Se preferir, compre a bebida e leve para casa.</dd></div>
-        </dl>
+      <div class="house__text">
+        <h2 id="casa-titulo">Sinuca <em>e narguilé</em></h2>
+        <p>Reúna a turma para uma partida ou combine a sessão de narguilé pelo WhatsApp. Se preferir, compre a bebida e leve para casa.</p>
         <a class="button button--gold" data-crew-link href="https://api.whatsapp.com/send?text=Bora%20na%20Locomotiva%20hoje%3F" target="_blank" rel="noopener noreferrer" data-share="Bora na Locomotiva hoje? Av. Emancipação, 417, Eldorado do Sul. https://smoreiraparanhos-web.github.io/Locomotiva-bebidas/"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Convidar a turma</a>
         <a class="button button--line" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Vocês têm sessão de narguilé hoje? Como funciona?"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Combinar o narguilé</a>
         <small>Narguilé faz mal à saúde. Proibido para menores de 18 anos.</small>
       </div>
-      <figure class="photo"><img src="assets/images/photos/narguile-vermelho.webp" width="455" height="735" loading="lazy" alt="Narguilé vermelho na mesa do salão, com o telão aceso ao fundo."><figcaption>Narguilé</figcaption></figure>
+      <img src="assets/images/photos/mesa-brahma.webp" width="466" height="572" loading="lazy" alt="Latão de Brahma na borda da mesa de sinuca, com as bolas pintadas na parede ao fundo.">
+      <img src="assets/images/photos/narguile-vermelho.webp" width="455" height="735" loading="lazy" alt="Narguilé vermelho na mesa do salão, com o telão aceso ao fundo.">
     </div>
   </section>
 
@@ -205,8 +290,8 @@
   <section class="crew" id="turma" aria-labelledby="turma-titulo" hidden>
     <div class="wrap crew__grid">
       <div class="crew__intro">
-        <h2 id="turma-titulo">Faça o rótulo da turma</h2>
-        <p class="crew__lead">Escreva o nome da turma e escolha o dia e a hora. O site cria um rótulo da Locomotiva para você enviar no grupo ou postar.</p>
+        <h2 id="turma-titulo">Faça o convite <em>da turma</em></h2>
+        <p class="crew__lead">Escreva o nome da turma e escolha o dia e a hora. O site cria a imagem do convite para você enviar no grupo ou postar.</p>
         <form novalidate>
           <label class="wide">Nome da turma<input name="name" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Ex.: Turma do Zé"></label>
           <label>Dia<select name="day"><option>Hoje</option><option>Amanhã</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select></label>
@@ -216,23 +301,23 @@
             <button class="button button--line" value="download">Baixar a imagem</button>
           </div>
           <p class="crew__note wide" role="status"></p>
-          <p class="crew__note wide">O rótulo é só um convite e não reserva mesa. Antes de marcar, <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Quero ir com a turma. Em que dias e horários vocês abrem?">confirme se a Locomotiva estará aberta</a>.</p>
+          <p class="crew__note wide">O convite não reserva mesa. Antes de marcar, <a href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-whatsapp="Olá! Vi o site da Locomotiva. Quero ir com a turma. Em que dias e horários vocês abrem?">confirme se a Locomotiva estará aberta</a>.</p>
         </form>
       </div>
-      <canvas role="img" aria-label="Prévia do rótulo"></canvas>
+      <canvas role="img" aria-label="Prévia do convite"></canvas>
     </div>
   </section>
 
-  <section class="place frame" id="onde" aria-labelledby="onde-titulo">
+  <section class="place" id="onde" aria-labelledby="onde-titulo">
     <div class="wrap">
-      <h2 id="onde-titulo"><span class="place__street">Av. Emancipação</span> <span class="place__number">417</span> <span class="place__street">Centro, Eldorado do Sul, RS</span></h2>
+      <h2 id="onde-titulo">Av. Emancipação, <em>417</em> <span>Centro, Eldorado do Sul, RS</span></h2>
       <div class="place__grid">
         <div class="place__routes">
           <h3>Escolha como chegar</h3>
           <div class="place__actions">
-            <a class="button button--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">A pé</a>
-            <a class="button button--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">De ônibus</a>
-            <a class="button button--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">De carro</a>
+            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">A pé</a>
+            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">De ônibus</a>
+            <a class="button button--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">De carro</a>
             <a class="button button--line" href="https://waze.com/ul?q=Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
           </div>
           <p>A rota começa no lugar onde você está. Se for beber, não dirija: volte de carona, de ônibus ou por aplicativo.</p>
@@ -257,10 +342,23 @@
   </div>
 </footer>
 
-<nav class="dock" aria-label="Atalhos">
-  <a class="button button--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Locomotiva%20Bebidas%2C%20Av.%20Emancipa%C3%A7%C3%A3o%2C%20417%2C%20Eldorado%20do%20Sul%20-%20RS" target="_blank" rel="noopener noreferrer">Como chegar</a>
-  <a class="button button--line" href="#cardapio">Cardápio</a>
+<nav class="tabs" aria-label="Atalhos">
+  <a href="#cardapio"><svg class="icon" aria-hidden="true"><use href="#icon-glass"/></svg>Cardápio</a>
+  <a href="#casa"><svg class="icon" aria-hidden="true"><use href="#icon-crew"/></svg>Sinuca</a>
+  <a href="#onde"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Onde fica</a>
+  <button class="js-only" type="button" data-open-list><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Lista<b class="count" data-count hidden></b></button>
 </nav>
+
+<dialog class="list" id="lista" aria-labelledby="lista-titulo">
+  <div class="list__head"><h2 id="lista-titulo">Sua lista</h2><button type="button" data-close-list aria-label="Fechar a lista"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+  <p data-list-empty>A lista está vazia. Toque no + de uma bebida para colocar aqui.</p>
+  <ul data-list-items></ul>
+  <div class="list__foot" data-list-foot hidden>
+    <p>A Locomotiva responde com o preço e diz o que tem hoje.</p>
+    <a class="button button--gold" href="https://wa.me/5551980443213" target="_blank" rel="noopener noreferrer" data-list-send><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Perguntar no WhatsApp</a>
+    <button class="list__clear" type="button" data-list-clear>Esvaziar a lista</button>
+  </div>
+</dialog>
 
 <dialog class="age-gate" id="age-gate" aria-labelledby="idade-titulo">
   <h2 id="idade-titulo">Você tem 18 anos ou mais?</h2>

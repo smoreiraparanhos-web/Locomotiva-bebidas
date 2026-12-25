@@ -1,0 +1,19 @@
+/* Uma bebida: tocar nela pergunta no WhatsApp, tocar no + coloca na lista. */
+.drink { position: relative; }
+.drink a { display: block; height: 100%; text-decoration: none; }
+/* A luz atrás da garrafa separa o vidro escuro do fundo preto. Todo recorte tem a mesma
+   altura de quadro e a base embaixo; --zoom aumenta latas e garrafas baixas, que sumiriam no cartão. */
+.drink__photo { display: flex; align-items: end; justify-content: center; height: clamp(9.75rem, 18vw, 15.5rem); padding-block: .7rem .6rem; overflow: hidden; border-radius: var(--radius); background: radial-gradient(75% 60% at 50% 55%, #40372e, var(--surface)); }
+.drink__photo img { flex: none; width: auto; height: calc(100% * var(--zoom, 1)); max-width: none; }
+/* Estas fotos foram feitas sob luz roxa: menos saturação aproxima os rótulos da cor real, sem repintar nada. */
+:is(.shelf--whisky, .shelf--vodka, .shelf--gin, .shelf--licor) .drink__photo img, .tiles li:not(:first-child) img { filter: saturate(.38) brightness(1.55); }
+.drink a:hover .drink__photo { background: radial-gradient(75% 60% at 50% 55%, #64533d, #211c17); }
+.drink b { display: block; margin-top: .65rem; font: 750 1.45rem/1 var(--title); letter-spacing: .01em; text-transform: uppercase; }
+.drink small { display: block; margin-top: .2rem; color: var(--muted); font-size: .9375rem; line-height: 1.25; }
+.drink__add { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.drink__add::before { content: ''; position: absolute; inset: .4rem; border-radius: 50%; background: var(--black); }
+.drink__add > * { position: relative; }
+.drink__add .icon { width: 1.15rem; height: 1.15rem; color: var(--gold); }
+.drink__add:not(:has(b)):hover::before { background: #000; box-shadow: 0 0 0 1px var(--gold); }
+.drink__add b { margin: 0; color: var(--black); font: 700 1rem/1 var(--text); }
+.drink__add:has(b)::before { background: var(--gold); }

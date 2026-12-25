@@ -8,7 +8,7 @@ Cole no Claude Code, dentro deste repositório. Ele aciona o agente `.claude/age
 Use o agente locomotiva no modo Propor.
 
 Objetivo: fazer mais gente ir à Locomotiva hoje à noite. A proposta do site é
-"O rótulo da Locomotiva, lugar de gente feliz."
+"Cardápio de bar em forma de aplicativo, lugar de gente feliz."
 
 Quem visita: maior de 18 anos, de Eldorado do Sul, no celular, saindo do
 serviço e decidindo com a turma aonde ir.

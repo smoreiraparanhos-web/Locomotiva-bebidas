@@ -1,8 +1,8 @@
 import { qs } from '../utils/dom.js';
-import { SIZE, drawLabel, loadLabelFonts } from './crew-label-image.js';
-import { inviteText, whenText } from './crew-label-text.js';
+import { SIZE, drawInvite, loadInviteAssets } from './crew-invite-image.js';
+import { inviteText, whenText } from './crew-invite-text.js';
 
-const FILE_NAME = 'rotulo-da-turma.png';
+const FILE_NAME = 'convite-da-turma.png';
 
 function download(file) {
   const url = URL.createObjectURL(file);
@@ -14,7 +14,7 @@ function download(file) {
 }
 
 /* A seção vem escondida no HTML: sem JavaScript não há como desenhar a imagem. */
-export function initCrewLabel() {
+export function initCrewInvite() {
   const section = qs('#turma');
   const form = qs('form', section);
   const canvas = qs('canvas', section);
@@ -25,8 +25,8 @@ export function initCrewLabel() {
   };
   const draw = () => {
     const { name, when } = read();
-    drawLabel(canvas, { name: name || 'Sua turma', when });
-    canvas.setAttribute('aria-label', `Prévia do rótulo: ${name || 'Sua turma'}. ${when}.`);
+    drawInvite(canvas, { name: name || 'Sua turma', when });
+    canvas.setAttribute('aria-label', `Prévia do convite: ${name || 'Sua turma'}. ${when}.`);
   };
   const toFile = () => new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(new File([blob], FILE_NAME, { type: 'image/png' })), 'image/png');
@@ -35,12 +35,18 @@ export function initCrewLabel() {
   canvas.width = SIZE.width;
   canvas.height = SIZE.height;
   section.hidden = false;
-  // Com o rótulo no ar, "Convidar a turma" leva até ele; sem JavaScript, continua sendo o convite em texto.
+  // Com o convite em imagem no ar, "Convidar a turma" leva até ele; sem JavaScript, o link manda o convite em texto.
   const crewLink = qs('[data-crew-link]');
   crewLink.href = '#turma';
   crewLink.removeAttribute('target');
   qs('.icon', crewLink).remove();
-  loadLabelFonts().finally(draw);
+  draw();
+  // Os copos só são baixados quando a pessoa chega perto do convite.
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    loadInviteAssets().finally(draw);
+  }, { rootMargin: '800px' }).observe(section);
   form.addEventListener('input', () => {
     form.elements.name.setCustomValidity('');
     status.textContent = '';

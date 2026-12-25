@@ -2,7 +2,7 @@
 
 Site da Locomotiva Bebidas, bar com sinuca e narguilé na Av. Emancipação, 417, em Eldorado do Sul (RS).
 
-A proposta é uma só: **o site é o rótulo da Locomotiva.** Quem abre vê o que a casa serve e acha o caminho.
+A proposta: **um cardápio de bar em forma de aplicativo.** Quem abre vê o que a casa serve, pergunta pelo WhatsApp e acha o caminho.
 
 **Tecnologia:** HTML, CSS e JavaScript em módulos nativos. Sem framework, sem dependências e sem etapa de build. O arquivo que você edita é o que o visitante recebe.
 
@@ -20,11 +20,11 @@ Abra o endereço que aparecer no terminal. Abrir o `index.html` com dois cliques
 
 ### Incluir ou tirar uma bebida
 
-No `index.html`, cada tipo tem uma fila de fotos (`.lineup`) e uma lista de nomes (`.list`). Copie uma linha em cada uma e troque foto, nome, detalhe e a mensagem em `data-whatsapp`. A foto é um WebP transparente de 720 px de altura em `assets/images/bebidas/`.
+No `index.html`, cada bebida é um `<li class="drink">`. Copie um inteiro e troque: `data-drink` (código único), `data-item` (como aparece na lista e na mensagem), `data-whatsapp` (pergunta ao tocar na bebida), a foto, o nome, o detalhe e o `aria-label` do botão. A busca e a lista encontram a bebida nova sozinhas. A foto é um WebP transparente de 720 px de altura em `assets/images/bebidas/`.
 
 ### Colocar preço
 
-Escreva no detalhe da bebida: `<span>garrafa · R$ 0,00</span>`.
+Escreva no detalhe da bebida: `<small>Garrafa 1 L · R$ 0,00</small>`.
 
 ### Trocar as fotos
 
@@ -46,15 +46,15 @@ index.html            conteúdo e SEO
 privacidade.html      o que o site guarda
 data/                 loja e campanhas
 css/base/             tokens de design, fontes e regras gerais
-css/components/       botões e janela de idade
-css/sections/         abertura, cardápio, sinuca e narguilé, localização e páginas avulsas
+css/components/       botões, cartão de bebida, lista, barra do celular e janela de idade
+css/sections/         topo, abertura, cardápio, sinuca e narguilé, convite, localização e páginas avulsas
 js/main.js            liga os módulos
 js/modules/           um comportamento por arquivo
 js/services/          links de WhatsApp
 js/utils/             funções de apoio
 assets/images/        imagens usadas no site
 assets/originals/     as 35 fotos originais, intocadas
-tools/                servidor local, recorte das fotos
+tools/                servidor local, recorte das fotos e copos em 3D
 tests/                testes automáticos
 docs/                 arquitetura, design system, imagens, publicação, auditoria e testes
 archive/              versão anterior (destilaria fictícia), fora do Google

@@ -1,11 +1,5 @@
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .5rem 1.6rem; font: 700 1.2rem/1.15 var(--caps); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; text-align: center; }
-.button--gold { background: var(--gold); color: var(--wine); }
-.button--gold:hover { background: var(--paper); }
-.button--line { box-shadow: inset 0 0 0 2px currentColor; }
-.button--line:hover { background: var(--paper); color: var(--wine); }
-
-/* Barra do celular. */
-.dock { position: fixed; inset: auto 0 0; z-index: 40; display: flex; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--red-deep); border-top: 2px solid var(--gold); }
-.dock.is-away { visibility: hidden; }
-.dock .button { flex: 1; min-height: 3rem; padding-inline: .5rem; white-space: nowrap; }
-@media (min-width: 50.01rem) { .dock { display: none; } }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .5rem 1.6rem; border-radius: var(--radius); font: 650 1.0625rem/1.15 var(--text); text-decoration: none; text-align: center; }
+.button--gold { background: var(--gold); color: var(--black); }
+.button--gold:hover { background: var(--white); }
+.button--line { box-shadow: inset 0 0 0 1px #7d7062; }
+.button--line:hover { background: var(--white); color: var(--black); }
