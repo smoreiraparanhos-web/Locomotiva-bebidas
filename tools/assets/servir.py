@@ -96,7 +96,7 @@ def render(index):
     # Fio de cerveja: engrossa na boca, afina na queda e ondula.
     flow = smooth(t, .36, .41) * (1 - smooth(t, .80, .85))
     if flow > .03:
-        bottom = max(base, level) if t > .40 else mouth.z - (mouth.z - base) * smooth(t, .36, .40)
+        bottom = max(base, level) + .04 if t > .40 else mouth.z - (mouth.z - base) * smooth(t, .36, .40)
         steps, seg, rings, bm = 70, 28, [], env['bmesh'].new()
         for i in range(steps + 1):
             u = i / steps; z = mouth.z + .015 - (mouth.z + .015 - bottom) * u
