@@ -94,7 +94,7 @@ async function checkScreen(screen) {
   await page.mouse.move(go.x + go.width / 2, go.y + go.height / 2);
   assert.ok(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).matches('.hero__go'), [go.x + go.width / 2, go.y + go.height / 2]));
 
-  // As 33 bebidas inteiras: a foto cabe no cartão, em altura e largura, e o cartão cabe na tela.
+  // As 32 bebidas inteiras: a foto cabe no cartão, em altura e largura, e o cartão cabe na tela.
   await page.evaluate(() => document.querySelectorAll('.drink img').forEach((image) => { image.loading = 'eager'; }));
   await page.waitForFunction(() => [...document.querySelectorAll('.drink img')].every((image) => image.complete));
   const drinksBox = await page.locator('.drink').evaluateAll((items) => items.map((item) => {
@@ -102,7 +102,7 @@ async function checkScreen(screen) {
     const image = item.querySelector('img').getBoundingClientRect();
     return { id: item.dataset.drink, left: card.left, right: card.right, spare: card.width - image.width };
   }));
-  assert.equal(drinksBox.length, 33);
+  assert.equal(drinksBox.length, 32);
   drinksBox.forEach(({ id, left, right, spare }) => assert.ok(left >= 0 && right <= screen.width && spare >= 0, `bebida cortada: ${id}`));
 
   // Imagens carregadas, sem rolagem lateral, alvos de toque.
@@ -156,7 +156,7 @@ async function checkSearch() {
   assert.match(messageOf(await page.locator('.menu__ask').getAttribute('href')), /Vocês têm heineken <b> hoje/);
   // Um atalho de categoria desfaz a busca.
   await page.click('.tabs a[href="#cardapio"]');
-  assert.equal(await page.locator('.drink:visible').count(), 33);
+  assert.equal(await page.locator('.drink:visible').count(), 32);
   assert.equal(await page.inputValue('#busca'), '');
   assert.deepEqual(problems, []);
   await context.close();
@@ -187,7 +187,7 @@ async function checkList() {
 
 async function checkWithoutScript() {
   const { context, page } = await openPage(SCREENS[1], { javaScriptEnabled: false });
-  assert.equal(await page.locator('.drink a:visible').count(), 33, 'cardápio sem JavaScript');
+  assert.equal(await page.locator('.drink a:visible').count(), 32, 'cardápio sem JavaScript');
   assert.ok(await page.locator('.hero__go').isVisible());
   // Nada que dependa de JavaScript pode aparecer sem funcionar.
   assert.equal(await page.locator('.js-only:visible, .drink__add:visible').count(), 0);

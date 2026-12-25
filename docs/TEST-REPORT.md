@@ -11,7 +11,7 @@ Versão 8.0.0, 25 de dezembro de 2026. Chromium com tela simulada, no servidor l
 | Busca, lista, convite da turma (baixar e enviar), copiar endereço, sem JavaScript e página 404 | `npm run test:browser` | Passou |
 | Acessibilidade (axe-core), 1366 e 390 px | manual | Nenhuma violação |
 
-Em cada tela, o teste confere: pergunta de idade, "Como chegar" à vista na chegada, as 33 bebidas inteiras no cartão, imagens, rolagem lateral, alvos de toque, número dos links do WhatsApp, atalhos que não ficam atrás do topo, mapa e erros no console.
+Em cada tela, o teste confere: pergunta de idade, "Como chegar" à vista na chegada, as 32 bebidas inteiras no cartão, imagens, rolagem lateral, alvos de toque, número dos links do WhatsApp, atalhos que não ficam atrás do topo, mapa e erros no console.
 
 ## Desempenho
 
@@ -39,7 +39,7 @@ Meta do Google para o LCP: até 2,5 s.
 
 ## Checklist de entrega: depende da loja
 
-- [ ] Preço de Tanqueray London Dry, Tanqueray Malacca, Skyy cereja e Brahma Duplo Malte
+- [ ] Preço de Tanqueray London Dry, Tanqueray Malacca e Skyy cereja
 - [ ] Horário de funcionamento
 - [ ] Fotos do salão, da sinuca, da fachada e da turma, com autorização
 - [ ] Como funciona a sinuca e a sessão de narguilé

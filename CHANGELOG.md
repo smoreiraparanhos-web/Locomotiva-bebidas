@@ -4,6 +4,7 @@
 
 - As garrafas entram nas cenas da abertura, das categorias e do convite, ao lado dos copos.
 - O reflexo termina em preto, sem linha de corte.
+- Brahma Duplo Malte sai do cardápio, a pedido do dono.
 
 ## 8.1.0
 
