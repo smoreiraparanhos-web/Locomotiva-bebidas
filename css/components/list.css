@@ -18,3 +18,14 @@
 .list__foot .list__total { display: flex; align-items: baseline; justify-content: space-between; color: var(--white); }
 .list__total b { color: var(--gold); font: 800 2rem/1 var(--title); }
 .list__total:empty { display: none !important; }
+
+/* Abre e fecha deslizando: da base no celular, da lateral no computador. Sem suporte, abre direto. */
+@media (prefers-reduced-motion: no-preference) {
+  .list, .list::backdrop { transition: translate .32s cubic-bezier(.2, .8, .2, 1), opacity .32s, display .32s allow-discrete, overlay .32s allow-discrete; }
+  .list { --away: 100% 0; translate: var(--away); }
+  .list[open] { translate: 0 0; }
+  .list::backdrop { opacity: 0; }
+  .list[open]::backdrop { opacity: 1; }
+  @starting-style { .list[open] { translate: var(--away); } .list[open]::backdrop { opacity: 0; } }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 56rem) { .list { --away: 0 100%; } }

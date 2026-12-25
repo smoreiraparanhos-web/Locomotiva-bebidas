@@ -5,7 +5,7 @@ import { activeCampaigns } from '../js/modules/campaign-schedule.js';
 import { inviteText, whenText } from '../js/modules/crew-invite-text.js';
 import { listMessage } from '../js/modules/drink-list-text.js';
 import { openingStatus } from '../js/modules/opening-status.js';
-import { loadOrder, nearestLoaded, sceneProgress } from '../js/modules/pour-frames.js';
+import { follow, loadOrder, nearestLoaded, sceneProgress } from '../js/modules/pour-frames.js';
 import { matches } from '../js/modules/search-text.js';
 import { shareLink, whatsappLink } from '../js/services/whatsapp.js';
 
@@ -75,4 +75,9 @@ test('a rolagem escolhe o quadro da cena, mesmo com quadros ainda chegando', () 
   assert.deepEqual(order.slice(0, 3), [0, 8, 16]);
   assert.equal(nearestLoaded([0, 8, 16], 13), 16);
   assert.equal(nearestLoaded([], 13), -1);
+  // Dois passos de 8 ms andam o mesmo que um de 16 ms, e a perseguição termina no lugar exato.
+  assert.ok(Math.abs(follow(follow(0, 60, 8), 60, 8) - follow(0, 60, 16)) < 1e-9);
+  let position = 0;
+  for (let i = 0; i < 80; i += 1) position = follow(position, 60, 16);
+  assert.equal(position, 60);
 });

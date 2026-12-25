@@ -3,3 +3,8 @@
 .button--gold:hover { background: var(--white); }
 .button--line { box-shadow: inset 0 0 0 1px #7d7062; }
 .button--line:hover { background: var(--white); color: var(--black); }
+/* Resposta ao toque: curta, para confirmar sem atrasar. */
+@media (prefers-reduced-motion: no-preference) {
+  .button, .drink__add { transition: scale .12s ease-out, background-color .15s; }
+  :is(.button, .drink__add):active { scale: .96; }
+}

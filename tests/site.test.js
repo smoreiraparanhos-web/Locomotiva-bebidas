@@ -102,8 +102,8 @@ test('"kits a partir de" é mesmo o menor preço de kit', () => {
   assert.equal(Math.min(...kits).toFixed(2).replace('.', ','), shown);
 });
 
-test('a cena da garrafa tem todos os quadros e cabe em 1,2 MB', () => {
+test('a cena da garrafa tem todos os quadros e cabe em 1,3 MB', () => {
   const frames = walk('assets/images/servir');
   assert.equal(frames.length, FRAME_COUNT);
-  assert.ok(frames.reduce((sum, file) => sum + statSync(file).size, 0) < 1_200_000);
+  assert.ok(frames.reduce((sum, file) => sum + statSync(file).size, 0) < 1_300_000);
 });

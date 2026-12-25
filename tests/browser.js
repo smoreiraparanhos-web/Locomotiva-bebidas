@@ -158,10 +158,10 @@ async function checkPour() {
   }, part);
   const picture = () => page.locator('.pour canvas').evaluate((canvas) => canvas.toDataURL('image/webp', .3));
   await goTo(0);
-  await page.waitForFunction(() => performance.getEntriesByType('resource').filter(({ name }) => name.includes('/servir/')).length === 60);
+  await page.waitForFunction(() => performance.getEntriesByType('resource').filter(({ name }) => name.includes('/servir/')).length >= 96);
   await page.waitForTimeout(300);
   const seen = [];
-  for (const part of [0, .5, 1, 0]) { await goTo(part); await page.waitForTimeout(150); seen.push(await picture()); }
+  for (const part of [0, .5, 1, 0]) { await goTo(part); await page.waitForTimeout(1400); seen.push(await picture()); }
   assert.equal(new Set(seen).size, 3, 'a cena não acompanha a rolagem');
   assert.equal(seen[0], seen[3], 'a cena não volta');
   assert.deepEqual(problems, []);

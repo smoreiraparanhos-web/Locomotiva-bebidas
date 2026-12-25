@@ -15,6 +15,15 @@ def smooth(t, a, b):
     t = min(1, max(0, (t - a) / (b - a)))
     return t * t * (3 - 2 * t)
 
+def rising_bubbles(env, rad, z0, z1, count, t):
+    """As mesmas bolhas em todos os quadros, subindo devagar: sorteadas de novo a cada um, elas piscariam."""
+    random.seed(11); bm = env['bmesh'].new(); Vector = env['Vector']
+    for _ in range(count):
+        a, spread, start, speed, size = random.uniform(0, 6.283), .82 * math.sqrt(random.random()), random.random(), random.uniform(1, 2.6), random.uniform(.002, .006)
+        z = z0 + (z1 - z0) * ((start + t * speed) % 1); at = Vector((rad(z) * spread * math.cos(a), rad(z) * spread * math.sin(a), z))
+        for v in env['bmesh'].ops.create_icosphere(bm, subdivisions=1, radius=size)['verts']: v.co += at
+    env['add']('bolhas', bm, env['glass']('ar', ior=.75))
+
 def render(index):
     t = index / (TOTAL - 1)
     env = {}; sys.argv = ['copos', 'servir', str(W), str(H), str(SAMPLES), str(FOLDER / f'{index:03d}.png')]
@@ -41,15 +50,15 @@ def render(index):
 
     # Garrafa: em pé, vira pela boca, serve e volta.
     neck = (ph - CAP) * K
-    turn = smooth(t, .18, .38) * (1 - smooth(t, .84, .99))
+    turn = smooth(t, .10, .38) * (1 - smooth(t, .82, 1))
     lean = math.radians(118 + 30 * smooth(t, .38, .80)) * turn
     rest, pour = Vector((1.0, .02, neck)), Vector((.10, .02, 2.16))
-    mouth = rest.lerp(pour, turn) + Vector((0, 0, .75 * math.sin(math.pi * turn) * (1 - turn * .4)))
+    mouth = rest.lerp(pour, turn) + Vector((-.32 * math.sin(math.pi * turn), 0, .75 * math.sin(math.pi * turn) * (1 - turn * .4)))
     axis = Vector((-math.sin(lean), 0, math.cos(lean)))
     body = card('garrafa', CAP, ph); body.location = mouth - axis * neck; body.rotation_euler = (0, -lean, 0)
 
     # Tampa: salta girando, com respingos.
-    pop = min(1, max(0, (t - .05) / .15))
+    pop = min(1, max(0, (t - .03) / .15))
     if pop < 1:
         cap = card('tampa', TOP, CAP); cap.location = (1.0 - .5 * pop, -.02, neck + 2.6 * pop - .5 * pop * pop); cap.rotation_euler = (0, -5.5 * pop, 0)
     if 0 < pop < 1:
@@ -80,8 +89,8 @@ def render(index):
         foam = [(0, level - .012)] + [(rad(min(z, top_rim)) - wall - .002, z) for z in zf]; edge = foam[-1][0]
         foam += [(edge * math.cos(k * math.pi / 24), crown + .075 * math.sin(k * math.pi / 24)) for k in range(1, 13)]
         boil = .03 * (1 - smooth(t, .80, .88))
-        lathe('espuma', foam, env['FOAM'], (0, 0, 0), shape=lambda a, r, z, i: r * (1 + (.02 + boil) * noise.noise(Vector((math.cos(a) * 3, math.sin(a) * 3, z * 9 + index * .7)))) if z > crown else r)
-        random.seed(index); env['bubbles'](int(60 + 260 * fill), rad(level) * .8, base + .03, max(base + .05, level), (0, 0, 0))
+        lathe('espuma', foam, env['FOAM'], (0, 0, 0), shape=lambda a, r, z, i: r * (1 + (.02 + boil) * noise.noise(Vector((math.cos(a) * 3, math.sin(a) * 3, z * 9 + t * 14)))) if z > crown else r)
+        rising_bubbles(env, rad, base + .03, max(base + .05, level), int(60 + 260 * fill), t)
     random.seed(7); env['drops'](rad, .1, top_rim * .93, 420, (0, 0, 0))
 
     # Fio de cerveja: engrossa na boca, afina na queda e ondula.
@@ -91,12 +100,12 @@ def render(index):
         steps, seg, rings, bm = 70, 28, [], env['bmesh'].new()
         for i in range(steps + 1):
             u = i / steps; z = mouth.z + .015 - (mouth.z + .015 - bottom) * u
-            cx = mouth.x - .10 * math.sqrt(u) + .012 * noise.noise(Vector((z * 3 + index * 1.3, 0, 0))) * u
+            cx = mouth.x - .10 * math.sqrt(u) + .012 * noise.noise(Vector((z * 3 + t * 40, 0, 0))) * u
             r = (.074 - .028 * math.sqrt(u)) * (.45 + .55 * flow)
             ring = []
             for s in range(seg):
                 a = 2 * math.pi * s / seg
-                q = r * (1 + .28 * noise.noise(Vector((math.cos(a) * 1.4, math.sin(a) * 1.4, z * 3.2 + index * 1.9))))
+                q = r * (1 + .28 * noise.noise(Vector((math.cos(a) * 1.4, math.sin(a) * 1.4, z * 3.2 + t * 60))))
                 ring.append(bm.verts.new((cx + q * math.cos(a), q * math.sin(a), z)))
             rings.append(ring)
         for a, b in zip(rings, rings[1:]):
