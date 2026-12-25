@@ -39,11 +39,12 @@ export function createFrameStore(onReady) {
       };
       for (let i = 0; i < PARALLEL; i += 1) next();
     },
-    at(index) {
-      if (index !== center) {
-        center = index;
+    /* O quadro pedido, ou o mais próximo pronto. `around` diz em volta de qual manter os vizinhos. */
+    at(around, index = around) {
+      if (around !== center) {
+        center = around;
         ready.forEach((bitmap, key) => { if (!near(key) && key % 8) { bitmap.close(); ready.delete(key); } });
-        for (let step = 0; step <= AHEAD; step += 1) { open(index + step); open(index - step); }
+        for (let step = 0; step <= AHEAD; step += 1) { open(around + step); open(around - step); }
       }
       const found = nearestLoaded(ready.keys(), index);
       return { index: found, bitmap: ready.get(found) };
