@@ -9,7 +9,6 @@ As imagens pertencem às marcas. Para o site no ar de uma loja real, o ideal é 
 | ballena.webp | Espaço Prime Bebidas | https://www.espacoprime.com.br/produto/ballena-creme-de-morango-com-tequila-licor-fino-de-leite-750ml-71198 |
 | beefeater.webp | Zaffari | https://www.zaffari.com.br/gin-ingles-beefeater-london-dry-750ml-1007056/p |
 | black-label.webp | Zaffari | https://www.zaffari.com.br/whisky-escoces-johnnie-walker-black-label-12-anos-1-litro-1009340/p |
-| brahma-duplo-malte-litro.webp | Santa Cruz Supermercados (catálogo Instabuy) | https://www.santacruzsupermercados.com.br/p/Cerveja-Brahma-Duplo-Malte-Garrafa-1L |
 | brahma-latao.webp | Rissul | https://www.rissul.com.br/cerveja-brahma-chopp-latao-473ml-9147003/p |
 | brahma-litro.webp | Supermercados Furlanetti (catálogo Instabuy) | https://furlanetti.com.br/p/Cerveja-Brahma-Chopp-1L-Garrafa |
 | buchanans-12.webp | TheBar.com (loja oficial da Diageo) | https://www.thebar.com/en-us/products/buchanans-12-year-blended-scotch-whisky-750ml |
@@ -41,5 +40,4 @@ As imagens pertencem às marcas. Para o site no ar de uma loja real, o ideal é 
 
 Observações:
 - original-litro: a melhor foto encontrada é pequena (600 px); fica um pouco menos nítida que as outras.
-- brahma-duplo-malte-litro: produto novo, ainda não está no cardápio do site.
 - skyy-infusions-cherry: rótulo atual da marca, sem as cerejas desenhadas que aparecem na garrafa fotografada na loja.

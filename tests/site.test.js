@@ -77,7 +77,7 @@ test('o hash da CSP corresponde ao script do head', () => {
 
 test('o preço escrito é o mesmo que a lista soma, e o kit custa mais que a garrafa', () => {
   const cards = [...html.matchAll(/<li class="drink".*?<\/li>/gs)].map(([card]) => card);
-  assert.equal(cards.length, 33);
+  assert.equal(cards.length, 32);
   cards.forEach((card) => {
     const prices = [...card.matchAll(/<data[^>]*value="([\d.]+)">[^R]*R\$ ([\d,]+)/g)];
     prices.forEach(([, value, shown]) => assert.equal(Number(value).toFixed(2).replace('.', ','), shown, card));

@@ -23,7 +23,7 @@ Não havia arte de campanha separada no ZIP. Por isso não existe pasta de campa
 | Pasta | Conteúdo | Formato |
 |---|---|---|
 | `photos/` | Mesa de sinuca e narguilés: cortes das originais, sem filtro nem ampliação | WebP |
-| `bebidas/` | 33 recortes de 720 px de altura, sem sobra lateral, base embaixo | WebP com transparência |
+| `bebidas/` | 32 recortes de 720 px de altura, sem sobra lateral, base embaixo | WebP com transparência |
 | `copos/` | Copos em 3D, criados para o site; não são fotos da loja | WebP |
 | `branding/` | Imagem de compartilhamento | JPG 1200 × 630 |
 
